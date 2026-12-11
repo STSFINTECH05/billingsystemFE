@@ -14,6 +14,10 @@ export const WarehouseProvider = ({ children }) => {
   useEffect(() => {
     if (user) {
       fetchWarehouses();
+    } else {
+      setAllWarehouses([]);
+      setWarehouses([]);
+      setActiveWarehouse(null);
     }
   }, [user]);
 
@@ -29,9 +33,9 @@ export const WarehouseProvider = ({ children }) => {
       }
 
       setWarehouses(filtered);
-      if (filtered.length > 0 && !activeWarehouse) {
-        setActiveWarehouse(filtered[0]);
-      } else if (filtered.length === 0) {
+      if (filtered.length > 0) {
+        setActiveWarehouse(prev => (prev && filtered.some(w => w.id === prev.id)) ? prev : filtered[0]);
+      } else {
         setActiveWarehouse(null);
       }
     } catch (err) {

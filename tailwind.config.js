@@ -7,12 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-bg': '#FAF7F0',
+        'brand-bg': '#F8FAFC',
         'brand-card': '#FFFFFF',
-        'brand-border': '#EFE6D5',
-        'brand-gold': '#F5E6C4',
-        'brand-accent': '#D97706', // amber-600
-        'brand-text': '#333333'
+        'brand-border': '#E2E8F0',
+        'brand-gold': '#FEF3C7',
+        'brand-accent': '#0F766E',
+        'brand-text': '#0F172A'
       }
     },
   },

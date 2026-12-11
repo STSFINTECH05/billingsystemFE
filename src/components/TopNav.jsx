@@ -1,30 +1,51 @@
 import React, { useContext } from 'react';
 import { WarehouseContext } from '../context/WarehouseContext';
 import { AuthContext } from '../context/AuthContext';
-import { Store, LogOut } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Store, LogOut, ShoppingCart } from 'lucide-react';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
+
+const PAGE_TITLES = {
+  '/': 'Business Dashboard',
+  '/pos': 'Live POS Billing',
+  '/products': 'Products & Inventory',
+  '/customers': 'Customers Directory',
+  '/warehouses': 'Warehouses & Bulk Import',
+};
 
 const TopNav = () => {
   const { warehouses, activeWarehouse, changeWarehouse } = useContext(WarehouseContext);
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
 
+  const title = PAGE_TITLES[location.pathname] || 'Balamurugan Supermarket';
+
   return (
-    <header className="h-16 bg-brand-card border-b border-brand-border flex items-center justify-between px-6">
-      <div className="flex items-center gap-4">
-        <h1 className="font-semibold text-lg text-gray-800">Workspace</h1>
+    <header className="h-16 shrink-0 bg-white border-b border-slate-200 flex items-center justify-between px-6 z-20">
+      <div className="flex items-center gap-3 min-w-0">
+        <h1 className="font-semibold text-lg text-slate-900 truncate">{title}</h1>
       </div>
 
-      <div className="flex items-center gap-4">
-        <div className="flex items-center bg-brand-bg rounded-lg p-1 border border-brand-border">
-          <Store size={18} className="text-gray-500 ml-2" />
+      <div className="flex items-center gap-3">
+        {location.pathname !== '/pos' && (
+          <Link
+            to="/pos"
+            className="hidden md:inline-flex items-center gap-1.5 bg-brand-accent hover:bg-teal-800 text-white text-sm font-medium px-3.5 py-1.5 rounded-lg transition"
+          >
+            <ShoppingCart size={15} />
+            New Bill
+          </Link>
+        )}
+
+        <div className="flex items-center bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-200">
+          <Store size={16} className="text-slate-500 shrink-0" />
           <select
-            className="bg-transparent border-none focus:outline-none focus:ring-0 py-1 pl-2 pr-6 text-sm font-medium text-gray-700 cursor-pointer"
+            className="bg-transparent border-none focus:outline-none focus:ring-0 pl-2 pr-1 text-sm font-medium text-slate-700 cursor-pointer"
             value={activeWarehouse?.id || ''}
             onChange={(e) => changeWarehouse(e.target.value)}
           >
@@ -34,12 +55,20 @@ const TopNav = () => {
           </select>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full bg-brand-accent text-white flex items-center justify-center font-semibold text-sm">
-            {user?.role === 'ADMIN' ? 'AD' : 'ST'}
+        <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200">
+          <div className="hidden sm:block text-right">
+            <p className="text-sm font-medium text-slate-800 leading-tight">{user?.name || 'System Admin'}</p>
+            <p className="text-[11px] font-medium text-slate-500">Administrator</p>
           </div>
-          <button onClick={handleLogout} className="text-gray-500 hover:text-red-500 transition" title="Logout">
-            <LogOut size={20}/>
+          <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-xs">
+            AD
+          </div>
+          <button
+            onClick={handleLogout}
+            className="p-2 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition"
+            title="Logout"
+          >
+            <LogOut size={18} />
           </button>
         </div>
       </div>

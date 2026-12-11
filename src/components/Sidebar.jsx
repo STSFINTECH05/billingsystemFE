@@ -1,48 +1,60 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Package, Warehouse, Users, UserCog } from 'lucide-react';
+import { LayoutDashboard, ShoppingCart, Package, Warehouse, Users, Store } from 'lucide-react';
 
 const Sidebar = () => {
   const navItems = [
-    { name: 'POS Billing', path: '/', icon: LayoutDashboard },
+    { name: 'Dashboard', path: '/', icon: LayoutDashboard, end: true },
+    { name: 'POS Billing', path: '/pos', icon: ShoppingCart },
     { name: 'Products', path: '/products', icon: Package },
-    { name: 'Warehouses', path: '/warehouses', icon: Warehouse },
     { name: 'Customers', path: '/customers', icon: Users },
-    { name: 'Staff', path: '/staff', icon: UserCog },
+    { name: 'Warehouses', path: '/warehouses', icon: Warehouse },
   ];
 
   return (
-    <div className="w-64 bg-brand-card border-r border-brand-border h-full flex flex-col">
-      <div className="p-6 border-b border-brand-border">
-        <div className="flex items-center gap-2 text-brand-accent font-bold text-xl">
-          <div className="w-8 h-8 rounded-full bg-brand-gold flex items-center justify-center text-amber-900">
-            B
-          </div>
-          Balamurugan Shop
+    <aside className="w-64 shrink-0 bg-white border-r border-slate-200 h-screen flex flex-col select-none">
+      <div className="h-16 px-5 border-b border-slate-200 flex items-center gap-3 shrink-0">
+        <div className="w-9 h-9 rounded-lg bg-brand-accent text-white flex items-center justify-center shrink-0">
+          <Store size={19} />
+        </div>
+        <div className="min-w-0">
+          <div className="font-bold text-slate-900 text-sm leading-tight truncate">Balamurugan</div>
+          <div className="text-[11px] font-medium text-slate-500 truncate">Supermarket POS</div>
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto py-4">
-        <nav className="space-y-1 px-3">
+      <div className="flex-1 overflow-y-auto py-4 px-3">
+        <div className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Menu
+        </div>
+        <nav className="space-y-1">
           {navItems.map((item) => (
             <NavLink
               key={item.name}
               to={item.path}
+              end={item.end}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-3 rounded-lg transition-colors font-medium ${
+                `flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-sm font-medium ${
                   isActive
-                    ? 'bg-brand-gold/30 text-brand-accent'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-brand-accent'
+                    ? 'bg-teal-50 text-brand-accent border border-teal-200/70'
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent'
                 }`
               }
             >
-              <item.icon size={20} />
-              {item.name}
+              <item.icon size={18} />
+              <span>{item.name}</span>
             </NavLink>
           ))}
         </nav>
       </div>
-    </div>
+
+      <div className="p-4 border-t border-slate-200 shrink-0">
+        <div className="bg-slate-50 rounded-lg px-3 py-2.5 border border-slate-200/80">
+          <p className="text-xs font-semibold text-slate-700">Admin Console</p>
+          <p className="text-[11px] text-slate-500 mt-0.5">Live Billing & Stock Sync</p>
+        </div>
+      </div>
+    </aside>
   );
 };
 
