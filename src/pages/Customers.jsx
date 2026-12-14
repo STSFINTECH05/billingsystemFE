@@ -4,7 +4,7 @@ import { Plus, Edit2, Trash2, Star, Search, Users } from 'lucide-react';
 
 const Customers = () => {
   const [customers, setCustomers] = useState([]);
-  const [formData, setFormData] = useState({ name: '', phone: '', customer_type: 'REGULAR', address: '' });
+  const [formData, setFormData] = useState({ name: '', phone: '', customer_type: 'REGULAR', address: '', area: '', gstin: '', state: '' });
   const [editingId, setEditingId] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [search, setSearch] = useState('');
@@ -50,6 +50,9 @@ const Customers = () => {
       phone: cust.phone || '',
       customer_type: cust.customer_type || 'REGULAR',
       address: cust.address || '',
+      area: cust.area || '',
+      gstin: cust.gstin || '',
+      state: cust.state || '',
     });
     setEditingId(cust.id);
     setShowModal(true);
@@ -88,7 +91,7 @@ const Customers = () => {
           type="button"
           className="btn-primary text-sm"
           onClick={() => {
-            setFormData({ name: '', phone: '', customer_type: 'REGULAR', address: '' });
+            setFormData({ name: '', phone: '', customer_type: 'REGULAR', address: '', area: '', gstin: '', state: '' });
             setEditingId(null);
             setShowModal(true);
           }}
@@ -212,6 +215,29 @@ const Customers = () => {
                     <option value="REGULAR">REGULAR</option>
                     <option value="FAVOURITE">FAVOURITE</option>
                   </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Area (Optional)</label>
+                  <input
+                    type="text"
+                    className="input-field"
+                    placeholder="e.g., T. Nagar"
+                    value={formData.area}
+                    onChange={(e) => setFormData({ ...formData, area: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Customer GSTIN (Optional)</label>
+                  <input
+                    type="text"
+                    maxLength={15}
+                    className="input-field uppercase"
+                    placeholder="15-char GSTIN"
+                    value={formData.gstin}
+                    onChange={(e) => setFormData({ ...formData, gstin: e.target.value.toUpperCase() })}
+                  />
                 </div>
               </div>
               <div>

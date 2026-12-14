@@ -10,6 +10,8 @@ const PAGE_TITLES = {
   '/products': 'Products & Inventory',
   '/customers': 'Customers Directory',
   '/warehouses': 'Warehouses & Bulk Import',
+  '/staff': 'Staff Management',
+  '/settings': 'Business & Invoice Settings',
 };
 
 const TopNav = () => {
@@ -57,11 +59,13 @@ const TopNav = () => {
 
         <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200">
           <div className="hidden sm:block text-right">
-            <p className="text-sm font-medium text-slate-800 leading-tight">{user?.name || 'System Admin'}</p>
-            <p className="text-[11px] font-medium text-slate-500">Administrator</p>
+            <p className="text-sm font-medium text-slate-800 leading-tight">{user?.name || 'User'}</p>
+            <p className="text-[11px] font-medium text-slate-500">
+              {user?.role === 'ADMIN' ? 'Administrator' : `Staff (${user?.role || 'CASHIER'})`}
+            </p>
           </div>
           <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-xs">
-            AD
+            {user?.role === 'ADMIN' ? 'AD' : 'ST'}
           </div>
           <button
             onClick={handleLogout}

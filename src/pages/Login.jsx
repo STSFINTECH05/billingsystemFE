@@ -5,15 +5,16 @@ import { AuthContext } from '../context/AuthContext';
 import { ShieldCheck, Lock, User } from 'lucide-react';
 
 const Login = () => {
-  const [phone, setPhone] = useState('');
+  const [isStaff, setIsStaff] = useState(false);
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const { user, login } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  if (user && user.role === 'ADMIN') {
-    return <Navigate to="/" replace />;
+  if (user) {
+    return <Navigate to={user.role === 'ADMIN' ? '/' : '/pos'} replace />;
   }
 
   const handleLogin = async (e) => {
@@ -21,11 +22,15 @@ const Login = () => {
     setError('');
     setSubmitting(true);
     try {
-      const res = await api.post('/auth/login', { phone, password, isStaffLogin: false });
+      const res = await api.post('/auth/login', {
+        phone: identifier,
+        password,
+        isStaffLogin: isStaff,
+      });
       login(res.data.user, res.data.token);
-      navigate('/');
+      navigate(res.data.user?.role === 'ADMIN' ? '/' : '/pos');
     } catch (err) {
-      setError(err.response?.data?.error || 'Invalid administrator credentials');
+      setError(err.response?.data?.error || 'Invalid credentials');
     } finally {
       setSubmitting(false);
     }
@@ -43,9 +48,35 @@ const Login = () => {
         </div>
 
         <div className="p-8">
-          <div className="mb-6">
-            <h2 className="text-lg font-semibold text-slate-900">Administrator Sign In</h2>
-            <p className="text-sm text-slate-500 mt-0.5">Enter your admin credentials to access the system.</p>
+          <div className="flex bg-slate-100 p-1 rounded-lg mb-6">
+            <button
+              type="button"
+              className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-semibold rounded-md transition ${
+                !isStaff ? 'bg-white shadow-sm text-brand-accent' : 'text-slate-500 hover:text-slate-800'
+              }`}
+              onClick={() => {
+                setIsStaff(false);
+                setError('');
+                setIdentifier('');
+                setPassword('');
+              }}
+            >
+              <ShieldCheck size={16} /> Admin
+            </button>
+            <button
+              type="button"
+              className={`flex-1 flex items-center justify-center gap-2 py-2 text-sm font-semibold rounded-md transition ${
+                isStaff ? 'bg-white shadow-sm text-brand-accent' : 'text-slate-500 hover:text-slate-800'
+              }`}
+              onClick={() => {
+                setIsStaff(true);
+                setError('');
+                setIdentifier('');
+                setPassword('');
+              }}
+            >
+              <User size={16} /> Staff
+            </button>
           </div>
 
           {error && (
@@ -56,7 +87,9 @@ const Login = () => {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Admin Username</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                {isStaff ? 'Staff Username or Mobile' : 'Admin Username'}
+              </label>
               <div className="relative">
                 <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
@@ -64,9 +97,9 @@ const Login = () => {
                   type="text"
                   autoComplete="username"
                   className="input-field pl-9 py-2.5"
-                  value={phone}
-                  onChange={e => setPhone(e.target.value)}
-                  placeholder="admin"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder={isStaff ? 'Enter username or mobile' : 'admin'}
                 />
               </div>
             </div>
@@ -80,13 +113,13 @@ const Login = () => {
                   autoComplete="current-password"
                   className="input-field pl-9 py-2.5"
                   value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
                 />
               </div>
             </div>
             <button type="submit" disabled={submitting} className="btn-primary w-full py-2.5 text-base mt-2">
-              {submitting ? 'Signing In...' : 'Sign In to Dashboard'}
+              {submitting ? 'Signing In...' : isStaff ? 'Sign In to POS' : 'Sign In to Dashboard'}
             </button>
           </form>
         </div>

@@ -22,10 +22,15 @@
 
 @media print {
   @page {
-    margin: 10mm;
+    margin: 8mm;
   }
+  html,
   body {
     background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   body * {
     visibility: hidden !important;
@@ -44,6 +49,17 @@
     padding: 0 !important;
     box-shadow: none !important;
     border: none !important;
+    background: #ffffff !important;
+  }
+  #printable-bill thead {
+    display: table-header-group !important;
+  }
+  #printable-bill tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  .tax-invoice-page {
+    margin: 0 auto !important;
   }
   .no-print {
     display: none !important;

@@ -26,6 +26,10 @@ const Products = () => {
     buy_rate: '',
     sell_rate: '',
     fav_rate: '',
+    hsn_code: '',
+    mrp: '',
+    pcs_per_case: '',
+    gst_percent: '0',
     image_url: '',
     stock_quantity: '',
   });
@@ -63,6 +67,10 @@ const Products = () => {
       buy_rate: '',
       sell_rate: '',
       fav_rate: '',
+      hsn_code: '',
+      mrp: '',
+      pcs_per_case: '',
+      gst_percent: '0',
       image_url: '',
       stock_quantity: 0,
     });
@@ -113,6 +121,10 @@ const Products = () => {
       buy_rate: prod.buy_rate ?? 0,
       sell_rate: prod.sell_rate ?? 0,
       fav_rate: prod.fav_rate ?? 0,
+      hsn_code: prod.hsn_code || '',
+      mrp: prod.mrp ?? '',
+      pcs_per_case: prod.pcs_per_case ?? '',
+      gst_percent: String(prod.gst_percent ?? 0),
       image_url: prod.image_url || '',
       stock_quantity: Math.max(0, parseInt(prod.stock_quantity || 0, 10)),
     });
@@ -478,6 +490,56 @@ const Products = () => {
                     value={formData.fav_rate}
                     onChange={(e) => setFormData({ ...formData, fav_rate: e.target.value })}
                   />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-4 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">HSN Code</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 1006"
+                    className="input-field"
+                    value={formData.hsn_code}
+                    onChange={(e) => setFormData({ ...formData, hsn_code: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">MRP (₹)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Optional"
+                    className="input-field"
+                    value={formData.mrp}
+                    onChange={(e) => setFormData({ ...formData, mrp: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Pcs / Case</label>
+                  <input
+                    type="number"
+                    min="0"
+                    placeholder="0"
+                    className="input-field"
+                    value={formData.pcs_per_case}
+                    onChange={(e) => setFormData({ ...formData, pcs_per_case: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">GST %</label>
+                  <select
+                    className="input-field"
+                    value={formData.gst_percent}
+                    onChange={(e) => setFormData({ ...formData, gst_percent: e.target.value })}
+                  >
+                    <option value="0">0%</option>
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18">18%</option>
+                    <option value="28">28%</option>
+                  </select>
                 </div>
               </div>
 

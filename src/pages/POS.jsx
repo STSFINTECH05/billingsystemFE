@@ -39,6 +39,9 @@ const POS = () => {
   const [cart, setCart] = useState([]);
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [customerArea, setCustomerArea] = useState('');
+  const [customerGstin, setCustomerGstin] = useState('');
+  const [isInterState, setIsInterState] = useState(false);
   const [toDetails, setToDetails] = useState('');
   const [selectedCustomerId, setSelectedCustomerId] = useState(null);
   const [discountAmount, setDiscountAmount] = useState('');
@@ -58,6 +61,8 @@ const POS = () => {
 
   // Receipt Modal
   const [viewInvoice, setViewInvoice] = useState(null);
+  const [modalAction, setModalAction] = useState(null);
+  const [businessSettings, setBusinessSettings] = useState({});
 
   useEffect(() => {
     if (activeWarehouse) {
@@ -68,14 +73,16 @@ const POS = () => {
   const loadPOSData = async () => {
     setLoading(true);
     try {
-      const [invRes, prodRes, custRes] = await Promise.all([
+      const [invRes, prodRes, custRes, setRes] = await Promise.all([
         api.get(`/billing/invoices?warehouse_id=${activeWarehouse.id}`),
         api.get(`/products?warehouse_id=${activeWarehouse.id}`),
         api.get('/customers'),
+        api.get('/settings').catch(() => ({ data: {} })),
       ]);
       setInvoices(invRes.data);
       setProducts(prodRes.data);
       setCustomers(custRes.data);
+      setBusinessSettings(setRes.data || {});
     } catch (err) {
       setStatusMsg({ type: 'error', text: err.response?.data?.error || 'Failed to load POS data' });
     } finally {
@@ -126,6 +133,10 @@ const POS = () => {
           buy_rate: parseFloat(product.buy_rate || 0),
           applied_rate: applied,
           line_total: applied,
+          hsn_code: product.hsn_code || '',
+          mrp: product.mrp ?? null,
+          gst_percent: parseFloat(product.gst_percent || 0),
+          pcs_per_case: parseInt(product.pcs_per_case || 0, 10),
         },
       ]);
     }
@@ -200,6 +211,8 @@ const POS = () => {
     setSelectedCustomerId(c.id);
     setCustomerName(c.name || '');
     setCustomerPhone(c.phone || '');
+    setCustomerArea(c.area || '');
+    setCustomerGstin(c.gstin || '');
     setRateType(c.customer_type || 'REGULAR');
     if (c.address && !toDetails.trim()) {
       setToDetails(c.address);
@@ -241,6 +254,9 @@ const POS = () => {
       customer_name: customerName.trim(),
       customer_phone: customerPhone.trim(),
       to_details: toDetails.trim(),
+      area: customerArea.trim(),
+      customer_gstin: customerGstin.trim().toUpperCase(),
+      is_inter_state: isInterState,
       rate_type: rateType,
       discount_amount: totals.discount,
       tax_rate: totals.tRate,
@@ -254,6 +270,9 @@ const POS = () => {
       setCart([]);
       setCustomerName('');
       setCustomerPhone('');
+      setCustomerArea('');
+      setCustomerGstin('');
+      setIsInterState(false);
       setToDetails('');
       setSelectedCustomerId(null);
       setRateType('REGULAR');
@@ -264,6 +283,7 @@ const POS = () => {
         type: 'success',
         text: `Bill ${createdInvoice.invoice_number} generated successfully! Stock updated.`,
       });
+      setModalAction(null);
       setViewInvoice(createdInvoice);
       await loadPOSData();
     } catch (err) {
@@ -601,34 +621,93 @@ const POS = () => {
               </div>
             </div>
 
-            {/* Quick Pick + To: Multiline Field side-by-side */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start pt-1">
-              <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                  Quick-Pick Saved Customers
-                </label>
-                {customers.length > 0 ? (
-                  <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
-                    {customers.slice(0, 8).map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => selectCustomer(c)}
-                        className={`text-xs px-2.5 py-1 rounded-full font-medium border transition ${
-                          selectedCustomerId === c.id
-                            ? 'border-brand-accent bg-teal-50 text-brand-accent'
-                            : c.customer_type === 'FAVOURITE'
-                            ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'
-                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
-                        }`}
-                      >
-                        {c.name}
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-xs text-slate-400">No saved customers yet.</p>
-                )}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input
+                type="text"
+                placeholder="Area (Optional)"
+                className="input-field py-1.5 text-xs"
+                value={customerArea}
+                onChange={(e) => setCustomerArea(e.target.value)}
+              />
+              <input
+                type="text"
+                maxLength={15}
+                placeholder="Customer GSTIN (Optional)"
+                className="input-field py-1.5 text-xs uppercase"
+                value={customerGstin}
+                onChange={(e) => setCustomerGstin(e.target.value.toUpperCase())}
+              />
+              <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer px-1">
+                <input
+                  type="checkbox"
+                  checked={isInterState}
+                  onChange={(e) => setIsInterState(e.target.checked)}
+                  className="rounded border-slate-300 text-brand-accent"
+                />
+                <span>Inter-State (IGST)</span>
+              </label>
+            </div>
+
+            {/* Quick-Pick Saved Customers */}
+            <div className="pt-1">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                Quick-Pick Saved Customers
+              </label>
+              {customers.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto">
+                  {customers.slice(0, 8).map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => selectCustomer(c)}
+                      className={`text-xs px-2.5 py-1 rounded-full font-medium border transition ${
+                        selectedCustomerId === c.id
+                          ? 'border-brand-accent bg-teal-50 text-brand-accent'
+                          : c.customer_type === 'FAVOURITE'
+                          ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'
+                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      {c.name}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-400">No saved customers yet.</p>
+              )}
+            </div>
+
+            {/* FROM (Business Profile) + TO (Customer/Address) side-by-side */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch pt-1">
+              <div className="bg-white border border-slate-200 rounded-lg p-2.5 text-xs flex flex-col justify-between">
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 block mb-1">
+                    From:
+                  </span>
+                  {businessSettings?.business_name || businessSettings?.address || businessSettings?.mobile || businessSettings?.gstin ? (
+                    <div className="space-y-0.5 text-slate-700">
+                      {businessSettings.business_name && (
+                        <p className="font-bold text-slate-900">{businessSettings.business_name}</p>
+                      )}
+                      {businessSettings.address && (
+                        <p className="text-[11px] text-slate-600 leading-snug">{businessSettings.address}</p>
+                      )}
+                      {businessSettings.city_state_pin && (
+                        <p className="text-[11px] text-slate-600 leading-snug">{businessSettings.city_state_pin}</p>
+                      )}
+                      {businessSettings.mobile && (
+                        <p className="text-[11px] text-slate-600">Mob: {businessSettings.mobile}</p>
+                      )}
+                      {businessSettings.gstin && (
+                        <p className="text-[11px] font-semibold text-slate-800">GST: {businessSettings.gstin}</p>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-slate-400 italic">
+                      No business profile saved yet. Configure in Invoice Settings.
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div>
@@ -876,13 +955,29 @@ const POS = () => {
                 <p className="text-xs text-emerald-700 font-semibold">
                   +₹{parseFloat(inv.total_profit || 0).toFixed(2)} profit
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setViewInvoice(inv)}
-                  className="text-brand-accent text-xs font-semibold hover:underline inline-flex items-center gap-1 mt-1"
-                >
-                  <Receipt size={12} /> View / Print / PDF
-                </button>
+                <div className="flex items-center justify-end gap-2 mt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setModalAction('print');
+                      setViewInvoice(inv);
+                    }}
+                    className="text-brand-accent text-xs font-semibold hover:underline inline-flex items-center gap-1"
+                  >
+                    <Receipt size={12} /> PRINT BILL
+                  </button>
+                  <span className="text-slate-300">|</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setModalAction('pdf');
+                      setViewInvoice(inv);
+                    }}
+                    className="text-slate-700 text-xs font-semibold hover:underline"
+                  >
+                    DOWNLOAD PDF
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -895,7 +990,11 @@ const POS = () => {
       <BillModal
         invoice={viewInvoice}
         warehouse={activeWarehouse}
-        onClose={() => setViewInvoice(null)}
+        initialAction={modalAction}
+        onClose={() => {
+          setViewInvoice(null);
+          setModalAction(null);
+        }}
       />
     </div>
   );

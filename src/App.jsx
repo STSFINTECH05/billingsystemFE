@@ -1,7 +1,8 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useContext } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import TopNav from './components/TopNav';
+import ErrorBoundary from './components/ErrorBoundary';
 import { WarehouseProvider } from './context/WarehouseContext';
 import { AuthProvider, AuthContext } from './context/AuthContext';
 
@@ -11,15 +12,11 @@ import POS from './pages/POS';
 import Products from './pages/Products';
 import Warehouses from './pages/Warehouses';
 import Customers from './pages/Customers';
+import Staff from './pages/Staff';
+import InvoiceSettings from './pages/InvoiceSettings';
 
-const ProtectedRoute = ({ children }) => {
-  const { user, loading, logout } = useContext(AuthContext);
-
-  useEffect(() => {
-    if (!loading && user && user.role !== 'ADMIN') {
-      logout();
-    }
-  }, [loading, user, logout]);
+const ProtectedRoute = ({ children, adminOnly = false }) => {
+  const { user, loading } = useContext(AuthContext);
 
   if (loading) {
     return (
@@ -28,8 +25,17 @@ const ProtectedRoute = ({ children }) => {
       </div>
     );
   }
-  if (!user || user.role !== 'ADMIN') return <Navigate to="/login" replace />;
+  if (!user) return <Navigate to="/login" replace />;
+  if (adminOnly && user.role !== 'ADMIN') return <Navigate to="/pos" replace />;
   return children;
+};
+
+const HomeRedirect = () => {
+  const { user } = useContext(AuthContext);
+  if (user?.role !== 'ADMIN') {
+    return <Navigate to="/pos" replace />;
+  }
+  return <Dashboard />;
 };
 
 const Layout = ({ children }) => (
@@ -38,7 +44,7 @@ const Layout = ({ children }) => (
     <div className="flex flex-col flex-1 min-w-0 h-screen overflow-hidden">
       <TopNav />
       <main className="flex-1 overflow-y-auto p-6">
-        {children}
+        <ErrorBoundary>{children}</ErrorBoundary>
       </main>
     </div>
   </div>
@@ -49,15 +55,19 @@ function App() {
     <AuthProvider>
       <WarehouseProvider>
         <BrowserRouter>
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/" element={<ProtectedRoute><Layout><Dashboard /></Layout></ProtectedRoute>} />
-            <Route path="/pos" element={<ProtectedRoute><Layout><POS /></Layout></ProtectedRoute>} />
-            <Route path="/products" element={<ProtectedRoute><Layout><Products /></Layout></ProtectedRoute>} />
-            <Route path="/warehouses" element={<ProtectedRoute><Layout><Warehouses /></Layout></ProtectedRoute>} />
-            <Route path="/customers" element={<ProtectedRoute><Layout><Customers /></Layout></ProtectedRoute>} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <ErrorBoundary>
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route path="/" element={<ProtectedRoute><Layout><HomeRedirect /></Layout></ProtectedRoute>} />
+              <Route path="/pos" element={<ProtectedRoute><Layout><POS /></Layout></ProtectedRoute>} />
+              <Route path="/customers" element={<ProtectedRoute><Layout><Customers /></Layout></ProtectedRoute>} />
+              <Route path="/products" element={<ProtectedRoute adminOnly><Layout><Products /></Layout></ProtectedRoute>} />
+              <Route path="/warehouses" element={<ProtectedRoute adminOnly><Layout><Warehouses /></Layout></ProtectedRoute>} />
+              <Route path="/staff" element={<ProtectedRoute adminOnly><Layout><Staff /></Layout></ProtectedRoute>} />
+              <Route path="/settings" element={<ProtectedRoute adminOnly><Layout><InvoiceSettings /></Layout></ProtectedRoute>} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </ErrorBoundary>
         </BrowserRouter>
       </WarehouseProvider>
     </AuthProvider>
