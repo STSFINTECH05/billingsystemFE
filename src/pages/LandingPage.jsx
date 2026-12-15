@@ -1,120 +1,105 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
+import { Link } from 'react-router-dom';
 import api from '../api';
+import { AuthContext } from '../context/AuthContext';
 import {
+  Store,
+  Package,
+  ArrowRight,
+  LogIn,
   ShoppingBasket,
   Coffee,
-  Milk,
-  Apple,
   Wheat,
-  Cookie,
-  Package,
   Sparkles,
-  CupSoda,
   ShoppingCart,
-  ArrowRight,
-  Store,
+  ShieldCheck,
 } from 'lucide-react';
 
-const SUPERMARKET_ITEMS = [
-  {
-    name: 'Basmati Rice & Grains',
-    tag: 'STAPLES',
-    icon: Wheat,
-    pos: 'top-[7%] left-[4%] md:left-[6%]',
-    delay: '0.15s',
-    rot: '-rotate-6',
-    accent: 'from-amber-300/25 to-amber-500/10 border-amber-300/35 text-amber-200',
-  },
-  {
-    name: 'Filter Coffee & Tea',
-    tag: 'BEVERAGES',
-    icon: Coffee,
-    pos: 'top-[9%] right-[5%] md:right-[8%]',
-    delay: '0.3s',
-    rot: 'rotate-6',
-    accent: 'from-teal-400/25 to-emerald-500/10 border-teal-300/35 text-teal-200',
-  },
-  {
-    name: 'Fresh Farm Produce',
-    tag: 'ORGANIC',
-    icon: Apple,
-    pos: 'top-[26%] left-[2%] md:left-[12%]',
-    delay: '0.45s',
-    rot: 'rotate-3',
-    accent: 'from-emerald-400/20 to-teal-500/10 border-emerald-300/30 text-emerald-200',
-  },
-  {
-    name: 'Dairy & Essentials',
-    tag: 'FRESH',
-    icon: Milk,
-    pos: 'top-[25%] right-[2%] md:right-[13%]',
-    delay: '0.6s',
-    rot: '-rotate-3',
-    accent: 'from-amber-200/25 to-yellow-500/10 border-amber-200/35 text-amber-100',
-  },
-  {
-    name: 'Snacks & Bakery',
-    tag: 'DAILY',
-    icon: Cookie,
-    pos: 'bottom-[24%] left-[3%] md:left-[9%]',
-    delay: '0.75s',
-    rot: '-rotate-6',
-    accent: 'from-amber-400/20 to-orange-500/10 border-amber-300/30 text-amber-200',
-  },
-  {
-    name: 'Cold Drinks & Juices',
-    tag: 'CHILLED',
-    icon: CupSoda,
-    pos: 'bottom-[24%] right-[3%] md:right-[9%]',
-    delay: '0.9s',
-    rot: 'rotate-6',
-    accent: 'from-teal-300/25 to-cyan-500/10 border-teal-300/35 text-teal-200',
-  },
-  {
-    name: 'Spices & Masala',
-    tag: 'GROCERY',
-    icon: Sparkles,
-    pos: 'bottom-[9%] left-[7%] md:left-[18%]',
-    delay: '1.05s',
-    rot: 'rotate-3',
-    accent: 'from-amber-300/25 to-amber-600/10 border-amber-300/30 text-amber-200',
-  },
-  {
-    name: 'Bulk & Wholesale Packs',
-    tag: 'WHOLESALE',
-    icon: Package,
-    pos: 'bottom-[9%] right-[7%] md:right-[18%]',
-    delay: '1.2s',
-    rot: '-rotate-3',
-    accent: 'from-emerald-400/20 to-teal-600/10 border-emerald-300/30 text-emerald-200',
-  },
-  {
-    name: 'Express Cart',
-    tag: 'FAST POS',
-    icon: ShoppingCart,
-    pos: 'top-[48%] left-[1.5%] md:left-[4%] hidden sm:flex',
-    delay: '1.35s',
-    rot: 'rotate-6',
-    accent: 'from-amber-200/20 to-amber-500/10 border-amber-200/30 text-amber-100',
-  },
-  {
-    name: 'Supermarket Basket',
-    tag: 'QUALITY',
-    icon: ShoppingBasket,
-    pos: 'top-[48%] right-[1.5%] md:right-[4%] hidden sm:flex',
-    delay: '1.5s',
-    rot: '-rotate-6',
-    accent: 'from-teal-400/20 to-emerald-500/10 border-teal-300/30 text-teal-200',
-  },
+const FALLBACK_PRODUCTS = [
+  { id: 'f1', code: 'GR01', title: 'Premium Basmati Rice', category: 'Groceries', desc: 'Aged long-grain pantry staple' },
+  { id: 'f2', code: 'BV01', title: 'Filter Coffee Powder', category: 'Beverages', desc: 'Freshly roasted aromatic blend' },
+  { id: 'f3', code: 'GR02', title: 'Pure Cow Ghee', category: 'Dairy & Fresh', desc: 'Rich traditional clarified butter' },
+  { id: 'f4', code: 'BV02', title: 'Masala Tea Pack', category: 'Beverages', desc: 'Spiced Assam leaf infusion' },
+  { id: 'f5', code: 'GR03', title: 'Cold-Pressed Gingelly Oil', category: 'Groceries', desc: 'Pure unrefined cooking oil' },
+  { id: 'f6', code: 'SN01', title: 'Assorted Butter Cookies', category: 'Snacks', desc: 'Crisp oven-baked daily treat' },
+  { id: 'f7', code: 'ST01', title: 'Spiral Notebooks', category: 'Stationery', desc: 'Smooth ruled pages for daily use' },
+  { id: 'f8', code: 'GR04', title: 'Kristal Refined Salt', category: 'Groceries', desc: 'Fine free-flowing kitchen salt' },
 ];
 
-const LandingPage = ({ onComplete }) => {
+const CATEGORY_DESCRIPTIONS = {
+  Groceries: 'Essential kitchen & pantry staple',
+  Beverages: 'Refreshing daily brew & drink',
+  'Dairy & Fresh': 'Farm-fresh everyday goodness',
+  Snacks: 'Light bites & tea-time favourites',
+  Stationery: 'Everyday school & office supply',
+  Electronics: 'Reliable home utility item',
+  Apparel: 'Comfortable everyday cotton wear',
+  General: 'Trusted supermarket essential',
+};
+
+const isGenericName = (title) => /^Product\s+[A-Za-z0-9_-]+$/i.test(String(title || '').trim());
+
+const getShortDescription = (product) => {
+  if (product.desc) return product.desc;
+  const cat = product.category || 'General';
+  return CATEGORY_DESCRIPTIONS[cat] || 'Trusted supermarket essential';
+};
+
+const ProductCard3D = ({ product }) => (
+  <div
+    className="group relative w-64 sm:w-72 shrink-0 rounded-2xl p-3.5 border border-amber-200/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:scale-[1.03] hover:border-amber-300/60"
+    style={{
+      background:
+        'linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.8) 100%)',
+      boxShadow:
+        '0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(243, 229, 171, 0.16)',
+      transformStyle: 'preserve-3d',
+    }}
+  >
+    <div className="flex items-center gap-3.5">
+      <div className="w-14 h-14 shrink-0 rounded-xl bg-slate-950/75 border border-amber-200/20 flex items-center justify-center overflow-hidden p-1.5 group-hover:border-amber-300/50 transition">
+        {product.image_url ? (
+          <img
+            src={product.image_url}
+            alt={product.title}
+            className="w-full h-full object-cover rounded-lg"
+          />
+        ) : (
+          <Package size={24} className="text-amber-300/80" />
+        )}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1.5 mb-1">
+          <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-teal-400/15 text-teal-200 border border-teal-300/20 uppercase truncate">
+            {product.category || 'Supermarket'}
+          </span>
+        </div>
+
+        <h4
+          className="font-semibold text-sm text-amber-50 leading-snug truncate"
+          title={product.title}
+        >
+          {product.title}
+        </h4>
+
+        <p className="text-[11px] text-slate-300/80 mt-0.5 truncate">
+          {getShortDescription(product)}
+        </p>
+      </div>
+    </div>
+  </div>
+);
+
+const LandingPage = () => {
+  const { user } = useContext(AuthContext);
   const [storeName, setStoreName] = useState('Balamurugan Store');
-  const [fadingOut, setFadingOut] = useState(false);
+  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     let active = true;
+
     api
       .get('/settings')
       .then((res) => {
@@ -123,176 +108,210 @@ const LandingPage = ({ onComplete }) => {
         }
       })
       .catch(() => {});
+
+    api
+      .get('/products')
+      .then((res) => {
+        if (!active || !Array.isArray(res.data) || res.data.length === 0) return;
+        const customNamed = res.data.filter((p) => p.title && !isGenericName(p.title));
+        const list = customNamed.length >= 4 ? customNamed : [...customNamed, ...FALLBACK_PRODUCTS];
+        setProducts(list);
+      })
+      .catch(() => {});
+
     return () => {
       active = false;
     };
   }, []);
 
-  useEffect(() => {
-    // 4.5 seconds total intro (between 4 and 5 seconds)
-    const fadeTimer = setTimeout(() => setFadingOut(true), 4000);
-    const doneTimer = setTimeout(() => {
-      if (onComplete) onComplete();
-    }, 4500);
-
-    return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(doneTimer);
-    };
-  }, [onComplete]);
-
   const handleMouseMove = (e) => {
     const { innerWidth, innerHeight } = window;
-    const nx = (e.clientX / innerWidth - 0.5) * 10;
-    const ny = (e.clientY / innerHeight - 0.5) * -10;
+    const nx = (e.clientX / innerWidth - 0.5) * 6;
+    const ny = (e.clientY / innerHeight - 0.5) * -6;
     setTilt({ x: ny, y: nx });
   };
 
-  const handleSkip = () => {
-    setFadingOut(true);
-    setTimeout(() => {
-      if (onComplete) onComplete();
-    }, 220);
+  const ensureTrack = (items) => {
+    const base = items.length > 0 ? items : FALLBACK_PRODUCTS;
+    let expanded = [...base];
+    while (expanded.length < 8) {
+      expanded = [...expanded, ...base];
+    }
+    return [...expanded, ...expanded];
   };
+
+  const mid = Math.ceil(products.length / 2);
+  const topRowSource = products.slice(0, mid);
+  const bottomRowSource =
+    products.length > 1 ? [...products.slice(mid), ...products.slice(0, mid)] : products;
+
+  const topTrack = ensureTrack(topRowSource);
+  const bottomTrack = ensureTrack(bottomRowSource);
 
   return (
     <div
       onMouseMove={handleMouseMove}
-      className={`fixed inset-0 w-screen h-screen z-50 overflow-hidden select-none transition-all duration-500 ${
-        fadingOut ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
-      }`}
+      className="min-h-screen w-full flex flex-col justify-between overflow-x-hidden relative text-slate-100"
       style={{
         background:
-          'radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.16) 0%, rgba(15, 118, 110, 0.12) 34%, rgba(5, 8, 17, 0.98) 76%), linear-gradient(160deg, #04070E 0%, #0B1221 55%, #071A19 100%)',
+          'radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.14) 0%, rgba(15, 118, 110, 0.14) 38%, rgba(5, 8, 17, 0.98) 78%), linear-gradient(160deg, #04070E 0%, #0B1221 55%, #071A19 100%)',
       }}
     >
-      {/* Full-viewport 3D perspective floor grid */}
+      {/* Subtle 3D floor perspective grid */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-25"
+        className="fixed inset-0 pointer-events-none opacity-20"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(212, 175, 55, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.16) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(212, 175, 55, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.15) 1px, transparent 1px)',
           backgroundSize: '64px 64px',
-          transform: 'perspective(1100px) rotateX(66deg) translateY(34%) scale(1.8)',
+          transform: 'perspective(1100px) rotateX(64deg) translateY(34%) scale(1.8)',
           transformOrigin: 'center bottom',
         }}
       />
 
-      {/* Netflix-inspired 3D cinematic light ribbons across full width */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <div
-          className="w-[140vw] h-36 animate-ribbon-sweep blur-2xl"
-          style={{
-            background:
-              'linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.35) 35%, rgba(20, 184, 166, 0.35) 65%, transparent 100%)',
-          }}
-        />
-      </div>
+      {/* Top Navigation Header */}
+      <header className="relative z-20 w-full px-6 md:px-12 py-4 flex items-center justify-between border-b border-amber-200/10 backdrop-blur-md bg-slate-950/40">
+        <div className="flex items-center gap-3">
+          <div
+            className="w-10 h-10 rounded-xl flex items-center justify-center border border-amber-200/50 shadow-lg"
+            style={{
+              background: 'linear-gradient(135deg, #FAF0CA 0%, #D4AF37 55%, #8F6B1E 100%)',
+            }}
+          >
+            <Store size={20} className="text-slate-950" strokeWidth={2.2} />
+          </div>
+          <div>
+            <h2 className="text-base sm:text-lg font-bold text-amber-50 leading-tight">{storeName}</h2>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-amber-300/80">
+              Supermarket &amp; Wholesale
+            </p>
+          </div>
+        </div>
 
-      {/* Full-Page 3D Camera Stage */}
-      <div
-        className="relative w-full h-full flex items-center justify-center transition-transform duration-200 ease-out"
+        <div className="flex items-center gap-3">
+          {user ? (
+            <Link
+              to={user.role === 'ADMIN' ? '/' : '/pos'}
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold text-slate-950 transition shadow-lg hover:brightness-110"
+              style={{
+                background: 'linear-gradient(135deg, #FAF0CA 0%, #D4AF37 60%, #B68D2C 100%)',
+              }}
+            >
+              Open Workspace <ArrowRight size={16} />
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold text-slate-950 transition shadow-lg hover:brightness-110"
+              style={{
+                background: 'linear-gradient(135deg, #FAF0CA 0%, #D4AF37 60%, #B68D2C 100%)',
+              }}
+            >
+              <LogIn size={16} /> Login
+            </Link>
+          )}
+        </div>
+      </header>
+
+      {/* Center 3D Hero Section */}
+      <section className="relative z-10 px-6 pt-10 pb-8 text-center">
+        <div
+          className="max-w-4xl mx-auto transition-transform duration-200 ease-out"
+          style={{
+            perspective: '1200px',
+            transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          }}
+        >
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.4em] text-amber-300 mb-3">
+            Welcome To
+          </p>
+          <h1
+            className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-none pb-2"
+            style={{
+              background: 'linear-gradient(180deg, #FFFFFF 0%, #F3E5AB 60%, #C9A227 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+            }}
+          >
+            {storeName}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mt-3">
+            Quality groceries, daily essentials, and seamless retail billing under one roof.
+          </p>
+
+          <div className="mt-7 flex items-center justify-center">
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-xl text-sm sm:text-base font-bold text-slate-950 transition shadow-xl hover:scale-[1.02]"
+              style={{
+                background: 'linear-gradient(135deg, #FAF0CA 0%, #D4AF37 55%, #A67C1E 100%)',
+                boxShadow: '0 14px 35px rgba(212, 175, 55, 0.28)',
+              }}
+            >
+              <LogIn size={18} />
+              Login to Store
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Full-Width 2-Row 3D Scrolling Supermarket Products */}
+      <section
+        className="relative z-10 py-6 w-full overflow-hidden flex flex-col gap-5"
         style={{
-          perspective: '1400px',
-          transformStyle: 'preserve-3d',
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          maskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
         }}
       >
-        {/* 3D Pop-Out Supermarket Items distributed across the entire viewport */}
-        {SUPERMARKET_ITEMS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.name}
-              className={`absolute ${item.pos} pointer-events-none animate-item-pop-3d`}
-              style={{ animationDelay: item.delay }}
-            >
-              <div
-                className={`animate-item-drift ${item.rot} rounded-2xl px-3.5 py-2.5 sm:px-4 sm:py-3 border bg-gradient-to-br ${item.accent} backdrop-blur-md shadow-2xl flex items-center gap-3`}
-                style={{
-                  boxShadow: '0 22px 45px rgba(0, 0, 0, 0.55)',
-                }}
-              >
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-950/60 border border-white/15 flex items-center justify-center shrink-0">
-                  <Icon size={19} />
-                </div>
-                <div className="text-left">
-                  <span className="text-[9px] font-bold tracking-[0.2em] uppercase opacity-80 block">
-                    {item.tag}
-                  </span>
-                  <span className="text-xs sm:text-sm font-semibold text-amber-50 whitespace-nowrap block">
-                    {item.name}
-                  </span>
-                </div>
-              </div>
-            </div>
-          );
-        })}
-
-        {/* Centerpiece Netflix-Style 3D Brand Reveal */}
-        <div
-          className="relative z-20 text-center px-6 max-w-4xl"
-          style={{ transformStyle: 'preserve-3d' }}
-        >
-          {/* Floating 3D Gold Store Emblem */}
-          <div className="flex justify-center mb-5" style={{ transformStyle: 'preserve-3d' }}>
-            <div
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center animate-emblem-3d border border-amber-200/50"
-              style={{
-                background: 'linear-gradient(135deg, #FAF0CA 0%, #D4AF37 52%, #8F6B1E 100%)',
-                boxShadow:
-                  '0 25px 60px rgba(212, 175, 55, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.7)',
-              }}
-            >
-              <Store size={42} className="text-slate-950" strokeWidth={2.2} />
-            </div>
-          </div>
-
-          <div className="animate-netflix-reveal">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.42em] text-amber-300 mb-3">
-              Welcome To
-            </p>
-            <h1
-              className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-none pb-2"
-              style={{
-                background: 'linear-gradient(180deg, #FFFFFF 0%, #F3E5AB 58%, #C9A227 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                textShadow: '0 18px 40px rgba(0, 0, 0, 0.45)',
-              }}
-            >
-              {storeName}
-            </h1>
-            <p className="text-sm sm:text-base text-slate-300 mt-4 font-medium tracking-wide">
-              Supermarket Billing • Fresh Inventory • GST Tax Invoicing
-            </p>
+        {/* Row 1 (Top Row): Moves Right */}
+        <div className="w-full overflow-hidden py-2">
+          <div className="flex w-max gap-5 px-3 animate-marquee-right hover:[animation-play-state:paused]">
+            {topTrack.map((p, idx) => (
+              <ProductCard3D key={`row-right-${p.id}-${idx}`} product={p} />
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Full-Width Bottom Progress & Skip Control */}
-      <div className="absolute bottom-0 inset-x-0 z-30">
-        <div className="px-6 sm:px-10 pb-4 flex items-center justify-between text-xs text-slate-400">
-          <span className="tracking-wider uppercase text-[11px] font-medium text-amber-200/70">
-            Entering Store Workspace...
-          </span>
-          <button
-            type="button"
-            onClick={handleSkip}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-amber-200/25 bg-white/5 hover:bg-white/10 text-amber-200 font-semibold transition"
+        {/* Row 2 (Bottom Row): Moves Left */}
+        <div className="w-full overflow-hidden py-2">
+          <div className="flex w-max gap-5 px-3 animate-marquee-left hover:[animation-play-state:paused]">
+            {bottomTrack.map((p, idx) => (
+              <ProductCard3D key={`row-left-${p.id}-${idx}`} product={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer Strip */}
+      <footer className="relative z-10 border-t border-amber-200/10 bg-slate-950/50 backdrop-blur-md py-4 px-6 md:px-12 mt-4">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
+          <div className="flex flex-wrap items-center gap-6">
+            <span className="inline-flex items-center gap-1.5 text-amber-200/90">
+              <Wheat size={15} /> Staples &amp; Grains
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-teal-200/90">
+              <Coffee size={15} /> Beverages
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-amber-200/90">
+              <ShoppingBasket size={15} /> Daily Essentials
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-teal-200/90">
+              <Sparkles size={15} /> Wholesale &amp; Retail
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-amber-200/90">
+              <ShoppingCart size={15} /> Live POS
+            </span>
+          </div>
+
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-1.5 font-semibold text-amber-300 hover:text-amber-200 transition"
           >
-            Skip Intro <ArrowRight size={13} />
-          </button>
+            <ShieldCheck size={15} />
+            Admin &amp; Staff Login →
+          </Link>
         </div>
-        <div className="h-1 w-full bg-slate-900">
-          <div
-            className="h-full animate-progress-4-5s"
-            style={{
-              background: 'linear-gradient(90deg, #0F766E 0%, #D4AF37 55%, #FAF0CA 100%)',
-            }}
-          />
-        </div>
-      </div>
+      </footer>
     </div>
   );
 };

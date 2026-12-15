@@ -22,7 +22,7 @@ const TopNav = () => {
 
   const handleLogout = () => {
     logout();
-    navigate('/login', { state: { skipIntro: true } });
+    navigate('/');
   };
 
   const title = PAGE_TITLES[location.pathname] || 'Balamurugan Supermarket';

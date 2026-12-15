@@ -6,6 +6,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import { WarehouseProvider } from './context/WarehouseContext';
 import { AuthProvider, AuthContext } from './context/AuthContext';
 
+import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import POS from './pages/POS';
@@ -30,12 +31,26 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
   return children;
 };
 
-const HomeRedirect = () => {
-  const { user } = useContext(AuthContext);
-  if (user?.role !== 'ADMIN') {
+const RootEntry = () => {
+  const { user, loading } = useContext(AuthContext);
+  if (loading) {
+    return (
+      <div className="h-screen flex items-center justify-center bg-slate-950 text-amber-200 text-sm">
+        Loading store...
+      </div>
+    );
+  }
+  if (!user) {
+    return <LandingPage />;
+  }
+  if (user.role !== 'ADMIN') {
     return <Navigate to="/pos" replace />;
   }
-  return <Dashboard />;
+  return (
+    <Layout>
+      <Dashboard />
+    </Layout>
+  );
 };
 
 const Layout = ({ children }) => (
@@ -57,8 +72,9 @@ function App() {
         <BrowserRouter>
           <ErrorBoundary>
             <Routes>
+              <Route path="/" element={<RootEntry />} />
+              <Route path="/landing" element={<LandingPage />} />
               <Route path="/login" element={<Login />} />
-              <Route path="/" element={<ProtectedRoute><Layout><HomeRedirect /></Layout></ProtectedRoute>} />
               <Route path="/pos" element={<ProtectedRoute><Layout><POS /></Layout></ProtectedRoute>} />
               <Route path="/customers" element={<ProtectedRoute><Layout><Customers /></Layout></ProtectedRoute>} />
               <Route path="/products" element={<ProtectedRoute adminOnly><Layout><Products /></Layout></ProtectedRoute>} />
