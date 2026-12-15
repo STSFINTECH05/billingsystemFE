@@ -64,7 +64,13 @@ export const fmt2 = (val) => {
 export const fmtSigned2 = (val) => {
   const n = Number(val || 0);
   if (!Number.isFinite(n) || Math.abs(n) < 0.005) return '0.00';
-  return `${n > 0 ? '+' : '-'}${Math.abs(n).toFixed(2)}`;
+  return n.toFixed(2);
+};
+
+export const fmtGstPct = (val) => {
+  const n = Number(val || 0);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
 };
 
 export const formatInvoiceDate = (dateInput) => {
@@ -142,16 +148,16 @@ export const computeInvoiceDisplayData = (invoice, warehouse, settings) => {
       title: String(item.item_title || ''),
       hsn: item.hsn_code ? String(item.hsn_code) : '',
       mrp,
-      casePcs: `${caseCount} - ${pcsCount}`,
+      casePcs: `${caseCount}  -  ${pcsCount}`,
       caseCount,
       qty,
-      qtyText: `${qty} Pcs`,
+      qtyText: `${qty}  Pcs`,
       free: freeQty > 0 ? String(freeQty) : '',
       rate: fmt2(rate),
       discPct: discPct > 0 ? fmt2(discPct) : '',
       taxableAmount: fmt2(taxable),
       taxableRaw: taxable,
-      gstPct: gstPct > 0 ? fmt2(gstPct) : '',
+      gstPct: fmtGstPct(gstPct),
       gstRaw: gstPct,
       netRate: fmt2(netRate),
       amount: fmt2(lineTotal),

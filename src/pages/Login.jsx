@@ -1,10 +1,13 @@
 import React, { useState, useContext } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import api from '../api';
 import { AuthContext } from '../context/AuthContext';
+import LandingPage from './LandingPage';
 import { ShieldCheck, Lock, User } from 'lucide-react';
 
 const Login = () => {
+  const location = useLocation();
+  const [showLanding, setShowLanding] = useState(!location.state?.skipIntro);
   const [isStaff, setIsStaff] = useState(false);
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -37,15 +40,27 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-        <div className="p-8 text-center bg-slate-900 text-white">
-          <div className="w-14 h-14 rounded-xl bg-teal-600 mx-auto flex items-center justify-center text-white mb-4 shadow-sm">
-            <ShieldCheck size={28} />
+    <>
+      {showLanding && <LandingPage onComplete={() => setShowLanding(false)} />}
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <div className="bg-white w-full max-w-md rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+          <div
+            className="p-8 text-center text-white"
+            style={{
+              background: 'linear-gradient(135deg, #070B14 0%, #0F172A 65%, #134E4A 100%)',
+            }}
+          >
+            <div
+              className="w-14 h-14 rounded-xl mx-auto flex items-center justify-center text-slate-950 mb-4 shadow-md border border-amber-200/40"
+              style={{
+                background: 'linear-gradient(135deg, #F3E5AB 0%, #D4AF37 60%, #9A7B2C 100%)',
+              }}
+            >
+              <ShieldCheck size={28} />
+            </div>
+            <h1 className="text-xl font-bold tracking-tight text-amber-50">Balamurugan Supermarket</h1>
+            <p className="text-slate-300 text-sm mt-1">Billing & Inventory Management System</p>
           </div>
-          <h1 className="text-xl font-bold tracking-tight">Balamurugan Supermarket</h1>
-          <p className="text-slate-300 text-sm mt-1">Billing & Inventory Management System</p>
-        </div>
 
         <div className="p-8">
           <div className="flex bg-slate-100 p-1 rounded-lg mb-6">
@@ -125,6 +140,7 @@ const Login = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

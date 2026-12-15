@@ -6,29 +6,29 @@ const COL_WIDTHS_GST_LANDSCAPE = [
   '25.5%', // Item Name
   '7.5%',  // HSN Code
   '6.5%',  // MRP
-  '7.5%',  // Case - Pcs
+  '8.5%',  // Case - Pcs
   '7%',    // Qty
   '4.5%',  // Free
-  '7%',    // Rate
-  '5.5%',  // Disc. %
+  '6.5%',  // Rate
+  '5%',    // Disc. %
   '8.5%',  // Taxable Amount
-  '5%',    // GST %
-  '6%',    // Net Rate
-  '6%',    // Amount
+  '4%',    // Gst %
+  '6.5%',  // Net Rate
+  '6.5%',  // Amount
 ];
 
 const COL_WIDTHS_NONGST_LANDSCAPE = [
   '4%',    // No
-  '35%',   // Item Name (widened)
+  '34%',   // Item Name (widened)
   '8%',    // HSN Code
   '7%',    // MRP
-  '8%',    // Case - Pcs
+  '9%',    // Case - Pcs
   '7.5%',  // Qty
   '5%',    // Free
-  '7.5%',  // Rate
-  '6%',    // Disc. %
+  '7%',    // Rate
+  '6%',    // Discount
   '6%',    // Net Rate
-  '6%',    // Amount
+  '6.5%',  // Amount
 ];
 
 const COL_WIDTHS_GST_PORTRAIT = [
@@ -36,29 +36,29 @@ const COL_WIDTHS_GST_PORTRAIT = [
   '21%',   // Item Name
   '7.5%',  // HSN Code
   '6.5%',  // MRP
-  '7.5%',  // Case - Pcs
+  '8%',    // Case - Pcs
   '7%',    // Qty
   '4.5%',  // Free
-  '7%',    // Rate
-  '5.5%',  // Disc. %
+  '6.5%',  // Rate
+  '5%',    // Disc. %
   '9%',    // Taxable Amount
-  '5.5%',  // GST %
+  '4.5%',  // Gst %
   '7.5%',  // Net Rate
-  '8.5%',  // Amount
+  '9.5%',  // Amount
 ];
 
 const COL_WIDTHS_NONGST_PORTRAIT = [
   '4%',    // No
-  '31.5%', // Item Name (widened)
+  '30.5%', // Item Name (widened)
   '8%',    // HSN Code
   '7%',    // MRP
-  '8%',    // Case - Pcs
+  '8.5%',  // Case - Pcs
   '7.5%',  // Qty
   '5%',    // Free
-  '7.5%',  // Rate
-  '6%',    // Disc. %
+  '7%',    // Rate
+  '6.5%',  // Discount
   '7.5%',  // Net Rate
-  '8%',    // Amount
+  '8.5%',  // Amount
 ];
 
 const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
@@ -72,18 +72,18 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
     ? (data.isGstBill ? COL_WIDTHS_GST_LANDSCAPE : COL_WIDTHS_NONGST_LANDSCAPE)
     : (data.isGstBill ? COL_WIDTHS_GST_PORTRAIT : COL_WIDTHS_NONGST_PORTRAIT);
 
-  // Page frame dimensions matching A4 Landscape (297x210mm) or Portrait (210x297mm) with 8mm margins
   const pageStyle = isLandscape
     ? { width: '281mm', minHeight: '194mm', height: '194mm' }
     : { width: '194mm', minHeight: '281mm', height: '281mm' };
 
   const tdBase = {
     borderRight: '1px solid #000',
-    padding: '2px 4px',
+    padding: '2px 5px',
     verticalAlign: 'top',
     fontSize: isLandscape ? '10.5px' : '9.5px',
     lineHeight: '1.25',
     color: '#000',
+    fontWeight: 600,
   };
 
   const thBase = {
@@ -91,19 +91,21 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
     borderBottom: '1px solid #000',
     padding: '3px 3px',
     fontWeight: 700,
-    fontSize: isLandscape ? '10px' : '9px',
+    fontSize: isLandscape ? '10.5px' : '9.5px',
     lineHeight: '1.15',
     color: '#000',
     backgroundColor: '#fff',
     verticalAlign: 'middle',
   };
 
+  const isNonGstCompactVariant = !data.isGstBill && !data.hasBankDetails;
+
   return (
     <div className="tax-invoice-root bg-white text-black font-sans">
       {pages.map((page) => {
         const tableAreaHeight = isLandscape
-          ? (page.isLast ? '84mm' : '136mm')
-          : (page.isLast ? '156mm' : '216mm');
+          ? (page.isLast ? '82mm' : '142mm')
+          : (page.isLast ? '154mm' : '222mm');
 
         return (
           <div
@@ -128,7 +130,7 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                 fontWeight: 700,
                 fontSize: '15px',
                 letterSpacing: '0.5px',
-                marginBottom: '3px',
+                marginBottom: '2px',
                 color: '#000',
               }}
             >
@@ -151,17 +153,17 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   borderBottom: '1px solid #000',
-                  minHeight: isLandscape ? '26mm' : '30mm',
+                  minHeight: isLandscape ? '26mm' : '29mm',
                 }}
               >
                 {/* LEFT (FROM) */}
                 <div
                   style={{
                     borderRight: '1px solid #000',
-                    padding: '5px 8px',
+                    padding: '4px 8px',
                     display: 'flex',
                     alignItems: 'flex-start',
-                    gap: '8px',
+                    gap: '10px',
                   }}
                 >
                   {data.from.logoUrl && (
@@ -169,10 +171,11 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                       src={data.from.logoUrl}
                       alt="Logo"
                       style={{
-                        width: '44px',
-                        height: '44px',
+                        width: '54px',
+                        height: '54px',
                         objectFit: 'contain',
                         flexShrink: 0,
+                        marginTop: '2px',
                       }}
                     />
                   )}
@@ -182,7 +185,7 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                         style={{
                           fontFamily: 'Georgia, "Times New Roman", Times, serif',
                           fontWeight: 700,
-                          fontSize: '15px',
+                          fontSize: '17px',
                           lineHeight: '1.15',
                           marginBottom: '2px',
                         }}
@@ -190,17 +193,17 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                         {data.from.name}
                       </div>
                     )}
-                    {data.from.address && <div>{data.from.address}</div>}
-                    {data.from.cityStatePin && <div>{data.from.cityStatePin}</div>}
+                    {data.from.address && <div style={{ fontWeight: 600 }}>{data.from.address}</div>}
+                    {data.from.cityStatePin && <div style={{ fontWeight: 600 }}>{data.from.cityStatePin}</div>}
                     {(data.from.mobile || data.from.email) && (
-                      <div>
+                      <div style={{ fontWeight: 700 }}>
                         {data.from.mobile && <span>Mob. : {data.from.mobile}</span>}
                         {data.from.mobile && data.from.email && <span>&nbsp;&nbsp;</span>}
                         {data.from.email && <span>Email: {data.from.email}</span>}
                       </div>
                     )}
                     {data.from.gstin && (
-                      <div style={{ fontWeight: 600 }}>GST : {data.from.gstin}</div>
+                      <div style={{ fontWeight: 700 }}>GST : {data.from.gstin}</div>
                     )}
                   </div>
                 </div>
@@ -208,7 +211,7 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                 {/* RIGHT (TO) */}
                 <div
                   style={{
-                    padding: '5px 8px',
+                    padding: '4px 8px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -218,22 +221,29 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                   }}
                 >
                   <div>
-                    <div>
-                      <span>To.&nbsp;&nbsp;</span>
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
+                      <span style={{ fontWeight: 600 }}>To.</span>
                       <span style={{ fontWeight: 700, fontSize: '12px' }}>{data.to.name}</span>
                     </div>
                     {data.to.addressLines.map((line, i) => (
-                      <div key={i} style={{ paddingLeft: '22px', whiteSpace: 'pre-wrap' }}>
+                      <div key={i} style={{ paddingLeft: '24px', fontWeight: 600, whiteSpace: 'pre-wrap' }}>
                         {line}
                       </div>
                     ))}
-                    {data.to.phone && (
-                      <div style={{ paddingLeft: '22px' }}>Mob. : {data.to.phone}</div>
-                    )}
                   </div>
-                  {data.to.gstin && (
-                    <div style={{ textAlign: 'right', fontWeight: 600, marginTop: '3px' }}>
-                      GST: {data.to.gstin}
+                  {(data.to.phone || data.to.gstin) && (
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'baseline',
+                        paddingLeft: '24px',
+                        marginTop: '3px',
+                        fontWeight: 700,
+                      }}
+                    >
+                      <span>{data.to.phone || ''}</span>
+                      <span>{data.to.gstin ? `GST:  ${data.to.gstin}` : ''}</span>
                     </div>
                   )}
                 </div>
@@ -246,13 +256,13 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                   gridTemplateColumns: '1fr 1fr 1fr',
                   borderBottom: '1px solid #000',
                   padding: '3px 8px',
-                  fontSize: '11px',
-                  fontWeight: 600,
+                  fontSize: '11.5px',
+                  fontWeight: 700,
                 }}
               >
-                <div>Bill No. : {data.billNo}</div>
-                <div style={{ textAlign: 'center' }}>Date: {data.dateStr}</div>
-                <div style={{ textAlign: 'right' }}>Area : {data.area}</div>
+                <div>Bill No. :&nbsp;&nbsp;{data.billNo}</div>
+                <div style={{ textAlign: 'center' }}>Date:&nbsp;&nbsp;{data.dateStr}</div>
+                <div style={{ textAlign: 'center' }}>Area :&nbsp;&nbsp;{data.area}</div>
               </div>
 
               {/* D. Product Table */}
@@ -273,34 +283,38 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                   <thead>
                     <tr>
                       <th style={{ ...thBase, textAlign: 'center' }}>No</th>
-                      <th style={{ ...thBase, textAlign: 'left', paddingLeft: '5px' }}>Item Name</th>
+                      <th style={{ ...thBase, textAlign: 'left', paddingLeft: '6px' }}>Item Name</th>
                       <th style={{ ...thBase, textAlign: 'center' }}>
                         HSN<br />Code
                       </th>
-                      <th style={{ ...thBase, textAlign: 'right' }}>MRP</th>
+                      <th style={{ ...thBase, textAlign: 'center' }}>MRP</th>
+                      <th style={{ ...thBase, textAlign: 'center' }}>Case - Pcs</th>
+                      <th style={{ ...thBase, textAlign: 'right', paddingRight: '5px' }}>Qty</th>
+                      <th style={{ ...thBase, textAlign: 'center' }}>Free</th>
+                      <th style={{ ...thBase, textAlign: 'center' }}>Rate</th>
                       <th style={{ ...thBase, textAlign: 'center' }}>
-                        Case -<br />Pcs
-                      </th>
-                      <th style={{ ...thBase, textAlign: 'right' }}>Qty</th>
-                      <th style={{ ...thBase, textAlign: 'right' }}>Free</th>
-                      <th style={{ ...thBase, textAlign: 'right' }}>Rate</th>
-                      <th style={{ ...thBase, textAlign: 'right' }}>
-                        Disc.<br />%
+                        {data.isGstBill ? (
+                          <>
+                            Disc.<br />%
+                          </>
+                        ) : (
+                          'Discount'
+                        )}
                       </th>
                       {data.isGstBill && (
-                        <th style={{ ...thBase, textAlign: 'right' }}>
+                        <th style={{ ...thBase, textAlign: 'center' }}>
                           Taxable<br />Amount
                         </th>
                       )}
                       {data.isGstBill && (
-                        <th style={{ ...thBase, textAlign: 'right' }}>
-                          GST<br />%
+                        <th style={{ ...thBase, textAlign: 'center' }}>
+                          Gst<br />%
                         </th>
                       )}
-                      <th style={{ ...thBase, textAlign: 'right' }}>
+                      <th style={{ ...thBase, textAlign: 'center' }}>
                         Net<br />Rate
                       </th>
-                      <th style={{ ...thBase, textAlign: 'right', borderRight: 'none' }}>Amount</th>
+                      <th style={{ ...thBase, textAlign: 'center', borderRight: 'none' }}>Amount</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -311,7 +325,7 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                           style={{
                             ...tdBase,
                             textAlign: 'left',
-                            paddingLeft: '5px',
+                            paddingLeft: '6px',
                             wordBreak: 'break-word',
                             whiteSpace: 'normal',
                           }}
@@ -333,7 +347,7 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                           <td style={{ ...tdBase, textAlign: 'right' }}>{row.taxableAmount}</td>
                         )}
                         {data.isGstBill && (
-                          <td style={{ ...tdBase, textAlign: 'right' }}>{row.gstPct}</td>
+                          <td style={{ ...tdBase, textAlign: 'center' }}>{row.gstPct}</td>
                         )}
                         <td style={{ ...tdBase, textAlign: 'right' }}>{row.netRate}</td>
                         <td style={{ ...tdBase, textAlign: 'right', borderRight: 'none' }}>
@@ -361,322 +375,227 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                 </table>
               </div>
 
-              {/* Non-final page footer inside box */}
-              {!page.isLast && (
+              {/* E. Final Page Summary Block (Exact 2-column split matching Image 2 & Image 3) */}
+              {page.isLast && (
                 <div
                   style={{
                     borderTop: '1px solid #000',
-                    padding: '4px 8px',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    fontSize: '10.5px',
-                    fontWeight: 700,
+                    display: 'grid',
+                    gridTemplateColumns: '1.8fr 1fr',
                   }}
                 >
-                  <span>Continued....{page.pageNumber}</span>
-                  <span>
-                    Page {page.pageNumber} of {page.totalPages}
-                  </span>
-                </div>
-              )}
-
-              {/* E. Final Page Summary Block */}
-              {page.isLast && (
-                <div style={{ borderTop: '1px solid #000' }}>
-                  {/* Row 1: Amount in words */}
-                  <div
-                    style={{
-                      borderBottom: '1px solid #000',
-                      padding: '3px 8px',
-                      fontSize: '10.5px',
-                      fontWeight: 600,
-                    }}
-                  >
-                    {data.amountInWords}
-                  </div>
-
-                  {/* Row 2: Total Qty, Tot.Case, C.Disc */}
-                  <div
-                    style={{
-                      borderBottom: '1px solid #000',
-                      padding: '3px 8px',
-                      fontSize: '10.5px',
-                      fontWeight: 600,
-                      display: 'flex',
-                      gap: '24px',
-                    }}
-                  >
-                    <span>Total Qty =&gt; {data.totalQty}</span>
-                    <span>Tot.Case =&gt; {data.totalCases}</span>
-                    <span>C.Disc. =&gt; {fmt2(data.cashDiscount)}</span>
-                  </div>
-
-                  {/* Bottom 3-Column Grid: GST Summary | Bank Details | Totals & Signature */}
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: isLandscape ? '1.35fr 1fr 1.1fr' : '1.3fr 0.9fr 1.1fr',
-                    }}
-                  >
-                    {/* Left-bottom: GST Summary Table (or empty box if non-GST) */}
-                    <div style={{ borderRight: '1px solid #000' }}>
-                      {data.isGstBill ? (
-                        <table
-                          style={{
-                            width: '100%',
-                            height: '100%',
-                            borderCollapse: 'collapse',
-                            fontSize: '9.5px',
-                          }}
-                        >
-                          <thead>
-                            <tr>
-                              <th
-                                style={{
-                                  borderBottom: '1px solid #000',
-                                  borderRight: '1px solid #000',
-                                  padding: '2px 4px',
-                                  textAlign: 'left',
-                                }}
-                              >
-                                GST
-                              </th>
-                              <th
-                                style={{
-                                  borderBottom: '1px solid #000',
-                                  borderRight: '1px solid #000',
-                                  padding: '2px 4px',
-                                  textAlign: 'right',
-                                }}
-                              >
-                                Taxable Amount
-                              </th>
-                              {data.isInterState ? (
-                                <th
-                                  style={{
-                                    borderBottom: '1px solid #000',
-                                    padding: '2px 4px',
-                                    textAlign: 'right',
-                                  }}
-                                >
-                                  IGST
-                                </th>
-                              ) : (
-                                <>
-                                  <th
-                                    style={{
-                                      borderBottom: '1px solid #000',
-                                      borderRight: '1px solid #000',
-                                      padding: '2px 4px',
-                                      textAlign: 'right',
-                                    }}
-                                  >
-                                    CGST
-                                  </th>
-                                  <th
-                                    style={{
-                                      borderBottom: '1px solid #000',
-                                      padding: '2px 4px',
-                                      textAlign: 'right',
-                                    }}
-                                  >
-                                    SGST
-                                  </th>
-                                </>
-                              )}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {data.gstSlabs.map((slab) => (
-                              <tr key={slab.label}>
-                                <td
-                                  style={{
-                                    borderBottom: '1px solid #000',
-                                    borderRight: '1px solid #000',
-                                    padding: '1.5px 4px',
-                                  }}
-                                >
-                                  {slab.label}
-                                </td>
-                                <td
-                                  style={{
-                                    borderBottom: '1px solid #000',
-                                    borderRight: '1px solid #000',
-                                    padding: '1.5px 4px',
-                                    textAlign: 'right',
-                                  }}
-                                >
-                                  {slab.taxable}
-                                </td>
-                                {data.isInterState ? (
-                                  <td
-                                    style={{
-                                      borderBottom: '1px solid #000',
-                                      padding: '1.5px 4px',
-                                      textAlign: 'right',
-                                    }}
-                                  >
-                                    {slab.igst}
-                                  </td>
-                                ) : (
-                                  <>
-                                    <td
-                                      style={{
-                                        borderBottom: '1px solid #000',
-                                        borderRight: '1px solid #000',
-                                        padding: '1.5px 4px',
-                                        textAlign: 'right',
-                                      }}
-                                    >
-                                      {slab.cgst}
-                                    </td>
-                                    <td
-                                      style={{
-                                        borderBottom: '1px solid #000',
-                                        padding: '1.5px 4px',
-                                        textAlign: 'right',
-                                      }}
-                                    >
-                                      {slab.sgst}
-                                    </td>
-                                  </>
-                                )}
-                              </tr>
-                            ))}
-                            <tr style={{ fontWeight: 700 }}>
-                              <td
-                                style={{
-                                  borderRight: '1px solid #000',
-                                  padding: '2px 4px',
-                                }}
-                              >
-                                TOTAL
-                              </td>
-                              <td
-                                style={{
-                                  borderRight: '1px solid #000',
-                                  padding: '2px 4px',
-                                  textAlign: 'right',
-                                }}
-                              >
-                                {data.gstTotals.taxable > 0 ? fmt2(data.gstTotals.taxable) : ''}
-                              </td>
-                              {data.isInterState ? (
-                                <td style={{ padding: '2px 4px', textAlign: 'right' }}>
-                                  {data.gstTotals.igst > 0 ? fmt2(data.gstTotals.igst) : ''}
-                                </td>
-                              ) : (
-                                <>
-                                  <td
-                                    style={{
-                                      borderRight: '1px solid #000',
-                                      padding: '2px 4px',
-                                      textAlign: 'right',
-                                    }}
-                                  >
-                                    {data.gstTotals.cgst > 0 ? fmt2(data.gstTotals.cgst) : ''}
-                                  </td>
-                                  <td style={{ padding: '2px 4px', textAlign: 'right' }}>
-                                    {data.gstTotals.sgst > 0 ? fmt2(data.gstTotals.sgst) : ''}
-                                  </td>
-                                </>
-                              )}
-                            </tr>
-                          </tbody>
-                        </table>
-                      ) : (
-                        <div style={{ padding: '6px 8px', fontSize: '9.5px' }} />
-                      )}
-                    </div>
-
-                    {/* Middle-bottom: BANK DETAILS (hidden if empty) */}
+                  {/* LEFT SIDE (~64%): Words + Qty/Case/Disc + (GST & Bank OR Non-GST Signatory) */}
+                  <div style={{ borderRight: '1px solid #000', display: 'flex', flexDirection: 'column' }}>
+                    {/* Row 1: Amount in words */}
                     <div
                       style={{
-                        borderRight: '1px solid #000',
-                        padding: '4px 6px',
-                        fontSize: '9.5px',
-                        lineHeight: '1.35',
+                        borderBottom: '1px solid #000',
+                        padding: '3px 8px',
+                        fontSize: '10.5px',
+                        fontWeight: 700,
                       }}
                     >
-                      {data.hasBankDetails && (
-                        <div>
-                          <div style={{ fontWeight: 700, textDecoration: 'underline', marginBottom: '2px' }}>
-                            BANK DETAILS
-                          </div>
-                          {data.bank.bankName && (
-                            <div>
-                              <span style={{ fontWeight: 600 }}>Bank :</span> {data.bank.bankName}
-                            </div>
+                      {data.amountInWords}
+                    </div>
+
+                    {/* Row 2: Total Qty, Tot.Case, C.Disc */}
+                    <div
+                      style={{
+                        borderBottom: '1px solid #000',
+                        padding: '3px 8px',
+                        fontSize: '10.5px',
+                        fontWeight: 700,
+                        display: 'grid',
+                        gridTemplateColumns: '1fr 1fr 1fr',
+                      }}
+                    >
+                      <span>Total Qty =&gt;&nbsp;&nbsp;{data.totalQty}</span>
+                      <span>Tot.Case =&gt;&nbsp;&nbsp;{data.totalCases > 0 ? data.totalCases : ''}</span>
+                      <span>C.Disc. =&gt;&nbsp;&nbsp;{data.cashDiscount > 0 ? fmt2(data.cashDiscount) : ''}</span>
+                    </div>
+
+                    {/* Row 3 */}
+                    {isNonGstCompactVariant ? (
+                      <div
+                        style={{
+                          flex: 1,
+                          minHeight: '22mm',
+                          padding: '6px 12px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          alignItems: 'flex-start',
+                        }}
+                      >
+                        <div
+                          style={{
+                            fontFamily: 'Georgia, "Times New Roman", Times, serif',
+                            fontWeight: 700,
+                            fontSize: '15px',
+                          }}
+                        >
+                          {data.from.signatureName}
+                        </div>
+                        <div style={{ fontSize: '11px', fontWeight: 700 }}>
+                          Authorised Signatory
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        style={{
+                          flex: 1,
+                          display: 'grid',
+                          gridTemplateColumns: '1.28fr 1fr',
+                        }}
+                      >
+                        {/* Left-bottom: GST Summary Table (clean borderless interior, only header line & line above TOTAL) */}
+                        <div style={{ borderRight: '1px solid #000', padding: '2px 6px' }}>
+                          {data.isGstBill && (
+                            <table
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                borderCollapse: 'collapse',
+                                fontSize: '10px',
+                                fontWeight: 700,
+                              }}
+                            >
+                              <thead>
+                                <tr>
+                                  <th style={{ padding: '2px 3px', textAlign: 'left' }}>GST</th>
+                                  <th style={{ padding: '2px 3px', textAlign: 'right' }}>Taxable Amount</th>
+                                  {data.isInterState ? (
+                                    <th style={{ padding: '2px 3px', textAlign: 'right' }}>IGST</th>
+                                  ) : (
+                                    <>
+                                      <th style={{ padding: '2px 3px', textAlign: 'right' }}>CGST</th>
+                                      <th style={{ padding: '2px 3px', textAlign: 'right' }}>SGST</th>
+                                    </>
+                                  )}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {data.gstSlabs.map((slab) => (
+                                  <tr key={slab.label}>
+                                    <td style={{ padding: '1px 3px', textAlign: 'left' }}>{slab.label} :</td>
+                                    <td style={{ padding: '1px 3px', textAlign: 'right' }}>{slab.taxable}</td>
+                                    {data.isInterState ? (
+                                      <td style={{ padding: '1px 3px', textAlign: 'right' }}>{slab.igst}</td>
+                                    ) : (
+                                      <>
+                                        <td style={{ padding: '1px 3px', textAlign: 'right' }}>{slab.cgst}</td>
+                                        <td style={{ padding: '1px 3px', textAlign: 'right' }}>{slab.sgst}</td>
+                                      </>
+                                    )}
+                                  </tr>
+                                ))}
+                                <tr style={{ borderTop: '1px solid #000', fontWeight: 700 }}>
+                                  <td style={{ padding: '2px 3px', textAlign: 'left' }}>TOTAL :</td>
+                                  <td style={{ padding: '2px 3px', textAlign: 'right' }}>
+                                    {data.gstTotals.taxable > 0 ? fmt2(data.gstTotals.taxable) : ''}
+                                  </td>
+                                  {data.isInterState ? (
+                                    <td style={{ padding: '2px 3px', textAlign: 'right' }}>
+                                      {data.gstTotals.igst > 0 ? fmt2(data.gstTotals.igst) : ''}
+                                    </td>
+                                  ) : (
+                                    <>
+                                      <td style={{ padding: '2px 3px', textAlign: 'right' }}>
+                                        {data.gstTotals.cgst > 0 ? fmt2(data.gstTotals.cgst) : ''}
+                                      </td>
+                                      <td style={{ padding: '2px 3px', textAlign: 'right' }}>
+                                        {data.gstTotals.sgst > 0 ? fmt2(data.gstTotals.sgst) : ''}
+                                      </td>
+                                    </>
+                                  )}
+                                </tr>
+                              </tbody>
+                            </table>
                           )}
-                          {data.bank.holder && (
+                        </div>
+
+                        {/* Middle-bottom: Bank Details */}
+                        <div style={{ padding: '3px 8px', fontSize: '10px', lineHeight: '1.35', fontWeight: 700 }}>
+                          {data.hasBankDetails && (
                             <div>
-                              <span style={{ fontWeight: 600 }}>Holder :</span> {data.bank.holder}
-                            </div>
-                          )}
-                          {data.bank.accountNo && (
-                            <div>
-                              <span style={{ fontWeight: 600 }}>Ac/No :</span> {data.bank.accountNo}
-                            </div>
-                          )}
-                          {data.bank.ifsc && (
-                            <div>
-                              <span style={{ fontWeight: 600 }}>IFSC Code :</span> {data.bank.ifsc}
-                            </div>
-                          )}
-                          {data.bank.micr && (
-                            <div>
-                              <span style={{ fontWeight: 600 }}>MICR Code :</span> {data.bank.micr}
-                            </div>
-                          )}
-                          {data.bank.branch && (
-                            <div>
-                              <span style={{ fontWeight: 600 }}>Branch :</span> {data.bank.branch}
+                              <div
+                                style={{
+                                  textAlign: 'center',
+                                  fontFamily: 'Georgia, "Times New Roman", Times, serif',
+                                  fontSize: '11.5px',
+                                  fontWeight: 700,
+                                  marginBottom: '2px',
+                                }}
+                              >
+                                Bank Details
+                              </div>
+                              {(data.bank.holder || data.from.name) && (
+                                <div
+                                  style={{
+                                    fontFamily: 'Georgia, "Times New Roman", Times, serif',
+                                    fontSize: '11px',
+                                    fontWeight: 700,
+                                  }}
+                                >
+                                  {data.bank.holder || data.from.name}
+                                </div>
+                              )}
+                              {data.bank.bankName && <div>Bank : {data.bank.bankName}</div>}
+                              {data.bank.accountNo && <div>Ac /No : {data.bank.accountNo}</div>}
+                              {data.bank.ifsc && <div>IFSC Code : {data.bank.ifsc}</div>}
+                              {data.bank.micr && <div>MICR Code : {data.bank.micr}</div>}
+                              {data.bank.branch && <div>Branch : {data.bank.branch}</div>}
                             </div>
                           )}
                         </div>
-                      )}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* RIGHT SIDE (~36%): Total Amount + Rounded Off | Net Amount | Authorised Signatory */}
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    {/* Top Totals Box */}
+                    <div
+                      style={{
+                        borderBottom: '1px solid #000',
+                        padding: '4px 10px',
+                        fontSize: '11px',
+                        fontWeight: 700,
+                      }}
+                    >
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 16px 1fr', alignItems: 'center', marginBottom: '2px' }}>
+                        <span>Total Amount</span>
+                        <span style={{ textAlign: 'center' }}>:</span>
+                        <span style={{ textAlign: 'right' }}>{fmt2(data.totalAmount)}</span>
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 16px 1fr', alignItems: 'center', marginBottom: '2px' }}>
+                        <span>Rounded Off</span>
+                        <span style={{ textAlign: 'center' }}>:</span>
+                        <span style={{ textAlign: 'right' }}>{fmtSigned2(data.roundOff)}</span>
+                      </div>
+                      <div style={{ textAlign: 'right' }}>{fmt2(data.cashDiscount)}</div>
                     </div>
 
-                    {/* Right-bottom: Stacked Totals & Authorised Signatory */}
-                    <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <div
-                        style={{
-                          borderBottom: '1px solid #000',
-                          padding: '2px 8px',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          fontSize: '10.5px',
-                        }}
-                      >
-                        <span>Total Amount</span>
-                        <span style={{ fontWeight: 600 }}>{fmt2(data.totalAmount)}</span>
-                      </div>
-                      <div
-                        style={{
-                          borderBottom: '1px solid #000',
-                          padding: '2px 8px',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          fontSize: '10.5px',
-                        }}
-                      >
-                        <span>Rounded Off</span>
-                        <span style={{ fontWeight: 600 }}>{fmtSigned2(data.roundOff)}</span>
-                      </div>
-                      <div
-                        style={{
-                          borderBottom: '1px solid #000',
-                          padding: '3px 8px',
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          fontSize: '13px',
-                          fontWeight: 700,
-                        }}
-                      >
-                        <span>NET AMOUNT</span>
-                        <span>{fmt2(data.netAmount)}</span>
-                      </div>
+                    {/* Net Amount Box */}
+                    <div
+                      style={{
+                        borderBottom: isNonGstCompactVariant ? 'none' : '1px solid #000',
+                        padding: '5px 10px',
+                        display: 'grid',
+                        gridTemplateColumns: '1fr 16px 1fr',
+                        alignItems: 'center',
+                        fontSize: '12.5px',
+                        fontWeight: 700,
+                        flex: isNonGstCompactVariant ? 1 : 'none',
+                      }}
+                    >
+                      <span>Net Amount</span>
+                      <span style={{ textAlign: 'center' }}>:</span>
+                      <span style={{ textAlign: 'right', fontSize: '13.5px' }}>{fmt2(data.netAmount)}</span>
+                    </div>
+
+                    {/* Signature Box (standard GST / Bank layout) */}
+                    {!isNonGstCompactVariant && (
                       <div
                         style={{
                           flex: 1,
@@ -685,41 +604,63 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                           display: 'flex',
                           flexDirection: 'column',
                           justifyContent: 'space-between',
-                          alignItems: 'flex-end',
-                          fontSize: '10px',
+                          alignItems: 'center',
                         }}
                       >
-                        <div style={{ fontWeight: 600 }}>Authorised Signatory</div>
+                        <div style={{ fontSize: '11px', fontWeight: 700 }}>Authorised Signatory</div>
                         {data.from.signatureName && (
-                          <div style={{ fontWeight: 700, fontSize: '10.5px' }}>
+                          <div
+                            style={{
+                              fontFamily: 'Georgia, "Times New Roman", Times, serif',
+                              fontWeight: 700,
+                              fontSize: '13px',
+                            }}
+                          >
                             {data.from.signatureName}
                           </div>
                         )}
                       </div>
-                    </div>
+                    )}
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Footer line & Page X of Y below outer box */}
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                paddingTop: '2px',
-                fontSize: '9px',
-                color: '#000',
-              }}
-            >
-              <span>{page.isLast ? data.from.invoiceFooter : ''}</span>
-              {page.isLast && (
-                <span style={{ fontWeight: 600 }}>
-                  Page {page.pageNumber} of {page.totalPages}
-                </span>
-              )}
-            </div>
+            {/* Below Outer Box: Continued....N (non-final) OR Invoice Footer & Page X of Y */}
+            {!page.isLast ? (
+              <div
+                style={{
+                  textAlign: 'center',
+                  fontFamily: 'Georgia, "Times New Roman", Times, serif',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  paddingTop: '3px',
+                  color: '#000',
+                }}
+              >
+                Continued....{page.pageNumber}
+              </div>
+            ) : (
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  paddingTop: '2px',
+                  fontSize: '9.5px',
+                  fontWeight: 600,
+                  fontStyle: 'italic',
+                  color: '#000',
+                }}
+              >
+                <span>{data.from.invoiceFooter}</span>
+                {page.totalPages > 1 && (
+                  <span style={{ fontStyle: 'normal' }}>
+                    Page {page.pageNumber} of {page.totalPages}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         );
       })}
