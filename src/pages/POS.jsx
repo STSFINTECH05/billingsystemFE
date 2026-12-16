@@ -1000,19 +1000,39 @@ const POS = () => {
 
       {/* Welcome Balamurugan Overlay */}
       {showWelcome && (
-        <div className="fixed inset-0 z-[100] bg-slate-900/95 flex flex-col items-center justify-center animate-in fade-in duration-1000 backdrop-blur-sm">
-          <div className="text-center space-y-6">
-            <h1 className="text-5xl md:text-7xl text-amber-500 font-serif italic drop-shadow-[0_0_15px_rgba(217,119,6,0.5)]">
-              Welcome to Balamurugan Shop
+        <div className="fixed inset-0 z-[100] bg-slate-900/95 flex flex-col items-center justify-center animate-in fade-in duration-1000 backdrop-blur-sm p-4">
+          <div className="text-center space-y-6 max-w-2xl mx-auto flex flex-col items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Batu_Caves_Murugan_statue.jpg" alt="Lord Murugan" className="w-32 h-48 md:w-48 md:h-64 object-cover rounded-full border-4 border-amber-500/30 shadow-[0_0_30px_rgba(217,119,6,0.3)] mb-4" />
+            <h1 className="text-5xl md:text-7xl text-amber-500 italic drop-shadow-[0_0_15px_rgba(217,119,6,0.5)]" style={{ fontFamily: "'Great Vibes', cursive" }}>
+              Balamurugan Shop
             </h1>
-            <p className="text-amber-200/70 text-lg md:text-xl font-medium tracking-wide">
-              May Lord Murugan bless your work.
-            </p>
+            <div className="space-y-2">
+              <p className="text-amber-200/90 text-lg md:text-xl font-medium tracking-wide">
+                வணக்கம் • Welcome to Balamurugan Shop
+              </p>
+              <p className="text-emerald-400/90 text-sm md:text-base font-medium tracking-wide uppercase">
+                Staff Session Verified & Active
+              </p>
+            </div>
+
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mt-8 w-full max-w-md backdrop-blur-md">
+               <div className="grid grid-cols-2 gap-4 text-left text-sm">
+                 <div>
+                   <p className="text-slate-400 text-xs uppercase mb-1">Active Staff</p>
+                   <p className="text-slate-100 font-semibold">{user?.name || 'Staff Member'}</p>
+                 </div>
+                 <div>
+                   <p className="text-slate-400 text-xs uppercase mb-1">Assigned Shop</p>
+                   <p className="text-slate-100 font-semibold">{activeWarehouse?.name || 'Main Shop'}</p>
+                 </div>
+               </div>
+            </div>
+
             <button
               onClick={() => setShowWelcome(false)}
-              className="mt-12 text-white/50 hover:text-white border border-white/20 px-8 py-2.5 rounded-full text-sm font-semibold transition"
+              className="mt-8 text-amber-950 bg-amber-500 hover:bg-amber-400 px-8 py-3 rounded-full font-bold transition shadow-[0_0_20px_rgba(217,119,6,0.4)] hover:shadow-[0_0_30px_rgba(217,119,6,0.6)]"
             >
-              Continue to Billing
+              Enter Live POS Billing &rarr;
             </button>
           </div>
         </div>
