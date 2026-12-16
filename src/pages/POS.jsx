@@ -63,6 +63,7 @@ const POS = () => {
   const [viewInvoice, setViewInvoice] = useState(null);
   const [modalAction, setModalAction] = useState(null);
   const [businessSettings, setBusinessSettings] = useState({});
+  const [showWelcome, setShowWelcome] = useState(false);
 
   useEffect(() => {
     if (activeWarehouse) {
