@@ -65,6 +65,13 @@ const POS = () => {
   const [businessSettings, setBusinessSettings] = useState({});
   const [showWelcome, setShowWelcome] = useState(false);
 
+  // Staff Session Config State
+  const [native, setNative] = useState('');
+  const [shop, setShop] = useState('');
+  const [ownerDetails, setOwnerDetails] = useState('');
+  const [productItem, setProductItem] = useState('');
+  const [qtyWanted, setQtyWanted] = useState('');
+
   useEffect(() => {
     if (activeWarehouse) {
       loadPOSData();
@@ -562,7 +569,54 @@ const POS = () => {
         </div>
 
         {/* Right: Live POS Billing */}
-        <div className="xl:col-span-5 card-container flex flex-col p-5 space-y-4">
+        <div className="xl:col-span-5 card-container flex flex-col p-5 space-y-4 relative">
+
+          {/* STAFF CONFIGURATION OVERLAY (Only visible for STAFF) */}
+          {isStaff && (
+            <div className="absolute inset-0 z-10 bg-white/95 backdrop-blur flex flex-col p-6 rounded-2xl border-2 border-brand-accent/20">
+              <h2 className="font-bold text-xl text-slate-900 mb-6">Staff Session Configuration</h2>
+
+              <div className="grid grid-cols-1 gap-5 flex-1">
+                <div className="space-y-4">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <p className="text-sm text-slate-700 font-medium">Enter your name: <span className="font-bold text-slate-900">{user?.name || 'dsdsa'}</span></p>
+                    <p className="text-sm text-slate-700 font-medium">Your number: <span className="font-bold text-slate-900">{user?.phone || '9088888888'}</span></p>
+                  </div>
+
+                  <select className="input-field py-2.5" value={native} onChange={e=>setNative(e.target.value)}>
+                    <option value="">Choose Native</option>
+                    <option value="Madurai">Madurai</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                  </select>
+
+                  <select className="input-field py-2.5" value={shop} onChange={e=>setShop(e.target.value)}>
+                    <option value="">Choose Shop</option>
+                    <option value="Balamurugan Supermarket">Balamurugan Supermarket</option>
+                    <option value="Balamurugan Wholesale">Balamurugan Wholesale</option>
+                  </select>
+
+                  <input className="input-field py-2.5" placeholder="Enter Shop Owner Name & Number" value={ownerDetails} onChange={e=>setOwnerDetails(e.target.value)} />
+                </div>
+
+                <div className="space-y-4 flex flex-col justify-end">
+                  <input className="input-field py-2.5" placeholder="Add Product Item" value={productItem} onChange={e=>setProductItem(e.target.value)} />
+                  <input className="input-field py-2.5" type="number" placeholder="QTY YOU WANT" value={qtyWanted} onChange={e=>setQtyWanted(e.target.value)} />
+
+                  <button onClick={() => setShowWelcome(true)} className="w-full bg-[#D97706] hover:bg-amber-700 text-white font-bold text-xl py-4 rounded-xl shadow-lg transition-transform active:scale-95 mt-4 tracking-wide">
+                    SUMMIT
+                  </button>
+                </div>
+              </div>
+
+              <div className="absolute bottom-4 right-4">
+                <button className="text-xs font-bold text-red-500 border border-red-200 bg-red-50/80 rounded-full px-4 py-1.5 hover:bg-red-100 transition shadow-sm">
+                  Order History
+                </button>
+              </div>
+            </div>
+          )}
+
           <div className="flex items-center justify-between border-b border-slate-200 pb-3">
             <h2 className="font-bold text-lg text-slate-900">Live POS Billing</h2>
             <span className="text-xs font-semibold text-slate-500">
@@ -1016,16 +1070,9 @@ const POS = () => {
             </div>
 
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mt-8 w-full max-w-md backdrop-blur-md">
-               <div className="grid grid-cols-2 gap-4 text-left text-sm">
-                 <div>
-                   <p className="text-slate-400 text-xs uppercase mb-1">Active Staff</p>
-                   <p className="text-slate-100 font-semibold">{user?.name || 'Staff Member'}</p>
-                 </div>
-                 <div>
-                   <p className="text-slate-400 text-xs uppercase mb-1">Assigned Shop</p>
-                   <p className="text-slate-100 font-semibold">{activeWarehouse?.name || 'Main Shop'}</p>
-                 </div>
-               </div>
+               <p className="text-slate-100 font-semibold text-sm md:text-base">
+                 Staff: {user?.name || 'dsdsa'} ({user?.role || 'CASHIER'}) | Shop: {shop || 'Balamurugan Supermarket'} | Native: {native || 'Madurai'}
+               </p>
             </div>
 
             <button
