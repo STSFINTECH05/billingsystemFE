@@ -24,6 +24,11 @@ const Staff = () => {
   const [feedback, setFeedback] = useState({ type: '', text: '' });
   const [modalError, setModalError] = useState('');
 
+  // Staff Orders State
+  const [showOrdersModal, setShowOrdersModal] = useState(false);
+  const [activeStaffOrders, setActiveStaffOrders] = useState([]);
+  const [selectedStaffName, setSelectedStaffName] = useState('');
+
   useEffect(() => {
     loadData();
   }, []);
@@ -114,6 +119,26 @@ const Staff = () => {
       } catch (err) {
         setFeedback({ type: 'error', text: err.response?.data?.error || 'Failed to delete staff' });
       }
+    }
+  };
+
+  const handleViewOrders = async (s) => {
+    setSelectedStaffName(s.name);
+    try {
+      const res = await api.get(`/staff-orders?staff_id=${s.id}`);
+      setActiveStaffOrders(res.data);
+      setShowOrdersModal(true);
+    } catch(err) {
+      alert("Failed to load orders");
+    }
+  };
+
+  const handleUpdateOrderStatus = async (orderId, newStatus) => {
+    try {
+      const res = await api.patch(`/staff-orders/${orderId}/status`, { status: newStatus });
+      setActiveStaffOrders(prev => prev.map(o => o.id === orderId ? res.data : o));
+    } catch(err) {
+      alert("Failed to update status");
     }
   };
 
@@ -211,6 +236,14 @@ const Staff = () => {
                       >
                         {s.is_active ? <UserX size={14} /> : <UserCheck size={14} />}
                         {s.is_active ? 'Disable' : 'Enable'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleViewOrders(s)}
+                        className="text-brand-accent hover:bg-brand-accent/10 px-2 py-1 rounded text-xs font-bold mr-1"
+                        title="View Orders"
+                      >
+                        Orders
                       </button>
                       <button
                         type="button"
@@ -345,6 +378,60 @@ const Staff = () => {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Orders Admin Modal */}
+      {showOrdersModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl flex flex-col max-h-[90vh]">
+            <div className="px-5 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-xl">
+              <h3 className="font-bold text-lg text-slate-800">Orders by {selectedStaffName}</h3>
+              <button onClick={() => setShowOrdersModal(false)} className="text-slate-400 hover:text-slate-600">
+                <UserX size={20} />
+              </button>
+            </div>
+
+            <div className="p-5 overflow-y-auto space-y-4">
+              {activeStaffOrders.map(order => (
+                <div key={order.id} className="border border-slate-200 rounded-lg p-4 shadow-sm bg-white">
+                  <div className="flex justify-between items-start mb-2">
+                    <p className="text-xs text-slate-400 font-medium">{new Date(order.created_at).toLocaleString()}</p>
+                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
+                      order.status === 'CONFIRMED' ? 'bg-green-100 text-green-700' :
+                      order.status === 'REJECTED' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
+                    }`}>
+                      {order.status}
+                    </span>
+                  </div>
+
+                  <p className="text-sm font-semibold text-slate-800">{order.shop_name} ({order.native})</p>
+                  <p className="text-xs text-slate-500 mb-2">Owner: {order.shop_owner_info}</p>
+
+                  <div className="bg-slate-50 p-2 rounded text-xs mb-3 border border-slate-100">
+                    {order.items.map((item, idx) => (
+                      <div key={idx} className="flex justify-between text-slate-600 mb-1">
+                        <span className="truncate pr-2">{item.item_title}</span>
+                        <span className="font-semibold text-slate-800">x{item.qty}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {order.status === 'PENDING' && (
+                    <div className="flex gap-2">
+                      <button onClick={() => handleUpdateOrderStatus(order.id, 'CONFIRMED')} className="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded flex-1">
+                        Confirm Order
+                      </button>
+                      <button onClick={() => handleUpdateOrderStatus(order.id, 'REJECTED')} className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded flex-1">
+                        Reject Order
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+              {activeStaffOrders.length === 0 && <p className="text-center text-sm text-slate-400 py-6">No orders found for this staff member.</p>}
+            </div>
           </div>
         </div>
       )}

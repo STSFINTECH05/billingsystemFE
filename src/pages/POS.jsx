@@ -73,6 +73,8 @@ const POS = () => {
   const [modalAction, setModalAction] = useState(null);
   const [businessSettings, setBusinessSettings] = useState({});
   const [showWelcome, setShowWelcome] = useState(false);
+  const [showStaffHistory, setShowStaffHistory] = useState(false);
+  const [staffOrders, setStaffOrders] = useState([]);
 
   // Staff Session Config State
   const [native, setNative] = useState('');
@@ -85,8 +87,18 @@ const POS = () => {
     // Show welcome overlay explicitly on first mount if this user is a staff member.
     if (isStaff) {
       setShowWelcome(true);
+      fetchStaffOrders();
     }
   }, [isStaff]);
+
+  const fetchStaffOrders = async () => {
+    try {
+      const res = await api.get(`/staff-orders?staff_id=${user.id || ''}`);
+      setStaffOrders(res.data);
+    } catch(err) {
+      console.error(err);
+    }
+  };
 
   useEffect(() => {
     if (activeWarehouse) {
@@ -122,7 +134,8 @@ const POS = () => {
 
   const addToCart = (product) => {
     const available = parseInt(product.stock_quantity || 0, 10);
-    if (available <= 0) {
+    // Remove stock blocking explicitly for staff, allow requests
+    if (!isStaff && available <= 0) {
       setStatusMsg({ type: 'error', text: `"${product.title}" is out of stock.` });
       return;
     }
@@ -131,7 +144,7 @@ const POS = () => {
     const applied = getAppliedRate(product, rateType);
 
     if (existing) {
-      if (existing.qty + 1 > available) {
+      if (!isStaff && existing.qty + 1 > available) {
         setStatusMsg({
           type: 'error',
           text: `Only ${available} unit(s) of "${product.title}" available in stock.`,
@@ -262,6 +275,38 @@ const POS = () => {
     const grandTotal = taxable + taxAmount;
     return { subtotal, discount, tRate, taxAmount, grandTotal };
   }, [cart, discountAmount, taxRate]);
+
+  const handleStaffSubmit = async () => {
+    if (!native || !shop || !ownerDetails || cart.length === 0) {
+      return alert("Please fill Choose Native, Choose Shop, Owner details, and add at least 1 item to your request.");
+    }
+
+    const payload = {
+      staff_id: user.id || null,
+      staff_name: user.name || 'dsdsa',
+      staff_phone: user.phone || '9088888888',
+      native: native,
+      shop_name: shop,
+      shop_owner_info: ownerDetails,
+      items: cart
+    };
+
+    setSubmitting(true);
+    try {
+      await api.post('/staff-orders', payload);
+      setCart([]);
+      setNative('');
+      setShop('');
+      setOwnerDetails('');
+      setProductItem('');
+      setQtyWanted('');
+      setShowWelcome(true);
+    } catch(err) {
+      alert("Failed to submit request: " + (err.response?.data?.error || err.message));
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const submitBill = async () => {
     if (cart.length === 0) {
@@ -616,17 +661,35 @@ const POS = () => {
                 </div>
 
                 <div className="space-y-4 flex flex-col justify-end">
-                  <input className="input-field py-2.5" placeholder="Add Product Item" value={productItem} onChange={e=>setProductItem(e.target.value)} />
-                  <input className="input-field py-2.5" type="number" placeholder="QTY YOU WANT" value={qtyWanted} onChange={e=>setQtyWanted(e.target.value)} />
+                  <div className="flex-1 overflow-y-auto bg-slate-50 border border-slate-200 rounded-lg p-2 min-h-[120px] max-h-[120px]">
+                    {cart.map((item, idx) => (
+                      <div key={idx} className="flex justify-between items-center bg-white p-2 mb-1.5 border border-slate-100 rounded shadow-sm text-sm">
+                        <span className="font-semibold text-slate-800 truncate">{item.item_title} <span className="text-brand-accent">(x{item.qty})</span></span>
+                        <button onClick={() => removeCartItem(idx)} className="text-red-500 hover:bg-red-50 p-1 rounded"><Trash2 size={14}/></button>
+                      </div>
+                    ))}
+                    {cart.length === 0 && <div className="text-xs text-slate-400 text-center py-8">No items added yet. Search products or add below.</div>}
+                  </div>
 
-                  <button onClick={() => setShowWelcome(true)} className="w-full bg-[#D97706] hover:bg-amber-700 text-white font-bold text-xl py-4 rounded-xl shadow-lg transition-transform active:scale-95 mt-4 tracking-wide">
-                    SUMMIT
+                  <div className="flex gap-2">
+                    <input className="input-field py-2.5 flex-1" placeholder="Add Product Item" value={productItem} onChange={e=>setProductItem(e.target.value)} />
+                    <input className="input-field py-2.5 w-24" type="number" placeholder="QTY" value={qtyWanted} onChange={e=>setQtyWanted(e.target.value)} />
+                    <button onClick={() => {
+                      if(productItem && qtyWanted) {
+                        setCart([...cart, { product_id: null, code: 'CUSTOM', item_title: productItem, qty: parseInt(qtyWanted) || 1 }]);
+                        setProductItem(''); setQtyWanted('');
+                      }
+                    }} className="btn-secondary whitespace-nowrap">Add Item</button>
+                  </div>
+
+                  <button disabled={submitting} onClick={handleStaffSubmit} className="w-full bg-[#D97706] hover:bg-amber-700 text-white font-bold text-xl py-3 rounded-xl shadow-lg transition-transform active:scale-95 mt-2 tracking-wide disabled:opacity-50">
+                    {submitting ? 'SUBMITTING...' : 'SUMMIT'}
                   </button>
                 </div>
               </div>
 
               <div className="absolute bottom-4 right-4">
-                <button className="text-xs font-bold text-red-500 border border-red-200 bg-red-50/80 rounded-full px-4 py-1.5 hover:bg-red-100 transition shadow-sm">
+                <button onClick={() => setShowStaffHistory(true)} className="text-xs font-bold text-red-500 border border-red-200 bg-red-50/80 rounded-full px-4 py-1.5 hover:bg-red-100 transition shadow-sm">
                   Order History
                 </button>
               </div>
@@ -1067,6 +1130,51 @@ const POS = () => {
           setModalAction(null);
         }}
       />
+
+      {/* Staff Order History Drawer */}
+      {showStaffHistory && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex justify-end">
+          <div className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col animate-in slide-in-from-right">
+            <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+              <h2 className="font-bold text-lg text-slate-800">My Order History</h2>
+              <div className="flex items-center gap-2">
+                 <button onClick={fetchStaffOrders} className="text-brand-accent text-xs font-semibold underline">Refresh</button>
+                 <button onClick={() => setShowStaffHistory(false)} className="text-slate-500 hover:bg-slate-200 p-1 rounded-full text-xl leading-none">&times;</button>
+              </div>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              {staffOrders.map(order => (
+                <div key={order.id} className="border border-slate-200 rounded-xl p-4 shadow-sm relative overflow-hidden">
+                  <div className="flex justify-between items-start mb-2">
+                    <p className="text-xs text-slate-400 font-medium">{new Date(order.created_at).toLocaleString()}</p>
+                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
+                      order.status === 'CONFIRMED' ? 'bg-green-100 text-green-700' :
+                      order.status === 'REJECTED' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
+                    }`}>
+                      {order.status}
+                    </span>
+                  </div>
+                  <p className="text-sm font-semibold text-slate-800 mb-1">{order.shop_name} ({order.native})</p>
+
+                  {order.status === 'PENDING' && <p className="text-xs text-amber-600 font-medium mb-2">Waiting for Admin confirmation...</p>}
+                  {order.status === 'CONFIRMED' && <p className="text-xs text-green-600 font-medium mb-2 bg-green-50 p-1.5 rounded">Your bill will ready go and collect</p>}
+                  {order.status === 'REJECTED' && <p className="text-xs text-red-600 font-medium mb-2 bg-red-50 p-1.5 rounded">Unfortunately order cancelled</p>}
+
+                  <div className="bg-slate-50 p-2 rounded-lg text-xs space-y-1 mt-2">
+                    {order.items.map((item, idx) => (
+                      <div key={idx} className="flex justify-between text-slate-600">
+                        <span className="truncate pr-2">{item.item_title}</span>
+                        <span className="font-semibold text-slate-800">x{item.qty}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {staffOrders.length === 0 && <p className="text-center text-sm text-slate-400 py-10">No orders submitted yet.</p>}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Welcome Balamurugan Overlay */}
       {showWelcome && (
