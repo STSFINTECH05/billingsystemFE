@@ -1180,7 +1180,7 @@ const POS = () => {
       {showWelcome && (
         <div className="fixed inset-0 z-[100] bg-slate-900/95 flex flex-col items-center justify-center animate-in fade-in duration-1000 backdrop-blur-sm p-4">
           <div className="text-center space-y-6 max-w-2xl mx-auto flex flex-col items-center">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Batu_Caves_Murugan_statue.jpg" alt="Lord Murugan" className="w-32 h-48 md:w-48 md:h-64 object-cover rounded-full border-4 border-amber-500/30 shadow-[0_0_30px_rgba(217,119,6,0.3)] mb-4" />
+            <img src="/murugan.svg" alt="Lord Murugan" className="w-32 h-48 md:w-48 md:h-64 object-cover rounded-full border-4 border-amber-500/30 shadow-[0_0_30px_rgba(217,119,6,0.3)] mb-4" />
             <h1 className="text-5xl md:text-7xl text-amber-500 italic drop-shadow-[0_0_15px_rgba(217,119,6,0.5)]" style={{ fontFamily: "'Great Vibes', cursive" }}>
               Balamurugan Shop
             </h1>
