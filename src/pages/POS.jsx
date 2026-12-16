@@ -28,12 +28,14 @@ const POS = () => {
   const { activeWarehouse } = useContext(WarehouseContext);
   const searchInputRef = useRef(null);
 
-  const storedUser = (() => {
-    try { return JSON.parse(localStorage.getItem('user') || '{}'); } catch { return {}; }
+  const user = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('user') || '{}') || {};
+    } catch {
+      return {};
+    }
   })();
-  const currentRole = (typeof user !== 'undefined' && user?.role) ? user.role : storedUser?.role;
-  const isStaff = String(currentRole || '').toLowerCase() !== 'admin';
-  const userFallback = (typeof user !== 'undefined' && user) ? user : storedUser;
+  const isStaff = String(user?.role || '').toLowerCase() !== 'admin';
 
   const [invoices, setInvoices] = useState([]);
   const [products, setProducts] = useState([]);
