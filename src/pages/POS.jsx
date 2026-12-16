@@ -996,6 +996,26 @@ const POS = () => {
           setModalAction(null);
         }}
       />
+
+      {/* Welcome Balamurugan Overlay */}
+      {showWelcome && (
+        <div className="fixed inset-0 z-[100] bg-slate-900/95 flex flex-col items-center justify-center animate-in fade-in duration-1000 backdrop-blur-sm">
+          <div className="text-center space-y-6">
+            <h1 className="text-5xl md:text-7xl text-amber-500 font-serif italic drop-shadow-[0_0_15px_rgba(217,119,6,0.5)]">
+              Welcome to Balamurugan Shop
+            </h1>
+            <p className="text-amber-200/70 text-lg md:text-xl font-medium tracking-wide">
+              May Lord Murugan bless your work.
+            </p>
+            <button
+              onClick={() => setShowWelcome(false)}
+              className="mt-12 text-white/50 hover:text-white border border-white/20 px-8 py-2.5 rounded-full text-sm font-semibold transition"
+            >
+              Continue to Billing
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
