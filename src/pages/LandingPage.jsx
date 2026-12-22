@@ -13,6 +13,7 @@ import {
   Sparkles,
   ShoppingCart,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 
 const FALLBACK_PRODUCTS = [
@@ -45,9 +46,11 @@ const getShortDescription = (product) => {
   return CATEGORY_DESCRIPTIONS[cat] || 'Trusted supermarket essential';
 };
 
-const ProductCard3D = ({ product }) => (
-  <div
-    className="group relative w-64 sm:w-72 shrink-0 rounded-2xl p-3.5 border border-amber-200/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:scale-[1.03] hover:border-amber-300/60"
+const ProductCard3D = ({ product, onSelect }) => (
+  <button
+    type="button"
+    onClick={() => onSelect(product)}
+    className="group relative w-64 sm:w-72 shrink-0 text-left rounded-2xl p-3.5 border border-amber-200/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:scale-[1.04] hover:border-amber-300/60 active:scale-95 cursor-pointer"
     style={{
       background:
         'linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.8) 100%)',
@@ -88,13 +91,14 @@ const ProductCard3D = ({ product }) => (
         </p>
       </div>
     </div>
-  </div>
+  </button>
 );
 
 const LandingPage = () => {
   const { user } = useContext(AuthContext);
   const [storeName, setStoreName] = useState('Balamurugan Store');
   const [products, setProducts] = useState(FALLBACK_PRODUCTS);
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -123,6 +127,15 @@ const LandingPage = () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!selectedProduct) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProduct(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedProduct]);
 
   const handleMouseMove = (e) => {
     const { innerWidth, innerHeight } = window;
@@ -265,18 +278,34 @@ const LandingPage = () => {
       >
         {/* Row 1 (Top Row): Moves Right */}
         <div className="w-full overflow-hidden py-2">
-          <div className="flex w-max gap-5 px-3 animate-marquee-right hover:[animation-play-state:paused]">
+          <div
+            className={`flex w-max gap-5 px-3 animate-marquee-right hover:[animation-play-state:paused] ${
+              selectedProduct ? '[animation-play-state:paused]' : ''
+            }`}
+          >
             {topTrack.map((p, idx) => (
-              <ProductCard3D key={`row-right-${p.id}-${idx}`} product={p} />
+              <ProductCard3D
+                key={`row-right-${p.id}-${idx}`}
+                product={p}
+                onSelect={setSelectedProduct}
+              />
             ))}
           </div>
         </div>
 
         {/* Row 2 (Bottom Row): Moves Left */}
         <div className="w-full overflow-hidden py-2">
-          <div className="flex w-max gap-5 px-3 animate-marquee-left hover:[animation-play-state:paused]">
+          <div
+            className={`flex w-max gap-5 px-3 animate-marquee-left hover:[animation-play-state:paused] ${
+              selectedProduct ? '[animation-play-state:paused]' : ''
+            }`}
+          >
             {bottomTrack.map((p, idx) => (
-              <ProductCard3D key={`row-left-${p.id}-${idx}`} product={p} />
+              <ProductCard3D
+                key={`row-left-${p.id}-${idx}`}
+                product={p}
+                onSelect={setSelectedProduct}
+              />
             ))}
           </div>
         </div>
@@ -312,6 +341,86 @@ const LandingPage = () => {
           </Link>
         </div>
       </footer>
+
+      {/* Enlarged 3D Product Pop-Out Modal */}
+      {selectedProduct && (
+        <div
+          onClick={() => setSelectedProduct(null)}
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="animate-hero-3d relative w-full max-w-md rounded-3xl border border-amber-200/35 overflow-hidden shadow-2xl"
+            style={{
+              background:
+                'linear-gradient(155deg, rgba(24, 34, 56, 0.96) 0%, rgba(9, 14, 26, 0.98) 100%)',
+              boxShadow:
+                '0 32px 90px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(243, 229, 171, 0.25)',
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedProduct(null)}
+              className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-900/80 border border-white/15 text-slate-200 hover:text-white hover:bg-slate-800 flex items-center justify-center transition"
+              title="Close"
+            >
+              <X size={18} />
+            </button>
+
+            <div className="p-6 sm:p-8 text-center">
+              <div className="w-40 h-40 sm:w-48 sm:h-48 mx-auto rounded-2xl bg-slate-950/80 border border-amber-200/25 flex items-center justify-center overflow-hidden p-3 mb-5 shadow-xl">
+                {selectedProduct.image_url ? (
+                  <img
+                    src={selectedProduct.image_url}
+                    alt={selectedProduct.title}
+                    className="w-full h-full object-contain rounded-xl"
+                  />
+                ) : (
+                  <Package size={64} className="text-amber-300/85" />
+                )}
+              </div>
+
+              <div className="flex items-center justify-center gap-2 mb-2.5">
+                <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-400/15 text-teal-200 border border-teal-300/25 uppercase tracking-wider">
+                  {selectedProduct.category || 'Supermarket'}
+                </span>
+                {selectedProduct.code && (
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-300/15 text-amber-200 border border-amber-300/25 uppercase">
+                    Code: {selectedProduct.code}
+                  </span>
+                )}
+              </div>
+
+              <h3 className="text-2xl font-bold text-amber-50 leading-snug">
+                {selectedProduct.title}
+              </h3>
+
+              <p className="text-sm text-slate-300 mt-2">
+                {getShortDescription(selectedProduct)}
+              </p>
+
+              <div className="mt-6 flex items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProduct(null)}
+                  className="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 border border-white/15 bg-white/5 hover:bg-white/10 transition"
+                >
+                  Close
+                </button>
+                <Link
+                  to="/login"
+                  className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-xs font-bold text-slate-950 transition shadow-lg hover:brightness-110"
+                  style={{
+                    background: 'linear-gradient(135deg, #FAF0CA 0%, #D4AF37 60%, #B68D2C 100%)',
+                  }}
+                >
+                  <LogIn size={14} /> Login to Store
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

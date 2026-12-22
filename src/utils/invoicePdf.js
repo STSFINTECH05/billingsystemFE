@@ -96,11 +96,7 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
 
     const outerTop = margin + 5.2;
     const footerReserve = 5;
-    const outerBottom = pageH - margin - footerReserve;
-    const outerH = outerBottom - outerTop;
-
-    // Outer box
-    doc.rect(margin, outerTop, contentW, outerH);
+    const maxOuterBottom = pageH - margin - footerReserve;
 
     // B. Header box (50% FROM | 50% TO)
     const halfW = contentW / 2;
@@ -117,6 +113,34 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
 
     const maxHeaderLines = Math.max(fromLines.length + 1, data.to.addressLines.length + 2);
     const headerH = Math.max(isLandscape ? 24 : 28, 7 + maxHeaderLines * 3.8);
+
+    // Pre-calculate item row heights so final page stays compact to actual items
+    const billRowTop = outerTop + headerH;
+    const billRowH = 6.2;
+    const tableTop = billRowTop + billRowH;
+    const theadH = 8.5;
+    const lineH = isLandscape ? 3.6 : 3.4;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(isLandscape ? 8 : 7.2);
+    const titleMaxW = colWidths[1] - 2.6;
+    const preparedRows = page.items.map((row) => {
+      const wrappedTitle = doc.splitTextToSize(String(row.title || ''), titleMaxW);
+      return { row, wrappedTitle, rowLines: Math.max(1, wrappedTitle.length) };
+    });
+    const rowsBlockH = preparedRows.reduce((sum, r) => sum + r.rowLines * lineH + 1.2, 0);
+
+    const summaryH = page.isLast
+      ? (isNonGstCompactVariant ? 34 : (isLandscape ? 48 : 52))
+      : 0;
+    const tableBottom = page.isLast
+      ? Math.min(maxOuterBottom - summaryH, tableTop + theadH + Math.max(7, rowsBlockH + 2.5))
+      : maxOuterBottom;
+    const outerBottom = page.isLast ? tableBottom + summaryH : maxOuterBottom;
+    const outerH = outerBottom - outerTop;
+
+    // Outer box
+    doc.rect(margin, outerTop, contentW, outerH);
 
     doc.line(margin, outerTop + headerH, margin + contentW, outerTop + headerH);
     doc.line(midX, outerTop, midX, outerTop + headerH);
@@ -143,7 +167,8 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
     }
     doc.setFontSize(8.2);
     fromLines.forEach((line) => {
-      doc.setFont('helvetica', 'bold');
+      const isHighlight = line.startsWith('Mob.') || line.startsWith('GST');
+      doc.setFont('helvetica', isHighlight ? 'bold' : 'normal');
       const wrapped = doc.splitTextToSize(line, midX - fromTextX - 2);
       doc.text(wrapped, fromTextX, fy);
       fy += wrapped.length * 3.6;
@@ -151,14 +176,16 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
 
     // TO side
     let ty = outerTop + 5.8;
-    doc.setFont('helvetica', 'bold');
+    doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.text('To.', midX + 2.5, ty);
+    doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
     const toNameWrapped = doc.splitTextToSize(data.to.name, halfW - 12);
     doc.text(toNameWrapped, midX + 9.5, ty);
     ty += toNameWrapped.length * 3.9;
 
+    doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.2);
     data.to.addressLines.forEach((line) => {
       const wrapped = doc.splitTextToSize(line, halfW - 12);
@@ -180,8 +207,6 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
     }
 
     // C. Bill Info Row (Bill No | Date | Area)
-    const billRowTop = outerTop + headerH;
-    const billRowH = 6.2;
     doc.line(margin, billRowTop + billRowH, margin + contentW, billRowTop + billRowH);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
@@ -190,11 +215,6 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
     doc.text(`Area :  ${data.area}`, margin + contentW * 0.82, billRowTop + 4.3, { align: 'center' });
 
     // D. Product Table
-    const summaryH = page.isLast ? (isLandscape ? 50 : 54) : 0;
-    const tableTop = billRowTop + billRowH;
-    const tableBottom = outerBottom - summaryH;
-    const theadH = 8.5;
-
     doc.line(margin, tableTop + theadH, margin + contentW, tableTop + theadH);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(isLandscape ? 7.8 : 7);
@@ -216,20 +236,14 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
 
     // Rows
     let ry = tableTop + theadH + 3.8;
-    doc.setFont('helvetica', 'bold');
+    doc.setFont('helvetica', 'normal');
     doc.setFontSize(isLandscape ? 8 : 7.2);
-    const lineH = isLandscape ? 3.6 : 3.4;
 
-    page.items.forEach((row) => {
-      const titleColIdx = 1;
-      const titleMaxW = colWidths[titleColIdx] - 2.6;
-      const wrappedTitle = doc.splitTextToSize(String(row.title || ''), titleMaxW);
-      const rowLines = Math.max(1, wrappedTitle.length);
-
+    preparedRows.forEach(({ row, wrappedTitle, rowLines }) => {
       let colX = margin;
       colDefs.forEach((col, cIdx) => {
         const w = colWidths[cIdx];
-        if (cIdx === titleColIdx) {
+        if (cIdx === 1) {
           doc.text(wrappedTitle, colX + 1.3, ry);
         } else {
           drawTextAligned(doc, row[col.key], colX, ry, w, col.align, 1.3);
@@ -323,6 +337,7 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
             hx += gWidths[i];
           });
 
+          doc.setFont('helvetica', 'normal');
           data.gstSlabs.forEach((slab, idx) => {
             const yText = row3Top + gRowH * (idx + 1) + gRowH * 0.72;
             let sx = margin + 1.5;
@@ -337,6 +352,7 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
 
           const totRowTop = row3Top + gRowH * (data.gstSlabs.length + 1);
           doc.line(margin, totRowTop, bankLeft, totRowTop);
+          doc.setFont('helvetica', 'bold');
           let tx = margin + 1.5;
           const totVals = data.isInterState
             ? [
@@ -372,7 +388,7 @@ export const exportInvoicePdf = (invoice, warehouse, settings, { save = true } =
             by += 3.8;
           }
 
-          doc.setFont('helvetica', 'bold');
+          doc.setFont('helvetica', 'normal');
           doc.setFontSize(7.4);
           const bankLines = [
             data.bank.bankName ? `Bank : ${data.bank.bankName}` : '',

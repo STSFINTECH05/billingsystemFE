@@ -230,6 +230,20 @@ const Dashboard = () => {
         </div>
       )}
 
+      {summary.pending_approval_count > 0 && (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-sm text-amber-900">
+            <strong>{summary.pending_approval_count}</strong> staff bill(s) waiting for Admin approval.
+          </div>
+          <Link
+            to="/admin/approvals"
+            className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg transition"
+          >
+            Review Pending Bills
+          </Link>
+        </div>
+      )}
+
       {/* 6 KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
         {kpiCards.map((card) => (

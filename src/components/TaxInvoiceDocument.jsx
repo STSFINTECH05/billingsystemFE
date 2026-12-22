@@ -72,27 +72,27 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
     ? (data.isGstBill ? COL_WIDTHS_GST_LANDSCAPE : COL_WIDTHS_NONGST_LANDSCAPE)
     : (data.isGstBill ? COL_WIDTHS_GST_PORTRAIT : COL_WIDTHS_NONGST_PORTRAIT);
 
-  const pageStyle = isLandscape
-    ? { width: '281mm', minHeight: '194mm', height: '194mm' }
-    : { width: '194mm', minHeight: '281mm', height: '281mm' };
+  const baseWidth = isLandscape ? '281mm' : '194mm';
+  const fullPageHeight = isLandscape ? '194mm' : '281mm';
 
   const tdBase = {
     borderRight: '1px solid #000',
-    padding: '2px 5px',
+    padding: '2.5px 5px',
     verticalAlign: 'top',
     fontSize: isLandscape ? '10.5px' : '9.5px',
-    lineHeight: '1.25',
+    lineHeight: '1.3',
     color: '#000',
-    fontWeight: 600,
+    fontWeight: 400,
+    fontVariantNumeric: 'tabular-nums',
   };
 
   const thBase = {
     borderRight: '1px solid #000',
     borderBottom: '1px solid #000',
-    padding: '3px 3px',
+    padding: '3.5px 3px',
     fontWeight: 700,
-    fontSize: isLandscape ? '10.5px' : '9.5px',
-    lineHeight: '1.15',
+    fontSize: isLandscape ? '10px' : '9px',
+    lineHeight: '1.2',
     color: '#000',
     backgroundColor: '#fff',
     verticalAlign: 'middle',
@@ -101,11 +101,20 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
   const isNonGstCompactVariant = !data.isGstBill && !data.hasBankDetails;
 
   return (
-    <div className="tax-invoice-root bg-white text-black font-sans">
+    <div
+      className="tax-invoice-root bg-white text-black"
+      style={{
+        fontFamily: '"Helvetica Neue", Arial, "Segoe UI", system-ui, sans-serif',
+        fontVariantNumeric: 'tabular-nums',
+      }}
+    >
       {pages.map((page) => {
-        const tableAreaHeight = isLandscape
-          ? (page.isLast ? '82mm' : '142mm')
-          : (page.isLast ? '154mm' : '222mm');
+        const pageStyle = page.isLast
+          ? { width: baseWidth }
+          : { width: baseWidth, minHeight: fullPageHeight, height: fullPageHeight };
+        const tableAreaHeight = page.isLast
+          ? 'auto'
+          : (isLandscape ? '142mm' : '222mm');
 
         return (
           <div
@@ -193,17 +202,17 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                         {data.from.name}
                       </div>
                     )}
-                    {data.from.address && <div style={{ fontWeight: 600 }}>{data.from.address}</div>}
-                    {data.from.cityStatePin && <div style={{ fontWeight: 600 }}>{data.from.cityStatePin}</div>}
+                    {data.from.address && <div style={{ fontWeight: 400 }}>{data.from.address}</div>}
+                    {data.from.cityStatePin && <div style={{ fontWeight: 400 }}>{data.from.cityStatePin}</div>}
                     {(data.from.mobile || data.from.email) && (
-                      <div style={{ fontWeight: 700 }}>
+                      <div style={{ fontWeight: 600 }}>
                         {data.from.mobile && <span>Mob. : {data.from.mobile}</span>}
                         {data.from.mobile && data.from.email && <span>&nbsp;&nbsp;</span>}
                         {data.from.email && <span>Email: {data.from.email}</span>}
                       </div>
                     )}
                     {data.from.gstin && (
-                      <div style={{ fontWeight: 700 }}>GST : {data.from.gstin}</div>
+                      <div style={{ fontWeight: 600 }}>GST : {data.from.gstin}</div>
                     )}
                   </div>
                 </div>
@@ -222,11 +231,11 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px' }}>
-                      <span style={{ fontWeight: 600 }}>To.</span>
+                      <span style={{ fontWeight: 400 }}>To.</span>
                       <span style={{ fontWeight: 700, fontSize: '12px' }}>{data.to.name}</span>
                     </div>
                     {data.to.addressLines.map((line, i) => (
-                      <div key={i} style={{ paddingLeft: '24px', fontWeight: 600, whiteSpace: 'pre-wrap' }}>
+                      <div key={i} style={{ paddingLeft: '24px', fontWeight: 400, whiteSpace: 'pre-wrap' }}>
                         {line}
                       </div>
                     ))}
@@ -239,7 +248,7 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                         alignItems: 'baseline',
                         paddingLeft: '24px',
                         marginTop: '3px',
-                        fontWeight: 700,
+                        fontWeight: 600,
                       }}
                     >
                       <span>{data.to.phone || ''}</span>
@@ -356,21 +365,23 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                       </tr>
                     ))}
 
-                    {/* Filler row extending vertical borders to bottom of table area */}
-                    <tr style={{ height: '100%' }}>
-                      {colWidths.map((_, idx) => (
-                        <td
-                          key={idx}
-                          style={{
-                            ...tdBase,
-                            padding: 0,
-                            borderRight: idx === colWidths.length - 1 ? 'none' : '1px solid #000',
-                          }}
-                        >
-                          &nbsp;
-                        </td>
-                      ))}
-                    </tr>
+                    {/* Filler row only on non-final multi-page sheets; final page stays compact */}
+                    {!page.isLast && (
+                      <tr style={{ height: '100%' }}>
+                        {colWidths.map((_, idx) => (
+                          <td
+                            key={idx}
+                            style={{
+                              ...tdBase,
+                              padding: 0,
+                              borderRight: idx === colWidths.length - 1 ? 'none' : '1px solid #000',
+                            }}
+                          >
+                            &nbsp;
+                          </td>
+                        ))}
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>
@@ -457,11 +468,11 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                                 height: '100%',
                                 borderCollapse: 'collapse',
                                 fontSize: '10px',
-                                fontWeight: 700,
+                                fontWeight: 400,
                               }}
                             >
                               <thead>
-                                <tr>
+                                <tr style={{ fontWeight: 700 }}>
                                   <th style={{ padding: '2px 3px', textAlign: 'left' }}>GST</th>
                                   <th style={{ padding: '2px 3px', textAlign: 'right' }}>Taxable Amount</th>
                                   {data.isInterState ? (
@@ -515,7 +526,7 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                         </div>
 
                         {/* Middle-bottom: Bank Details */}
-                        <div style={{ padding: '3px 8px', fontSize: '10px', lineHeight: '1.35', fontWeight: 700 }}>
+                        <div style={{ padding: '3px 8px', fontSize: '10px', lineHeight: '1.35', fontWeight: 400 }}>
                           {data.hasBankDetails && (
                             <div>
                               <div
@@ -560,20 +571,20 @@ const TaxInvoiceDocument = ({ invoice, warehouse, settings }) => {
                         borderBottom: '1px solid #000',
                         padding: '4px 10px',
                         fontSize: '11px',
-                        fontWeight: 700,
+                        fontWeight: 500,
                       }}
                     >
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 16px 1fr', alignItems: 'center', marginBottom: '2px' }}>
                         <span>Total Amount</span>
                         <span style={{ textAlign: 'center' }}>:</span>
-                        <span style={{ textAlign: 'right' }}>{fmt2(data.totalAmount)}</span>
+                        <span style={{ textAlign: 'right', fontWeight: 600 }}>{fmt2(data.totalAmount)}</span>
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 16px 1fr', alignItems: 'center', marginBottom: '2px' }}>
                         <span>Rounded Off</span>
                         <span style={{ textAlign: 'center' }}>:</span>
-                        <span style={{ textAlign: 'right' }}>{fmtSigned2(data.roundOff)}</span>
+                        <span style={{ textAlign: 'right', fontWeight: 600 }}>{fmtSigned2(data.roundOff)}</span>
                       </div>
-                      <div style={{ textAlign: 'right' }}>{fmt2(data.cashDiscount)}</div>
+                      <div style={{ textAlign: 'right', fontWeight: 500 }}>{fmt2(data.cashDiscount)}</div>
                     </div>
 
                     {/* Net Amount Box */}

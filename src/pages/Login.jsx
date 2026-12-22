@@ -18,7 +18,7 @@ const Login = () => {
   useEffect(() => {
     let active = true;
     api
-      .get('/settings')
+      .get('/settings/public')
       .then((res) => {
         if (active && res.data?.business_name?.trim()) {
           setStoreName(res.data.business_name.trim());

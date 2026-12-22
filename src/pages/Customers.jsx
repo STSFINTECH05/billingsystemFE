@@ -4,7 +4,7 @@ import { Plus, Edit2, Trash2, Star, Search, Users } from 'lucide-react';
 
 const Customers = () => {
   const [customers, setCustomers] = useState([]);
-  const [formData, setFormData] = useState({ name: '', phone: '', customer_type: 'REGULAR', address: '', area: '', gstin: '', state: '' });
+  const [formData, setFormData] = useState({ name: '', phone: '', email: '', customer_type: 'REGULAR', address: '', area: '', gstin: '', state: '' });
   const [editingId, setEditingId] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [search, setSearch] = useState('');
@@ -48,6 +48,7 @@ const Customers = () => {
     setFormData({
       name: cust.name || '',
       phone: cust.phone || '',
+      email: cust.email || '',
       customer_type: cust.customer_type || 'REGULAR',
       address: cust.address || '',
       area: cust.area || '',
@@ -91,7 +92,7 @@ const Customers = () => {
           type="button"
           className="btn-primary text-sm"
           onClick={() => {
-            setFormData({ name: '', phone: '', customer_type: 'REGULAR', address: '', area: '', gstin: '', state: '' });
+            setFormData({ name: '', phone: '', email: '', customer_type: 'REGULAR', address: '', area: '', gstin: '', state: '' });
             setEditingId(null);
             setShowModal(true);
           }}
@@ -216,6 +217,16 @@ const Customers = () => {
                     <option value="FAVOURITE">FAVOURITE</option>
                   </select>
                 </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Email (Optional)</label>
+                <input
+                  type="email"
+                  placeholder="customer@example.com"
+                  className="input-field"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>

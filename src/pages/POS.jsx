@@ -1,7 +1,12 @@
 import React, { useState, useEffect, useContext, useMemo, useRef } from 'react';
+import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import api from '../api';
 import { WarehouseContext } from '../context/WarehouseContext';
+import { AuthContext } from '../context/AuthContext';
+import { NotificationContext } from '../context/NotificationContext';
 import BillModal from '../components/BillModal';
+import BillDetailModal from '../components/BillDetailModal';
+import { ApprovalStatusBadge } from '../utils/approvalStatus';
 import {
   Package,
   PlusCircle,
@@ -12,6 +17,12 @@ import {
   AlertCircle,
   UserCheck,
   Sparkles,
+  Send,
+  Edit3,
+  Eye,
+  Lock,
+  AlertTriangle,
+  FileCheck2,
 } from 'lucide-react';
 
 const BASE_CATEGORIES = ['All', 'Groceries', 'Beverages', 'Stationery', 'Electronics', 'Apparel', 'General'];
@@ -26,16 +37,14 @@ const isGenericProductName = (title) => /^Product\s+[A-Za-z0-9_-]+$/i.test(Strin
 
 const POS = () => {
   const { activeWarehouse } = useContext(WarehouseContext);
+  const { user } = useContext(AuthContext);
+  const { refreshNotifications, showToast } = useContext(NotificationContext);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const searchInputRef = useRef(null);
 
-  const user = (() => {
-    try {
-      return JSON.parse(localStorage.getItem('user') || '{}') || {};
-    } catch {
-      return {};
-    }
-  })();
-  const isStaff = String(user?.role || '').toLowerCase() !== 'admin';
+  const isStaff = Boolean(user && user.role !== 'ADMIN');
+  const editBillIdParam = searchParams.get('editBillId');
 
   const [invoices, setInvoices] = useState([]);
   const [products, setProducts] = useState([]);
@@ -48,6 +57,7 @@ const POS = () => {
   const [cart, setCart] = useState([]);
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
+  const [customerEmail, setCustomerEmail] = useState('');
   const [customerArea, setCustomerArea] = useState('');
   const [customerGstin, setCustomerGstin] = useState('');
   const [isInterState, setIsInterState] = useState(false);
@@ -57,6 +67,9 @@ const POS = () => {
   const [taxRate, setTaxRate] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('CASH');
   const [submitting, setSubmitting] = useState(false);
+
+  // Edit & Resubmit Rejected Bill State
+  const [editingRejectedBill, setEditingRejectedBill] = useState(null);
 
   // Quick Entry State
   const [quickTitle, setQuickTitle] = useState('');
@@ -68,37 +81,18 @@ const POS = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [category, setCategory] = useState('All');
 
-  // Receipt Modal
+  // Modals
   const [viewInvoice, setViewInvoice] = useState(null);
   const [modalAction, setModalAction] = useState(null);
+  const [detailBill, setDetailBill] = useState(null);
   const [businessSettings, setBusinessSettings] = useState({});
   const [showWelcome, setShowWelcome] = useState(false);
-  const [showStaffHistory, setShowStaffHistory] = useState(false);
-  const [staffOrders, setStaffOrders] = useState([]);
-
-  // Staff Session Config State
-  const [native, setNative] = useState('');
-  const [shop, setShop] = useState('');
-  const [ownerDetails, setOwnerDetails] = useState('');
-  const [productItem, setProductItem] = useState('');
-  const [qtyWanted, setQtyWanted] = useState('');
 
   useEffect(() => {
-    // Show welcome overlay explicitly on first mount if this user is a staff member.
-    if (isStaff) {
+    if (isStaff && !editBillIdParam && !sessionStorage.getItem('welcomed_staff')) {
       setShowWelcome(true);
-      fetchStaffOrders();
     }
-  }, [isStaff]);
-
-  const fetchStaffOrders = async () => {
-    try {
-      const res = await api.get(`/staff-orders?staff_id=${user.id || ''}`);
-      setStaffOrders(res.data);
-    } catch(err) {
-      console.error(err);
-    }
-  };
+  }, [isStaff, editBillIdParam]);
 
   useEffect(() => {
     if (activeWarehouse) {
@@ -115,9 +109,9 @@ const POS = () => {
         api.get('/customers'),
         api.get('/settings').catch(() => ({ data: {} })),
       ]);
-      setInvoices(invRes.data);
-      setProducts(prodRes.data);
-      setCustomers(custRes.data);
+      setInvoices(Array.isArray(invRes.data) ? invRes.data : []);
+      setProducts(Array.isArray(prodRes.data) ? prodRes.data : []);
+      setCustomers(Array.isArray(custRes.data) ? custRes.data : []);
       setBusinessSettings(setRes.data || {});
     } catch (err) {
       setStatusMsg({ type: 'error', text: err.response?.data?.error || 'Failed to load POS data' });
@@ -125,6 +119,64 @@ const POS = () => {
       setLoading(false);
     }
   };
+
+  // Load Rejected Bill into POS Editor when ?editBillId= is passed
+  useEffect(() => {
+    if (!editBillIdParam || products.length === 0) return;
+    let active = true;
+    api
+      .get(`/billing/invoices/${editBillIdParam}`)
+      .then(({ data: bill }) => {
+        if (!active || !bill) return;
+        if (bill.approval_status !== 'REJECTED') {
+          showToast('info', `Bill ${bill.invoice_number} is currently "${bill.approval_status}" and cannot be edited.`);
+          setSearchParams({});
+          return;
+        }
+        setEditingRejectedBill(bill);
+        setRateType(bill.rate_type || 'REGULAR');
+        setSelectedCustomerId(bill.customer_id || null);
+        setCustomerName(bill.customer_name || '');
+        setCustomerPhone(bill.customer_phone || '');
+        setCustomerEmail(bill.customer_email || '');
+        setCustomerArea(bill.area || '');
+        setCustomerGstin(bill.customer_gstin || '');
+        setIsInterState(Boolean(bill.is_inter_state));
+        setToDetails(bill.to_details || '');
+        setDiscountAmount(parseFloat(bill.discount_amount || 0) > 0 ? String(bill.discount_amount) : '');
+        setTaxRate(parseFloat(bill.tax_rate || 0) > 0 ? String(bill.tax_rate) : '');
+        setPaymentMethod(bill.payment_method || 'CASH');
+
+        const mappedCart = (bill.items || []).map((item) => {
+          const matchedProd = item.product_id ? products.find((p) => p.id === item.product_id) : null;
+          return {
+            product_id: item.product_id || null,
+            code: matchedProd?.code || (item.product_id ? String(item.product_id) : 'CUSTOM'),
+            item_title: item.item_title,
+            qty: parseInt(item.qty || 1, 10),
+            max_stock: matchedProd ? parseInt(matchedProd.stock_quantity || 0, 10) : null,
+            buy_rate: parseFloat(item.buy_rate || 0),
+            applied_rate: parseFloat(item.applied_rate || 0),
+            line_total: parseFloat(item.line_total || 0),
+            hsn_code: item.hsn_code || '',
+            mrp: item.mrp ?? null,
+            gst_percent: parseFloat(item.gst_percent || 0),
+            pcs_per_case: matchedProd ? parseInt(matchedProd.pcs_per_case || 0, 10) : 0,
+          };
+        });
+        setCart(mappedCart);
+      })
+      .catch((err) => {
+        if (active) {
+          showToast('error', err.response?.data?.error || 'Could not load rejected bill for editing.');
+          setSearchParams({});
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [editBillIdParam, products.length]);
 
   const getAppliedRate = (prod, rType) => {
     const fav = parseFloat(prod.fav_rate || 0);
@@ -134,8 +186,7 @@ const POS = () => {
 
   const addToCart = (product) => {
     const available = parseInt(product.stock_quantity || 0, 10);
-    // Remove stock blocking explicitly for staff, allow requests
-    if (!isStaff && available <= 0) {
+    if (available <= 0) {
       setStatusMsg({ type: 'error', text: `"${product.title}" is out of stock.` });
       return;
     }
@@ -144,7 +195,7 @@ const POS = () => {
     const applied = getAppliedRate(product, rateType);
 
     if (existing) {
-      if (!isStaff && existing.qty + 1 > available) {
+      if (existing.qty + 1 > available) {
         setStatusMsg({
           type: 'error',
           text: `Only ${available} unit(s) of "${product.title}" available in stock.`,
@@ -228,8 +279,8 @@ const POS = () => {
     setCart(cart.filter((_, i) => i !== idx));
   };
 
-  // Switch rate type dynamically across tracked catalog items
   useEffect(() => {
+    if (editingRejectedBill) return;
     setCart((prevCart) =>
       prevCart.map((item) => {
         if (item.product_id) {
@@ -242,16 +293,17 @@ const POS = () => {
         return item;
       })
     );
-  }, [rateType, products]);
+  }, [rateType, products, editingRejectedBill]);
 
   const selectCustomer = (c) => {
     setSelectedCustomerId(c.id);
     setCustomerName(c.name || '');
     setCustomerPhone(c.phone || '');
+    setCustomerEmail(c.email || '');
     setCustomerArea(c.area || '');
     setCustomerGstin(c.gstin || '');
     setRateType(c.customer_type || 'REGULAR');
-    if (c.address && !toDetails.trim()) {
+    if (c.address) {
       setToDetails(c.address);
     }
   };
@@ -261,7 +313,6 @@ const POS = () => {
     if (words.length <= MAX_TO_WORDS) {
       setToDetails(val);
     } else {
-      // Allow trimming back or keep up to MAX_TO_WORDS words
       setToDetails(words.slice(0, MAX_TO_WORDS).join(' '));
     }
   };
@@ -276,41 +327,31 @@ const POS = () => {
     return { subtotal, discount, tRate, taxAmount, grandTotal };
   }, [cart, discountAmount, taxRate]);
 
-  const handleStaffSubmit = async () => {
-    if (!native || !shop || !ownerDetails || cart.length === 0) {
-      return alert("Please fill Choose Native, Choose Shop, Owner details, and add at least 1 item to your request.");
-    }
-
-    const payload = {
-      staff_id: user.id || null,
-      staff_name: user.name || 'dsdsa',
-      staff_phone: user.phone || '9088888888',
-      native: native,
-      shop_name: shop,
-      shop_owner_info: ownerDetails,
-      items: cart
-    };
-
-    setSubmitting(true);
-    try {
-      await api.post('/staff-orders', payload);
-      setCart([]);
-      setNative('');
-      setShop('');
-      setOwnerDetails('');
-      setProductItem('');
-      setQtyWanted('');
-      setShowWelcome(true);
-    } catch(err) {
-      alert("Failed to submit request: " + (err.response?.data?.error || err.message));
-    } finally {
-      setSubmitting(false);
-    }
+  const resetPOSForm = () => {
+    setCart([]);
+    setCustomerName('');
+    setCustomerPhone('');
+    setCustomerEmail('');
+    setCustomerArea('');
+    setCustomerGstin('');
+    setIsInterState(false);
+    setToDetails('');
+    setSelectedCustomerId(null);
+    setRateType('REGULAR');
+    setDiscountAmount('');
+    setTaxRate('');
+    setPaymentMethod('CASH');
+    setEditingRejectedBill(null);
+    if (editBillIdParam) setSearchParams({});
   };
 
   const submitBill = async () => {
     if (cart.length === 0) {
-      setStatusMsg({ type: 'error', text: 'Please add at least one product to complete the bill.' });
+      setStatusMsg({ type: 'error', text: 'Please add at least one product to the bill.' });
+      return;
+    }
+    if ((isStaff || editingRejectedBill) && !customerName.trim()) {
+      setStatusMsg({ type: 'error', text: 'Customer Name is required before submitting a bill for Admin approval.' });
       return;
     }
 
@@ -322,6 +363,7 @@ const POS = () => {
       customer_id: selectedCustomerId,
       customer_name: customerName.trim(),
       customer_phone: customerPhone.trim(),
+      customer_email: customerEmail.trim(),
       to_details: toDetails.trim(),
       area: customerArea.trim(),
       customer_gstin: customerGstin.trim().toUpperCase(),
@@ -335,31 +377,41 @@ const POS = () => {
     };
 
     try {
+      if (editingRejectedBill) {
+        const { data: resubmitted } = await api.put(
+          `/billing/invoices/${editingRejectedBill.id}/resubmit`,
+          payload
+        );
+        resetPOSForm();
+        const msg = `Bill ${resubmitted.invoice_number} updated and resubmitted for Admin approval.`;
+        setStatusMsg({ type: 'success', text: msg });
+        showToast('success', msg);
+        await refreshNotifications();
+        await loadPOSData();
+        return;
+      }
+
       const { data: createdInvoice } = await api.post('/billing/invoices', payload);
-      setCart([]);
-      setCustomerName('');
-      setCustomerPhone('');
-      setCustomerArea('');
-      setCustomerGstin('');
-      setIsInterState(false);
-      setToDetails('');
-      setSelectedCustomerId(null);
-      setRateType('REGULAR');
-      setDiscountAmount('');
-      setTaxRate('');
-      setPaymentMethod('CASH');
-      setStatusMsg({
-        type: 'success',
-        text: `Bill ${createdInvoice.invoice_number} generated successfully! Stock updated.`,
-      });
-      setModalAction(null);
-      setViewInvoice(createdInvoice);
+      resetPOSForm();
+
+      if (isStaff) {
+        const msg = `Bill ${createdInvoice.invoice_number} submitted for Admin approval! You will be notified once reviewed.`;
+        setStatusMsg({ type: 'success', text: msg });
+        showToast('success', msg);
+        await refreshNotifications();
+      } else {
+        const msg = `Bill ${createdInvoice.invoice_number} generated successfully! Stock updated.`;
+        setStatusMsg({ type: 'success', text: msg });
+        showToast('success', msg);
+        setModalAction(null);
+        setViewInvoice(createdInvoice);
+      }
+
       await loadPOSData();
     } catch (err) {
-      setStatusMsg({
-        type: 'error',
-        text: err.response?.data?.error || 'Error creating bill: ' + err.message,
-      });
+      const errText = err.response?.data?.error || 'Error submitting bill: ' + err.message;
+      setStatusMsg({ type: 'error', text: errText });
+      showToast('error', errText);
     } finally {
       setSubmitting(false);
     }
@@ -373,7 +425,6 @@ const POS = () => {
     return Array.from(set);
   }, [products]);
 
-  // Rank exact code/id matches & custom product names ahead of generic placeholder rows
   const searchMatches = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = products.filter((p) => {
@@ -429,6 +480,43 @@ const POS = () => {
 
   return (
     <div className="space-y-6">
+      {/* Staff Workflow Helper Strip */}
+      {isStaff && !editingRejectedBill && (
+        <div className="bg-teal-50/70 border border-teal-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="text-slate-700">
+            <strong className="text-slate-900">Staff Billing Flow:</strong> Build a bill below and submit it for{' '}
+            <strong className="text-amber-700">Admin Approval</strong>. Sending or printing for customer unlocks once approved.
+          </div>
+          <Link to="/my-bills" className="btn-outline text-xs py-1.5 px-3 bg-white">
+            <FileCheck2 size={14} /> View My Submitted Bills
+          </Link>
+        </div>
+      )}
+
+      {/* Editing Rejected Bill Banner */}
+      {editingRejectedBill && (
+        <div className="bg-red-50 border border-red-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <AlertTriangle size={20} className="text-red-600 shrink-0 mt-0.5" />
+            <div>
+              <h3 className="text-sm font-bold text-red-900">
+                Editing Rejected Bill {editingRejectedBill.invoice_number} for Resubmission
+              </h3>
+              <p className="text-xs text-red-800 mt-1">
+                <strong>Admin Rejection Reason:</strong> {editingRejectedBill.rejection_reason}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={resetPOSForm}
+            className="btn-outline bg-white text-xs py-1.5 px-3 shrink-0"
+          >
+            Cancel Edit
+          </button>
+        </div>
+      )}
+
       {statusMsg.text && (
         <div
           className={`px-4 py-3 rounded-xl border text-sm flex items-center justify-between ${
@@ -467,7 +555,7 @@ const POS = () => {
             </span>
           </div>
 
-          {/* Auto-Search Input with Live Dropdown */}
+          {/* Auto-Search Input */}
           <div className="relative mb-3">
             <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
@@ -618,7 +706,7 @@ const POS = () => {
                       type="button"
                       onClick={() => addToCart(p)}
                       disabled={stock <= 0}
-                      className="btn-secondary w-full py-1.5 text-xs mt-auto"
+                      className="btn-secondary w-full py-1.5 text-xs mt-auto disabled:opacity-45"
                     >
                       <PlusCircle size={14} /> Add to Bill
                     </button>
@@ -630,80 +718,17 @@ const POS = () => {
         </div>
 
         {/* Right: Live POS Billing */}
-        <div className="xl:col-span-5 card-container flex flex-col p-5 space-y-4 relative">
-
-          {/* STAFF CONFIGURATION OVERLAY (Only visible for STAFF) */}
-          {isStaff && (
-            <div className="absolute inset-0 z-10 bg-white/95 backdrop-blur flex flex-col p-6 rounded-2xl border-2 border-brand-accent/20">
-              <h2 className="font-bold text-xl text-slate-900 mb-6">Staff Session Configuration</h2>
-
-              <div className="grid grid-cols-1 gap-5 flex-1">
-                <div className="space-y-4">
-                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                    <p className="text-sm text-slate-700 font-medium">Enter your name: <span className="font-bold text-slate-900">{user?.name || 'dsdsa'}</span></p>
-                    <p className="text-sm text-slate-700 font-medium">Your number: <span className="font-bold text-slate-900">{user?.phone || '9088888888'}</span></p>
-                  </div>
-
-                  <select className="input-field py-2.5" value={native} onChange={e=>setNative(e.target.value)}>
-                    <option value="">Choose Native</option>
-                    <option value="Madurai">Madurai</option>
-                    <option value="Chennai">Chennai</option>
-                    <option value="Coimbatore">Coimbatore</option>
-                  </select>
-
-                  <select className="input-field py-2.5" value={shop} onChange={e=>setShop(e.target.value)}>
-                    <option value="">Choose Shop</option>
-                    <option value="Balamurugan Supermarket">Balamurugan Supermarket</option>
-                    <option value="Balamurugan Wholesale">Balamurugan Wholesale</option>
-                  </select>
-
-                  <input className="input-field py-2.5" placeholder="Enter Shop Owner Name & Number" value={ownerDetails} onChange={e=>setOwnerDetails(e.target.value)} />
-                </div>
-
-                <div className="space-y-4 flex flex-col justify-end">
-                  <div className="flex-1 overflow-y-auto bg-slate-50 border border-slate-200 rounded-lg p-2 min-h-[120px] max-h-[120px]">
-                    {cart.map((item, idx) => (
-                      <div key={idx} className="flex justify-between items-center bg-white p-2 mb-1.5 border border-slate-100 rounded shadow-sm text-sm">
-                        <span className="font-semibold text-slate-800 truncate">{item.item_title} <span className="text-brand-accent">(x{item.qty})</span></span>
-                        <button onClick={() => removeCartItem(idx)} className="text-red-500 hover:bg-red-50 p-1 rounded"><Trash2 size={14}/></button>
-                      </div>
-                    ))}
-                    {cart.length === 0 && <div className="text-xs text-slate-400 text-center py-8">No items added yet. Search products or add below.</div>}
-                  </div>
-
-                  <div className="flex gap-2">
-                    <input className="input-field py-2.5 flex-1" placeholder="Add Product Item" value={productItem} onChange={e=>setProductItem(e.target.value)} />
-                    <input className="input-field py-2.5 w-24" type="number" placeholder="QTY" value={qtyWanted} onChange={e=>setQtyWanted(e.target.value)} />
-                    <button onClick={() => {
-                      if(productItem && qtyWanted) {
-                        setCart([...cart, { product_id: null, code: 'CUSTOM', item_title: productItem, qty: parseInt(qtyWanted) || 1 }]);
-                        setProductItem(''); setQtyWanted('');
-                      }
-                    }} className="btn-secondary whitespace-nowrap">Add Item</button>
-                  </div>
-
-                  <button disabled={submitting} onClick={handleStaffSubmit} className="w-full bg-[#D97706] hover:bg-amber-700 text-white font-bold text-xl py-3 rounded-xl shadow-lg transition-transform active:scale-95 mt-2 tracking-wide disabled:opacity-50">
-                    {submitting ? 'SUBMITTING...' : 'SUMMIT'}
-                  </button>
-                </div>
-              </div>
-
-              <div className="absolute bottom-4 right-4">
-                <button onClick={() => setShowStaffHistory(true)} className="text-xs font-bold text-red-500 border border-red-200 bg-red-50/80 rounded-full px-4 py-1.5 hover:bg-red-100 transition shadow-sm">
-                  Order History
-                </button>
-              </div>
-            </div>
-          )}
-
+        <div className="xl:col-span-5 card-container flex flex-col p-5 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <h2 className="font-bold text-lg text-slate-900">Live POS Billing</h2>
+            <h2 className="font-bold text-lg text-slate-900">
+              {editingRejectedBill ? `Revise ${editingRejectedBill.invoice_number}` : 'Live POS Billing'}
+            </h2>
             <span className="text-xs font-semibold text-slate-500">
               {cart.reduce((acc, i) => acc + i.qty, 0)} unit(s)
             </span>
           </div>
 
-          {/* Customer Type + Quick Pick + Customer Inputs + New "To:" Field */}
+          {/* Customer Type + Quick Pick + Customer Inputs + FROM/TO */}
           <div className="space-y-3 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -734,12 +759,12 @@ const POS = () => {
 
               <div>
                 <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
-                  Customer (Optional)
+                  Customer {isStaff ? '*' : '(Optional)'}
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
                   <input
                     type="text"
-                    placeholder="Name"
+                    placeholder="Name *"
                     className="input-field py-1.5 text-xs"
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
@@ -755,7 +780,14 @@ const POS = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                type="email"
+                placeholder="Customer Email (Optional)"
+                className="input-field py-1.5 text-xs"
+                value={customerEmail}
+                onChange={(e) => setCustomerEmail(e.target.value)}
+              />
               <input
                 type="text"
                 placeholder="Area (Optional)"
@@ -763,6 +795,9 @@ const POS = () => {
                 value={customerArea}
                 onChange={(e) => setCustomerArea(e.target.value)}
               />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input
                 type="text"
                 maxLength={15}
@@ -811,7 +846,7 @@ const POS = () => {
               )}
             </div>
 
-            {/* FROM (Business Profile) + TO (Customer/Address) side-by-side */}
+            {/* FROM & TO */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch pt-1">
               <div className="bg-white border border-slate-200 rounded-lg p-2.5 text-xs flex flex-col justify-between">
                 <div>
@@ -1043,83 +1078,180 @@ const POS = () => {
               type="button"
               onClick={submitBill}
               disabled={submitting || cart.length === 0}
-              className="btn-primary w-full py-2.5 text-sm"
+              className={`w-full py-2.5 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition disabled:opacity-50 ${
+                editingRejectedBill
+                  ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
+                  : isStaff
+                  ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
+                  : 'btn-primary'
+              }`}
             >
-              <Receipt size={17} />
-              {submitting ? 'Generating Bill...' : 'Complete & Generate Bill'}
+              {editingRejectedBill ? (
+                <>
+                  <Edit3 size={17} />
+                  {submitting ? 'Resubmitting Bill...' : 'Update & Resubmit for Approval'}
+                </>
+              ) : isStaff ? (
+                <>
+                  <Send size={17} />
+                  {submitting ? 'Submitting for Approval...' : 'Submit Bill for Admin Approval'}
+                </>
+              ) : (
+                <>
+                  <Receipt size={17} />
+                  {submitting ? 'Generating Bill...' : 'Complete & Generate Bill'}
+                </>
+              )}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Recent Bills & Sales History */}
+      {/* Recent Bills & Approval Status */}
       <div className="card-container p-0 overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-          <h3 className="font-bold text-slate-900 text-sm">Recent Bills & Receipts</h3>
+          <h3 className="font-bold text-slate-900 text-sm">
+            {isStaff ? 'My Recent Submitted Bills' : 'Recent Bills & Receipts'}
+          </h3>
           <span className="text-xs text-slate-500">{invoices.length} recent bills</span>
         </div>
-        <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto">
-          {invoices.map((inv) => (
-            <div key={inv.id} className="px-5 py-3.5 hover:bg-slate-50 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold text-brand-accent text-sm">{inv.invoice_number}</span>
-                  <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                      inv.rate_type === 'FAVOURITE'
-                        ? 'bg-amber-100 text-amber-800'
-                        : 'bg-slate-100 text-slate-600'
-                    }`}
-                  >
-                    {inv.rate_type}
-                  </span>
-                  {inv.payment_method && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-50 text-brand-accent font-semibold">
-                      {inv.payment_method}
+        <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+          {invoices.map((inv) => {
+            const st = inv.approval_status || 'APPROVED';
+            const canPrintOrDownload = !isStaff || st === 'APPROVED' || st === 'SENT_TO_CUSTOMER';
+
+            return (
+              <div key={inv.id} className="px-5 py-3.5 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-brand-accent text-sm">{inv.invoice_number}</span>
+                    <ApprovalStatusBadge status={st} compact />
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                        inv.rate_type === 'FAVOURITE'
+                          ? 'bg-amber-100 text-amber-800'
+                          : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      {inv.rate_type}
                     </span>
+                    {inv.payment_method && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-50 text-brand-accent font-semibold">
+                        {inv.payment_method}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm font-medium text-slate-800 truncate">
+                    {inv.customer_name || 'Walk-in Guest'} {inv.customer_phone ? `• ${inv.customer_phone}` : ''}
+                    {!isStaff && inv.created_by_name ? ` • By ${inv.created_by_name}` : ''}
+                  </p>
+                  <p className="text-xs text-slate-500">{new Date(inv.created_at).toLocaleString('en-IN')}</p>
+                  {st === 'REJECTED' && inv.rejection_reason && (
+                    <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded px-2 py-1 mt-1">
+                      Rejection Reason: {inv.rejection_reason}
+                    </p>
                   )}
                 </div>
-                <p className="text-sm font-medium text-slate-800 mt-0.5 truncate">
-                  {inv.customer_name || 'Walk-in Guest'} {inv.customer_phone ? `• ${inv.customer_phone}` : ''}
-                </p>
-                <p className="text-xs text-slate-500">{new Date(inv.created_at).toLocaleString('en-IN')}</p>
-              </div>
-              <div className="text-right shrink-0">
-                <p className="text-base font-bold text-slate-900">₹{parseFloat(inv.grand_total).toFixed(2)}</p>
-                <p className="text-xs text-emerald-700 font-semibold">
-                  +₹{parseFloat(inv.total_profit || 0).toFixed(2)} profit
-                </p>
-                <div className="flex items-center justify-end gap-2 mt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setModalAction('print');
-                      setViewInvoice(inv);
-                    }}
-                    className="text-brand-accent text-xs font-semibold hover:underline inline-flex items-center gap-1"
-                  >
-                    <Receipt size={12} /> PRINT BILL
-                  </button>
-                  <span className="text-slate-300">|</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setModalAction('pdf');
-                      setViewInvoice(inv);
-                    }}
-                    className="text-slate-700 text-xs font-semibold hover:underline"
-                  >
-                    DOWNLOAD PDF
-                  </button>
+
+                <div className="sm:text-right shrink-0 space-y-1.5">
+                  <div>
+                    <p className="text-base font-bold text-slate-900">
+                      ₹{parseFloat(inv.net_amount ?? inv.grand_total).toFixed(2)}
+                    </p>
+                    {!isStaff && (
+                      <p className="text-xs text-emerald-700 font-semibold">
+                        +₹{parseFloat(inv.total_profit || 0).toFixed(2)} profit
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center sm:justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setDetailBill(inv)}
+                      className="text-xs font-semibold text-slate-700 hover:text-brand-accent inline-flex items-center gap-1"
+                    >
+                      <Eye size={12} /> Details
+                    </button>
+
+                    {isStaff && st === 'REJECTED' && (
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/pos?editBillId=${inv.id}`)}
+                        className="text-xs font-semibold text-amber-700 hover:underline inline-flex items-center gap-1"
+                      >
+                        <Edit3 size={12} /> Edit & Resubmit
+                      </button>
+                    )}
+
+                    {st === 'APPROVED' && (
+                      <button
+                        type="button"
+                        onClick={() => setDetailBill(inv)}
+                        className="text-xs font-semibold text-blue-700 hover:underline inline-flex items-center gap-1"
+                      >
+                        <Send size={12} /> Send to Customer
+                      </button>
+                    )}
+
+                    {canPrintOrDownload ? (
+                      <>
+                        <span className="text-slate-300">|</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setModalAction('print');
+                            setViewInvoice(inv);
+                          }}
+                          className="text-brand-accent text-xs font-semibold hover:underline inline-flex items-center gap-1"
+                        >
+                          <Receipt size={12} /> PRINT
+                        </button>
+                        <span className="text-slate-300">|</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setModalAction('pdf');
+                            setViewInvoice(inv);
+                          }}
+                          className="text-slate-700 text-xs font-semibold hover:underline"
+                        >
+                          PDF
+                        </button>
+                      </>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                        <Lock size={11} /> Print/Send locked
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
           {invoices.length === 0 && (
             <div className="p-8 text-center text-sm text-slate-400">No bills generated yet.</div>
           )}
         </div>
       </div>
+
+      <BillDetailModal
+        invoice={detailBill}
+        onClose={() => setDetailBill(null)}
+        onUpdated={async (updatedInv) => {
+          setDetailBill(updatedInv);
+          await loadPOSData();
+        }}
+        onPreviewTaxInvoice={(inv) => {
+          setDetailBill(null);
+          setModalAction(null);
+          setViewInvoice(inv);
+        }}
+        onEditRejected={(bill) => {
+          setDetailBill(null);
+          navigate(`/pos?editBillId=${bill.id}`);
+        }}
+      />
 
       <BillModal
         invoice={viewInvoice}
@@ -1131,77 +1263,37 @@ const POS = () => {
         }}
       />
 
-      {/* Staff Order History Drawer */}
-      {showStaffHistory && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex justify-end">
-          <div className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col animate-in slide-in-from-right">
-            <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
-              <h2 className="font-bold text-lg text-slate-800">My Order History</h2>
-              <div className="flex items-center gap-2">
-                 <button onClick={fetchStaffOrders} className="text-brand-accent text-xs font-semibold underline">Refresh</button>
-                 <button onClick={() => setShowStaffHistory(false)} className="text-slate-500 hover:bg-slate-200 p-1 rounded-full text-xl leading-none">&times;</button>
-              </div>
-            </div>
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
-              {staffOrders.map(order => (
-                <div key={order.id} className="border border-slate-200 rounded-xl p-4 shadow-sm relative overflow-hidden">
-                  <div className="flex justify-between items-start mb-2">
-                    <p className="text-xs text-slate-400 font-medium">{new Date(order.created_at).toLocaleString()}</p>
-                    <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
-                      order.status === 'CONFIRMED' ? 'bg-green-100 text-green-700' :
-                      order.status === 'REJECTED' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
-                    }`}>
-                      {order.status}
-                    </span>
-                  </div>
-                  <p className="text-sm font-semibold text-slate-800 mb-1">{order.shop_name} ({order.native})</p>
-
-                  {order.status === 'PENDING' && <p className="text-xs text-amber-600 font-medium mb-2">Waiting for Admin confirmation...</p>}
-                  {order.status === 'CONFIRMED' && <p className="text-xs text-green-600 font-medium mb-2 bg-green-50 p-1.5 rounded">Your bill will ready go and collect</p>}
-                  {order.status === 'REJECTED' && <p className="text-xs text-red-600 font-medium mb-2 bg-red-50 p-1.5 rounded">Unfortunately order cancelled</p>}
-
-                  <div className="bg-slate-50 p-2 rounded-lg text-xs space-y-1 mt-2">
-                    {order.items.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-slate-600">
-                        <span className="truncate pr-2">{item.item_title}</span>
-                        <span className="font-semibold text-slate-800">x{item.qty}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              {staffOrders.length === 0 && <p className="text-center text-sm text-slate-400 py-10">No orders submitted yet.</p>}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Welcome Balamurugan Overlay */}
+      {/* Welcome Balamurugan Overlay (Shown once per Staff login session) */}
       {showWelcome && (
-        <div className="fixed inset-0 z-[100] bg-slate-900/95 flex flex-col items-center justify-center animate-in fade-in duration-1000 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-[100] bg-slate-900/95 flex flex-col items-center justify-center backdrop-blur-sm p-4">
           <div className="text-center space-y-6 max-w-2xl mx-auto flex flex-col items-center">
-            <img src="/murugan.svg" alt="Lord Murugan" className="w-32 h-48 md:w-48 md:h-64 object-cover rounded-full border-4 border-amber-500/30 shadow-[0_0_30px_rgba(217,119,6,0.3)] mb-4" />
-            <h1 className="text-5xl md:text-7xl text-amber-500 italic drop-shadow-[0_0_15px_rgba(217,119,6,0.5)]" style={{ fontFamily: "'Great Vibes', cursive" }}>
+            <img
+              src="/murugan.svg"
+              alt="Lord Murugan"
+              className="w-32 h-48 md:w-44 md:h-60 object-cover rounded-full border-4 border-amber-500/30 shadow-[0_0_30px_rgba(217,119,6,0.3)] mb-2"
+            />
+            <h1
+              className="text-4xl md:text-6xl text-amber-500 italic drop-shadow-[0_0_15px_rgba(217,119,6,0.5)]"
+              style={{ fontFamily: "'Great Vibes', cursive" }}
+            >
               Balamurugan Shop
             </h1>
             <div className="space-y-2">
               <p className="text-amber-200/90 text-lg md:text-xl font-medium tracking-wide">
                 வணக்கம் • Welcome to Balamurugan Shop
               </p>
-              <p className="text-emerald-400/90 text-sm md:text-base font-medium tracking-wide uppercase">
-                Staff Session Verified & Active
+              <p className="text-emerald-400/90 text-sm font-medium tracking-wide uppercase">
+                Staff Session Verified & Active ({user?.name})
               </p>
             </div>
 
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mt-8 w-full max-w-md backdrop-blur-md">
-               <p className="text-slate-100 font-semibold text-sm md:text-base">
-                 Staff: {user?.name || 'dsdsa'} ({user?.role || 'CASHIER'}) | Shop: {shop || 'Balamurugan Supermarket'} | Native: {native || 'Madurai'}
-               </p>
-            </div>
-
             <button
-              onClick={() => setShowWelcome(false)}
-              className="mt-8 text-amber-950 bg-amber-500 hover:bg-amber-400 px-8 py-3 rounded-full font-bold transition shadow-[0_0_20px_rgba(217,119,6,0.4)] hover:shadow-[0_0_30px_rgba(217,119,6,0.6)]"
+              type="button"
+              onClick={() => {
+                sessionStorage.setItem('welcomed_staff', '1');
+                setShowWelcome(false);
+              }}
+              className="mt-4 text-amber-950 bg-amber-500 hover:bg-amber-400 px-8 py-3 rounded-full font-bold transition shadow-[0_0_20px_rgba(217,119,6,0.4)]"
             >
               Enter Live POS Billing &rarr;
             </button>

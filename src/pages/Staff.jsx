@@ -7,6 +7,7 @@ const EMPTY_FORM = {
   name: '',
   phone: '',
   username: '',
+  email: '',
   role: 'CASHIER',
   warehouse_id: '',
   password: '',
@@ -54,6 +55,7 @@ const Staff = () => {
       name: formData.name.trim(),
       phone: formData.phone.trim(),
       username: formData.username.trim(),
+      email: formData.email.trim(),
       role: formData.role,
       warehouse_id: formData.warehouse_id || null,
       is_active: Boolean(formData.is_active),
@@ -86,6 +88,7 @@ const Staff = () => {
       name: s.name || '',
       phone: s.phone || '',
       username: s.username || '',
+      email: s.email || '',
       role: s.role || 'CASHIER',
       warehouse_id: s.warehouse_id || '',
       password: '',
@@ -314,6 +317,17 @@ const Staff = () => {
                     onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Email (Optional, for notifications)</label>
+                <input
+                  type="email"
+                  placeholder="staff@example.com"
+                  className="input-field"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
