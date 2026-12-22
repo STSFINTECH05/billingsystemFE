@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext, useCallback } from 'react';
+import React, { createContext, useState, useEffect, useContext, useCallback, useRef } from 'react';
 import api from '../api';
 import { AuthContext } from './AuthContext';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
@@ -11,13 +11,14 @@ export const NotificationProvider = ({ children }) => {
   const [unreadCount, setUnreadCount] = useState(0);
   const [pendingApprovalCount, setPendingApprovalCount] = useState(0);
   const [toasts, setToasts] = useState([]);
+  const reconnectTimerRef = useRef(null);
 
   const showToast = useCallback((type, message) => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     setToasts((prev) => [...prev, { id, type, message }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4500);
+    }, 5500);
   }, []);
 
   const dismissToast = (id) => {
@@ -45,12 +46,108 @@ export const NotificationProvider = ({ children }) => {
     }
   }, [user]);
 
+  // Initial load + gentle 20s backup sync
   useEffect(() => {
     refreshNotifications();
     if (!user) return;
-    const timer = setInterval(refreshNotifications, 8000);
+    const timer = setInterval(refreshNotifications, 20000);
     return () => clearInterval(timer);
   }, [user, refreshNotifications]);
+
+  // Real-time SSE listener for instant in-app notifications
+  useEffect(() => {
+    if (!user) return;
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    let cancelled = false;
+    let controller = null;
+
+    const connectStream = async () => {
+      if (cancelled) return;
+      controller = new AbortController();
+      const base = (api.defaults.baseURL || '').replace(/\/$/, '');
+      try {
+        const res = await fetch(`${base}/notifications/stream`, {
+          headers: { Authorization: `Bearer ${token}` },
+          signal: controller.signal,
+        });
+        if (!res.ok || !res.body) {
+          throw new Error(`SSE status ${res.status}`);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+
+        while (!cancelled) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          const blocks = buffer.split('\n\n');
+          buffer = blocks.pop() || '';
+
+          for (const block of blocks) {
+            if (!block.trim() || block.startsWith(':')) continue;
+            let eventName = 'message';
+            const dataLines = [];
+            for (const line of block.split('\n')) {
+              if (line.startsWith('event:')) {
+                eventName = line.slice(6).trim();
+              } else if (line.startsWith('data:')) {
+                dataLines.push(line.slice(5).trim());
+              }
+            }
+            if (eventName === 'notification' && dataLines.length > 0) {
+              try {
+                const incoming = JSON.parse(dataLines.join('\n'));
+                setNotifications((prev) => {
+                  if (prev.some((n) => n.id === incoming.id)) return prev;
+                  return [incoming, ...prev];
+                });
+                if (!incoming.is_read) {
+                  setUnreadCount((c) => c + 1);
+                }
+                if (user.role === 'ADMIN' && (incoming.type === 'BILL_SUBMITTED' || incoming.type === 'BILL_RESUBMITTED')) {
+                  setPendingApprovalCount((c) => c + 1);
+                }
+
+                const toastKind =
+                  incoming.type === 'BILL_REJECTED'
+                    ? 'error'
+                    : incoming.type === 'BILL_APPROVED' || incoming.type === 'BILL_SENT_TO_CUSTOMER'
+                    ? 'info'
+                    : 'info';
+                showToast(
+                  toastKind,
+                  incoming.rejection_reason
+                    ? `${incoming.title} — Reason: ${incoming.rejection_reason}`
+                    : `${incoming.title}: ${incoming.message}`
+                );
+
+                window.dispatchEvent(new CustomEvent('notifications:received', { detail: incoming }));
+              } catch {
+                // Ignore malformed payload
+              }
+            }
+          }
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError' && !cancelled) {
+          reconnectTimerRef.current = setTimeout(connectStream, 3000);
+        }
+      }
+    };
+
+    connectStream();
+
+    return () => {
+      cancelled = true;
+      if (reconnectTimerRef.current) clearTimeout(reconnectTimerRef.current);
+      if (controller) controller.abort();
+    };
+  }, [user, showToast]);
 
   const markAsRead = async (id) => {
     try {
@@ -88,7 +185,7 @@ export const NotificationProvider = ({ children }) => {
     >
       {children}
 
-      {/* Global Toast Stack */}
+      {/* Global Instant Notification & Toast Stack */}
       <div className="no-print fixed bottom-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((t) => (
           <div

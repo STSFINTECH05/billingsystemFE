@@ -80,6 +80,9 @@ const AdminApprovals = () => {
 
   useEffect(() => {
     loadData();
+    const onLiveNotification = () => loadData();
+    window.addEventListener('notifications:received', onLiveNotification);
+    return () => window.removeEventListener('notifications:received', onLiveNotification);
   }, [statusFilter, staffFilter, startDate, endDate]);
 
   // Deep-link from notification: /admin/approvals?billId=123

@@ -100,6 +100,14 @@ const POS = () => {
     }
   }, [activeWarehouse]);
 
+  useEffect(() => {
+    const onLiveNotification = () => {
+      if (activeWarehouse) loadPOSData();
+    };
+    window.addEventListener('notifications:received', onLiveNotification);
+    return () => window.removeEventListener('notifications:received', onLiveNotification);
+  }, [activeWarehouse]);
+
   const loadPOSData = async () => {
     setLoading(true);
     try {
@@ -395,7 +403,7 @@ const POS = () => {
       resetPOSForm();
 
       if (isStaff) {
-        const msg = `Bill ${createdInvoice.invoice_number} submitted for Admin approval! You will be notified once reviewed.`;
+        const msg = `Bill ${createdInvoice.invoice_number} generated and automatically sent to Admin! Admin received an instant in-app notification.`;
         setStatusMsg({ type: 'success', text: msg });
         showToast('success', msg);
         await refreshNotifications();
@@ -484,8 +492,7 @@ const POS = () => {
       {isStaff && !editingRejectedBill && (
         <div className="bg-teal-50/70 border border-teal-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="text-slate-700">
-            <strong className="text-slate-900">Staff Billing Flow:</strong> Build a bill below and submit it for{' '}
-            <strong className="text-amber-700">Admin Approval</strong>. Sending or printing for customer unlocks once approved.
+            <strong className="text-slate-900">Staff Billing Flow:</strong> Generating a bill automatically routes it to Admin with an instant in-app notification. Sending to customer unlocks after Admin approves.
           </div>
           <Link to="/my-bills" className="btn-outline text-xs py-1.5 px-3 bg-white">
             <FileCheck2 size={14} /> View My Submitted Bills
@@ -1094,7 +1101,7 @@ const POS = () => {
               ) : isStaff ? (
                 <>
                   <Send size={17} />
-                  {submitting ? 'Submitting for Approval...' : 'Submit Bill for Admin Approval'}
+                  {submitting ? 'Generating & Sending to Admin...' : 'Generate Bill & Send to Admin'}
                 </>
               ) : (
                 <>

@@ -59,6 +59,9 @@ const MyBills = () => {
 
   useEffect(() => {
     loadBills();
+    const onLiveNotification = () => loadBills();
+    window.addEventListener('notifications:received', onLiveNotification);
+    return () => window.removeEventListener('notifications:received', onLiveNotification);
   }, []);
 
   useEffect(() => {

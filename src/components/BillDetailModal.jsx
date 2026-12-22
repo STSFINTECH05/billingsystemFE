@@ -476,16 +476,16 @@ const BillDetailModal = ({
                   >
                     <option value="INVOICE_HANDOVER">Printed / Direct Handover</option>
                     <option value="WHATSAPP">WhatsApp / Digital PDF</option>
-                    <option value="EMAIL">Customer Email</option>
+                    <option value="DIRECT_SHARE">Direct Customer Copy</option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-[11px] font-semibold text-blue-900 mb-1">
-                    Customer Email (Optional)
+                    Customer Contact / Ref (Optional)
                   </label>
                   <input
-                    type="email"
-                    placeholder="customer@example.com"
+                    type="text"
+                    placeholder="Phone / ref / contact"
                     className="input-field bg-white text-xs py-2"
                     value={sendEmail}
                     onChange={(e) => setSendEmail(e.target.value)}

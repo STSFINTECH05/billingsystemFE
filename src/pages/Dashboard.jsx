@@ -117,6 +117,14 @@ const Dashboard = () => {
     }
   }, [activeWarehouse, period, startDate, endDate]);
 
+  useEffect(() => {
+    const onLiveNotification = () => {
+      if (activeWarehouse) fetchDashboardData();
+    };
+    window.addEventListener('notifications:received', onLiveNotification);
+    return () => window.removeEventListener('notifications:received', onLiveNotification);
+  }, [activeWarehouse, period, startDate, endDate]);
+
   const fetchDashboardData = async () => {
     setLoading(true);
     setError('');
