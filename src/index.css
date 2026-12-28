@@ -4,19 +4,19 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-brand-accent text-white px-4 py-2 rounded-lg hover:bg-teal-800 transition font-medium shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed;
+    @apply bg-[#D97706] text-white px-4 py-2 rounded-lg hover:bg-[#C26405] transition font-medium shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed;
   }
   .btn-secondary {
-    @apply bg-teal-50 text-teal-800 border border-teal-200 px-4 py-2 rounded-lg hover:bg-teal-100 transition font-medium flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed;
+    @apply bg-[#FFF9E6] text-[#D97706] border border-[#D97706] px-4 py-2 rounded-lg hover:bg-[#FFFDF0] transition font-medium flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed;
   }
   .btn-outline {
-    @apply border border-brand-border bg-white text-slate-700 px-4 py-2 rounded-lg hover:bg-slate-50 transition font-medium flex items-center justify-center gap-2;
+    @apply border border-[#D97706] bg-[#FFF9E6] text-[#1E103E] px-4 py-2 rounded-lg hover:bg-[#FFFDF0] hover:text-[#D97706] transition font-medium flex items-center justify-center gap-2;
   }
   .input-field {
-    @apply border border-slate-300 bg-white rounded-lg px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-accent/30 focus:border-brand-accent w-full;
+    @apply border border-[#D97706]/40 bg-[#FFFDF0] rounded-lg px-3 py-2 text-sm text-[#1E103E] focus:outline-none focus:ring-2 focus:ring-[#D97706]/30 focus:border-[#D97706] w-full;
   }
   .card-container {
-    @apply bg-brand-card rounded-xl border border-brand-border shadow-sm p-5;
+    @apply bg-[#FFF9E6] rounded-xl border border-[#D97706] shadow-[0_4px_14px_0_rgba(217,119,6,0.12)] p-5;
   }
 }
 
