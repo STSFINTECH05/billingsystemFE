@@ -165,24 +165,32 @@ const LandingPage = () => {
     <div
       onMouseMove={handleMouseMove}
       className="min-h-screen w-full flex flex-col justify-between overflow-x-hidden relative text-slate-100"
-      style={{
-        background:
-          'radial-gradient(circle at 50% 25%, rgba(212, 175, 55, 0.14) 0%, rgba(15, 118, 110, 0.14) 38%, rgba(5, 8, 17, 0.98) 78%), linear-gradient(160deg, #04070E 0%, #0B1221 55%, #071A19 100%)',
-      }}
     >
-      {/* Subtle 3D floor perspective grid */}
-      <div
-        className="fixed inset-0 pointer-events-none opacity-20"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(212, 175, 55, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.15) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
-          transform: 'perspective(1100px) rotateX(64deg) translateY(34%) scale(1.8)',
-          transformOrigin: 'center bottom',
-        }}
+      <video
+        src="/gemini_generated_video_641f0ed1.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="fixed inset-0 w-full h-full object-cover z-0 pointer-events-none"
       />
 
-      {/* Top Navigation Header */}
+      <div className="fixed inset-0 bg-black/45 z-10 pointer-events-none" />
+
+      <div className="relative z-20 min-h-screen w-full flex flex-col justify-between">
+        {/* Subtle 3D floor perspective grid */}
+        <div
+          className="fixed inset-0 pointer-events-none opacity-20"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(212, 175, 55, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.15) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+            transform: 'perspective(1100px) rotateX(64deg) translateY(34%) scale(1.8)',
+            transformOrigin: 'center bottom',
+          }}
+        />
+
+        {/* Top Navigation Header */}
       <header className="relative z-20 w-full px-6 md:px-12 py-4 flex items-center justify-between border-b border-amber-200/10 backdrop-blur-md bg-slate-950/40">
         <div className="flex items-center gap-3">
           <div
@@ -421,6 +429,7 @@ const LandingPage = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };
