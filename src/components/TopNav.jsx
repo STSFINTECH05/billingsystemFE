@@ -2,7 +2,7 @@ import React, { useContext, useState, useRef, useEffect } from 'react';
 import { WarehouseContext } from '../context/WarehouseContext';
 import { AuthContext } from '../context/AuthContext';
 import { NotificationContext } from '../context/NotificationContext';
-import { Store, LogOut, ShoppingCart, Bell, Menu, CheckCheck, FileText } from 'lucide-react';
+import { Store, LogOut, ShoppingCart, Bell, Menu, CheckCheck, FileText, MoreVertical } from 'lucide-react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 
 const PAGE_TITLES = {
@@ -189,23 +189,36 @@ const TopNav = ({ onOpenMobileMenu }) => {
           )}
         </div>
 
-        {/* Profile & Logout */}
-        <div className="flex items-center gap-2 sm:gap-2.5 pl-2 border-l border-slate-200">
+        {/* Profile, Logout & Three-Dots Utility Toggle */}
+        <div className="flex items-center gap-2 sm:gap-2.5 pl-2 border-l border-[#DCD3EE]">
           <div className="hidden sm:block text-right">
-            <p className="text-sm font-medium text-slate-800 leading-tight">{user?.name || 'User'}</p>
-            <p className="text-[11px] font-medium text-slate-500">
+            <p className="text-sm font-medium text-[#1E103E] leading-tight">{user?.name || 'User'}</p>
+            <p className="text-[11px] font-medium text-[#5B4E7A]">
               {user?.role === 'ADMIN' ? 'Administrator' : `Staff (${user?.role || 'CASHIER'})`}
             </p>
           </div>
-          <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-semibold text-xs">
+          <div className="w-8 h-8 rounded-full bg-[#2E1B5B] text-white flex items-center justify-center font-semibold text-xs shadow-xs">
             {user?.role === 'ADMIN' ? 'AD' : 'ST'}
           </div>
           <button
             onClick={handleLogout}
-            className="p-2 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition"
+            className="p-2 rounded-lg text-[#5B4E7A] hover:text-[#DC2626] hover:bg-[#DC2626]/10 transition"
             title="Logout"
           >
             <LogOut size={18} />
+          </button>
+          <button
+            type="button"
+            onClick={onToggleUtility}
+            className={`p-2 rounded-full border transition flex items-center justify-center ${
+              utilityOpen
+                ? 'bg-[#FFF9E6] text-[#D97706] border-[#D97706] shadow-xs'
+                : 'bg-[#EDE7FA] text-[#2E1B5B] border-[#D97706]/40 hover:bg-[#FFFDF0] hover:text-[#D97706]'
+            }`}
+            title="Toggle Utility Sidebar"
+            aria-label="Toggle Utility Sidebar"
+          >
+            <MoreVertical size={18} />
           </button>
         </div>
       </div>

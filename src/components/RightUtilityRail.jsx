@@ -11,8 +11,16 @@ import {
   Check,
 } from 'lucide-react';
 
-export const RightUtilityRail = () => {
-  const [activeTab, setActiveTab] = useState(null); // 'calculator' | 'calendar' | 'notes' | null
+export const RightUtilityRail = ({ isOpen, onClose }) => {
+  const [activeTab, setActiveTab] = useState('calculator'); // 'calculator' | 'calendar' | 'notes' | null
+
+  useEffect(() => {
+    if (!isOpen) {
+      setActiveTab('calculator');
+    }
+  }, [isOpen]);
+
+  if (!isOpen) return null;
 
   // Calculator State
   const [display, setDisplay] = useState('0');
