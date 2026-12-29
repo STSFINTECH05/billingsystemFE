@@ -282,7 +282,7 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
   };
 
   return (
-    <div className="flex shrink-0 h-full select-none z-30">
+    <div className="flex shrink-0 h-full select-none z-40">
       {/* Slide-out Panel (when open) */}
       {activeTab && (
         <div className="w-80 sm:w-96 bg-[#FFF9E6] border-l border-[#D97706] shadow-xl flex flex-col h-full animate-in slide-in-from-right duration-200">
