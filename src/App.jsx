@@ -2,6 +2,7 @@ import React, { useContext, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import TopNav from './components/TopNav';
+import { RightUtilityRail } from './components/RightUtilityRail';
 import ErrorBoundary from './components/ErrorBoundary';
 import { WarehouseProvider } from './context/WarehouseContext';
 import { AuthProvider, AuthContext } from './context/AuthContext';
@@ -68,6 +69,7 @@ const Layout = ({ children }) => {
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
       </div>
+      <RightUtilityRail />
     </div>
   );
 };
