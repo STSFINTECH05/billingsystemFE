@@ -17,7 +17,7 @@ const PAGE_TITLES = {
   '/settings': 'Business & Invoice Settings',
 };
 
-const TopNav = ({ onOpenMobileMenu }) => {
+const TopNav = ({ onOpenMobileMenu, utilityOpen = false, onToggleUtility = () => {} }) => {
   const { warehouses, activeWarehouse, changeWarehouse } = useContext(WarehouseContext);
   const { user, logout } = useContext(AuthContext);
   const { notifications, unreadCount, markAsRead, markAllRead } = useContext(NotificationContext);
