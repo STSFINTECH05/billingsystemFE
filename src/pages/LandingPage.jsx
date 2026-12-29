@@ -319,37 +319,6 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Footer Strip */}
-      <footer className="relative z-10 border-t border-amber-200/10 bg-slate-950/50 backdrop-blur-md py-4 px-6 md:px-12 mt-4">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
-          <div className="flex flex-wrap items-center gap-6">
-            <span className="inline-flex items-center gap-1.5 text-amber-200/90">
-              <Wheat size={15} /> Staples &amp; Grains
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-teal-200/90">
-              <Coffee size={15} /> Beverages
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-amber-200/90">
-              <ShoppingBasket size={15} /> Daily Essentials
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-teal-200/90">
-              <Sparkles size={15} /> Wholesale &amp; Retail
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-amber-200/90">
-              <ShoppingCart size={15} /> Live POS
-            </span>
-          </div>
-
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-1.5 font-semibold text-amber-300 hover:text-amber-200 transition"
-          >
-            <ShieldCheck size={15} />
-            Admin &amp; Staff Login →
-          </Link>
-        </div>
-      </footer>
-
       {/* Enlarged 3D Product Pop-Out Modal */}
       {selectedProduct && (
         <div
