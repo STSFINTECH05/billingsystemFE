@@ -12,11 +12,11 @@ import {
 } from 'lucide-react';
 
 export const RightUtilityRail = ({ isOpen, onClose }) => {
-  const [activeTab, setActiveTab] = useState('calculator'); // 'calculator' | 'calendar' | 'notes' | null
+  const [activeTab, setActiveTab] = useState(null); // 'calculator' | 'calendar' | 'notes' | null
 
   useEffect(() => {
     if (!isOpen) {
-      setActiveTab('calculator');
+      setActiveTab(null);
     }
   }, [isOpen]);
 
