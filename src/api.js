@@ -17,15 +17,33 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Notify AuthContext when a protected API call fails due to expired/invalid JWT
+const RETRY_DELAYS = [3000, 5000, 8000];
+
+// Retry failed GET requests and /auth/login on network errors or 502/503/504 while backend wakes up from sleep
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
+    const config = error?.config;
     const status = error?.response?.status;
-    const reqUrl = String(error?.config?.url || '');
-    if (status === 401 && !reqUrl.includes('/auth/login')) {
+    const isNetworkOrServerError = !error.response || [502, 503, 504].includes(status);
+    const method = String(config?.method || '').toUpperCase();
+    const url = String(config?.url || '');
+    const isEligibleForRetry = config && (method === 'GET' || url.includes('/auth/login'));
+
+    if (isNetworkOrServerError && isEligibleForRetry) {
+      config._retryCount = config._retryCount || 0;
+      if (config._retryCount < RETRY_DELAYS.length) {
+        const delay = RETRY_DELAYS[config._retryCount];
+        config._retryCount += 1;
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        return api(config);
+      }
+    }
+
+    if (status === 401 && !url.includes('/auth/login')) {
       window.dispatchEvent(new CustomEvent('auth:expired'));
     }
+
     return Promise.reject(error);
   }
 );
