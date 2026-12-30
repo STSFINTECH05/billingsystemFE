@@ -478,7 +478,7 @@ const POS = () => {
 
   if (!activeWarehouse) {
     return (
-      <div className="card-container text-center py-12 text-slate-500">
+      <div className="card-container text-center py-12 text-[#A3A8B4]">
         Loading workspace...
       </div>
     );
@@ -490,11 +490,11 @@ const POS = () => {
     <div className="space-y-6">
       {/* Staff Workflow Helper Strip */}
       {isStaff && !editingRejectedBill && (
-        <div className="bg-teal-50/70 border border-teal-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="text-slate-700">
-            <strong className="text-slate-900">Staff Billing Flow:</strong> Generating a bill automatically routes it to Admin with an instant in-app notification. Sending to customer unlocks after Admin approves.
+        <div className="bg-[#1C1F26] border border-[#E5C158]/35 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="text-[#A3A8B4]">
+            <strong className="text-[#E5C158]">Staff Billing Flow:</strong> Generating a bill automatically routes it to Admin with an instant in-app notification. Sending to customer unlocks after Admin approves.
           </div>
-          <Link to="/my-bills" className="btn-outline text-xs py-1.5 px-3 bg-white">
+          <Link to="/my-bills" className="btn-outline text-xs py-1.5 px-3">
             <FileCheck2 size={14} /> View My Submitted Bills
           </Link>
         </div>
@@ -502,22 +502,22 @@ const POS = () => {
 
       {/* Editing Rejected Bill Banner */}
       {editingRejectedBill && (
-        <div className="bg-red-50 border border-red-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-red-500/15 border border-red-400/35 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <AlertTriangle size={20} className="text-red-600 shrink-0 mt-0.5" />
+            <AlertTriangle size={20} className="text-red-300 shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-sm font-bold text-red-900">
+              <h3 className="text-sm font-bold text-red-200">
                 Editing Rejected Bill {editingRejectedBill.invoice_number} for Resubmission
               </h3>
-              <p className="text-xs text-red-800 mt-1">
-                <strong>Admin Rejection Reason:</strong> {editingRejectedBill.rejection_reason}
+              <p className="text-xs text-[#F6F4EF]/90 mt-1">
+                <strong className="text-red-300">Admin Rejection Reason:</strong> {editingRejectedBill.rejection_reason}
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={resetPOSForm}
-            className="btn-outline bg-white text-xs py-1.5 px-3 shrink-0"
+            className="btn-outline text-xs py-1.5 px-3 shrink-0"
           >
             Cancel Edit
           </button>
@@ -528,8 +528,8 @@ const POS = () => {
         <div
           className={`px-4 py-3 rounded-xl border text-sm flex items-center justify-between ${
             statusMsg.type === 'error'
-              ? 'bg-red-50 border-red-200 text-red-700'
-              : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              ? 'bg-red-500/15 border-red-400/35 text-red-300'
+              : 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
           }`}
         >
           <span className="flex items-center gap-2 font-medium">
@@ -552,24 +552,24 @@ const POS = () => {
         <div className="xl:col-span-7 card-container flex flex-col p-5 h-[720px]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
-              <h2 className="font-bold text-lg text-slate-900">Product Catalog & Quick Search</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="font-bold text-lg text-[#F6F4EF]">Product Catalog & Quick Search</h2>
+              <p className="text-xs text-[#A3A8B4]">
                 Type product number/code (e.g. 1, BV101) or name and press Enter to add
               </p>
             </div>
-            <span className="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full self-start sm:self-center">
+            <span className="text-xs font-semibold bg-[#15181E] border border-[#E5C158]/25 text-[#E5C158] px-2.5 py-1 rounded-full self-start sm:self-center">
               {searchMatches.length} items
             </span>
           </div>
 
           {/* Auto-Search Input */}
           <div className="relative mb-3">
-            <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A3A8B4]" />
             <input
               ref={searchInputRef}
               type="text"
               placeholder="Search by product code / number or name (e.g. 1, Rice, Sugar)..."
-              className="input-field pl-10 pr-20 py-2.5 bg-slate-50"
+              className="input-field pl-10 pr-20 py-2.5"
               value={search}
               onFocus={() => setShowDropdown(true)}
               onBlur={() => setTimeout(() => setShowDropdown(false), 180)}
@@ -583,14 +583,14 @@ const POS = () => {
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-800"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#A3A8B4] hover:text-[#E5C158]"
               >
                 Clear
               </button>
             )}
 
             {showDropdown && search.trim() && (
-              <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-xl z-30 max-h-64 overflow-y-auto divide-y divide-slate-100">
+              <div className="absolute left-0 right-0 top-full mt-1 bg-[#15181E] border border-[#E5C158]/35 rounded-xl shadow-2xl z-30 max-h-64 overflow-y-auto divide-y divide-[#E5C158]/15">
                 {searchMatches.slice(0, 8).map((p) => {
                   const stock = parseInt(p.stock_quantity || 0, 10);
                   const rate = getAppliedRate(p, rateType);
@@ -605,28 +605,28 @@ const POS = () => {
                         setSearch('');
                         setShowDropdown(false);
                       }}
-                      className="w-full px-4 py-2.5 text-left flex items-center justify-between hover:bg-teal-50/60 disabled:opacity-50 transition"
+                      className="w-full px-4 py-2.5 text-left flex items-center justify-between hover:bg-[#1C1F26] disabled:opacity-45 transition"
                     >
                       <div className="min-w-0 pr-3">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">
+                          <span className="text-xs font-bold bg-[#111318] border border-[#E5C158]/25 text-[#E5C158] px-1.5 py-0.5 rounded">
                             {p.code || `#${p.id}`}
                           </span>
-                          <span className="font-semibold text-sm text-slate-900 truncate">{p.title}</span>
+                          <span className="font-semibold text-sm text-[#F6F4EF] truncate">{p.title}</span>
                         </div>
-                        <p className="text-xs text-slate-500 mt-0.5">
+                        <p className="text-xs text-[#A3A8B4] mt-0.5">
                           {p.category} • {stock > 0 ? `${stock} in stock` : 'Out of stock'}
                         </p>
                       </div>
                       <div className="text-right shrink-0">
-                        <div className="font-bold text-sm text-brand-accent">₹{rate.toFixed(2)}</div>
-                        <div className="text-[11px] text-slate-400">Click to add</div>
+                        <div className="font-bold text-sm text-[#E5C158]">₹{rate.toFixed(2)}</div>
+                        <div className="text-[11px] text-[#A3A8B4]">Click to add</div>
                       </div>
                     </button>
                   );
                 })}
                 {searchMatches.length === 0 && (
-                  <div className="px-4 py-4 text-sm text-slate-400 text-center">
+                  <div className="px-4 py-4 text-sm text-[#A3A8B4] text-center">
                     No matching products found for "{search}".
                   </div>
                 )}
@@ -641,10 +641,10 @@ const POS = () => {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition border ${
                   category === cat
-                    ? 'bg-brand-accent text-white shadow-sm'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#E5C158] text-[#0D0E11] border-[#E5C158] shadow-sm'
+                    : 'bg-[#15181E] text-[#A3A8B4] border-[#E5C158]/20 hover:text-[#F6F4EF] hover:border-[#E5C158]/45'
                 }`}
               >
                 {cat}
@@ -654,12 +654,12 @@ const POS = () => {
 
           {/* Product Grid */}
           {loading ? (
-            <div className="flex-1 flex items-center justify-center text-sm text-slate-400">
+            <div className="flex-1 flex items-center justify-center text-sm text-[#A3A8B4]">
               Loading products...
             </div>
           ) : searchMatches.length === 0 ? (
-            <div className="flex-1 flex flex-col items-center justify-center text-sm text-slate-400">
-              <Package size={32} className="mb-2 text-slate-300" />
+            <div className="flex-1 flex flex-col items-center justify-center text-sm text-[#A3A8B4]">
+              <Package size={32} className="mb-2 text-[#E5C158]/40" />
               No products match your filter.
             </div>
           ) : (
@@ -669,42 +669,42 @@ const POS = () => {
                 return (
                   <div
                     key={p.id}
-                    className="border border-slate-200 rounded-xl p-3 flex flex-col hover:border-brand-accent/50 hover:shadow-sm transition bg-white"
+                    className="border border-[#E5C158]/20 rounded-xl p-3 flex flex-col hover:border-[#E5C158]/55 hover:shadow-md transition bg-[#15181E]"
                   >
                     <div className="flex items-center justify-between gap-1 mb-2">
-                      <span className="bg-slate-100 text-slate-700 text-[10px] font-bold px-1.5 py-0.5 rounded">
+                      <span className="bg-[#111318] border border-[#E5C158]/25 text-[#E5C158] text-[10px] font-bold px-1.5 py-0.5 rounded">
                         {p.code || `#${p.id}`}
                       </span>
-                      <span className="text-[10px] font-medium text-slate-500 truncate">{p.category}</span>
+                      <span className="text-[10px] font-medium text-[#A3A8B4] truncate">{p.category}</span>
                     </div>
 
-                    <div className="h-20 bg-slate-50 rounded-lg mb-2 flex items-center justify-center overflow-hidden">
+                    <div className="h-20 bg-[#111318] border border-[#E5C158]/10 rounded-lg mb-2 flex items-center justify-center overflow-hidden">
                       {p.image_url ? (
                         <img src={p.image_url} alt={p.title} className="w-full h-full object-cover" />
                       ) : (
-                        <Package size={26} className="text-slate-300" />
+                        <Package size={26} className="text-[#E5C158]/35" />
                       )}
                     </div>
 
-                    <h4 className="font-semibold text-slate-900 text-sm mb-1 line-clamp-2 min-h-[2.5rem]" title={p.title}>
+                    <h4 className="font-semibold text-[#F6F4EF] text-sm mb-1 line-clamp-2 min-h-[2.5rem]" title={p.title}>
                       {p.title}
                     </h4>
 
                     <p
                       className={`text-xs font-semibold mb-2 ${
-                        stock <= 0 ? 'text-red-600' : stock <= 10 ? 'text-amber-600' : 'text-emerald-700'
+                        stock <= 0 ? 'text-red-400' : stock <= 10 ? 'text-[#E5C158]' : 'text-emerald-400'
                       }`}
                     >
                       {stock <= 0 ? 'Out of stock' : `${stock} in stock`}
                     </p>
 
                     <div className="grid grid-cols-2 gap-1 text-[11px] mb-2.5">
-                      <div className="bg-slate-50 p-1 rounded text-center border border-slate-100">
-                        <span className="text-slate-400 block text-[10px]">SELL</span>
-                        <span className="font-semibold text-slate-800">₹{p.sell_rate}</span>
+                      <div className="bg-[#111318] p-1 rounded text-center border border-[#E5C158]/15">
+                        <span className="text-[#A3A8B4] block text-[10px]">SELL</span>
+                        <span className="font-semibold text-[#F6F4EF]">₹{p.sell_rate}</span>
                       </div>
-                      <div className="bg-amber-50/70 p-1 rounded text-center border border-amber-100 text-amber-900">
-                        <span className="text-amber-600 block text-[10px]">FAV</span>
+                      <div className="bg-[#E5C158]/10 p-1 rounded text-center border border-[#E5C158]/25 text-[#E5C158]">
+                        <span className="text-[#C49D3B] block text-[10px]">FAV</span>
                         <span className="font-semibold">₹{p.fav_rate}</span>
                       </div>
                     </div>
@@ -726,27 +726,27 @@ const POS = () => {
 
         {/* Right: Live POS Billing */}
         <div className="xl:col-span-5 card-container flex flex-col p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <h2 className="font-bold text-lg text-slate-900">
+          <div className="flex items-center justify-between border-b border-[#E5C158]/20 pb-3">
+            <h2 className="font-bold text-lg text-[#F6F4EF]">
               {editingRejectedBill ? `Revise ${editingRejectedBill.invoice_number}` : 'Live POS Billing'}
             </h2>
-            <span className="text-xs font-semibold text-slate-500">
+            <span className="text-xs font-semibold text-[#E5C158]">
               {cart.reduce((acc, i) => acc + i.qty, 0)} unit(s)
             </span>
           </div>
 
           {/* Customer Type + Quick Pick + Customer Inputs + FROM/TO */}
-          <div className="space-y-3 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80">
+          <div className="space-y-3 bg-[#15181E] p-3.5 rounded-xl border border-[#E5C158]/20">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A8B4] mb-1">
                   Customer Type
                 </label>
-                <div className="flex bg-slate-200/70 p-1 rounded-lg">
+                <div className="flex bg-[#111318] border border-[#E5C158]/20 p-1 rounded-lg">
                   <button
                     type="button"
                     className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition flex items-center justify-center gap-1 ${
-                      rateType === 'REGULAR' ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600'
+                      rateType === 'REGULAR' ? 'bg-[#1C1F26] border border-[#E5C158]/40 text-[#F6F4EF]' : 'text-[#A3A8B4]'
                     }`}
                     onClick={() => setRateType('REGULAR')}
                   >
@@ -755,7 +755,7 @@ const POS = () => {
                   <button
                     type="button"
                     className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition flex items-center justify-center gap-1 ${
-                      rateType === 'FAVOURITE' ? 'bg-amber-400 text-amber-950 shadow-sm' : 'text-slate-600'
+                      rateType === 'FAVOURITE' ? 'bg-[#E5C158] text-[#0D0E11] shadow-sm' : 'text-[#A3A8B4]'
                     }`}
                     onClick={() => setRateType('FAVOURITE')}
                   >
@@ -765,7 +765,7 @@ const POS = () => {
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A8B4] mb-1">
                   Customer {isStaff ? '*' : '(Optional)'}
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -813,12 +813,12 @@ const POS = () => {
                 value={customerGstin}
                 onChange={(e) => setCustomerGstin(e.target.value.toUpperCase())}
               />
-              <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer px-1">
+              <label className="inline-flex items-center gap-1.5 text-xs text-[#A3A8B4] cursor-pointer px-1">
                 <input
                   type="checkbox"
                   checked={isInterState}
                   onChange={(e) => setIsInterState(e.target.checked)}
-                  className="rounded border-slate-300 text-brand-accent"
+                  className="rounded border-[#E5C158]/40 bg-[#111318] text-[#E5C158]"
                 />
                 <span>Inter-State (IGST)</span>
               </label>
@@ -826,7 +826,7 @@ const POS = () => {
 
             {/* Quick-Pick Saved Customers */}
             <div className="pt-1">
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#A3A8B4] mb-1.5">
                 Quick-Pick Saved Customers
               </label>
               {customers.length > 0 ? (
@@ -838,10 +838,10 @@ const POS = () => {
                       onClick={() => selectCustomer(c)}
                       className={`text-xs px-2.5 py-1 rounded-full font-medium border transition ${
                         selectedCustomerId === c.id
-                          ? 'border-brand-accent bg-teal-50 text-brand-accent'
+                          ? 'border-[#E5C158] bg-[#E5C158]/20 text-[#E5C158]'
                           : c.customer_type === 'FAVOURITE'
-                          ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'
-                          : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
+                          ? 'bg-[#E5C158]/10 border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158]/20'
+                          : 'bg-[#111318] border-[#E5C158]/20 text-[#F6F4EF] hover:border-[#E5C158]/45'
                       }`}
                     >
                       {c.name}
@@ -849,37 +849,37 @@ const POS = () => {
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-400">No saved customers yet.</p>
+                <p className="text-xs text-[#A3A8B4]">No saved customers yet.</p>
               )}
             </div>
 
             {/* FROM & TO */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch pt-1">
-              <div className="bg-white border border-slate-200 rounded-lg p-2.5 text-xs flex flex-col justify-between">
+              <div className="bg-[#111318] border border-[#E5C158]/20 rounded-lg p-2.5 text-xs flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 block mb-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E5C158] block mb-1">
                     From:
                   </span>
                   {businessSettings?.business_name || businessSettings?.address || businessSettings?.mobile || businessSettings?.gstin ? (
-                    <div className="space-y-0.5 text-slate-700">
+                    <div className="space-y-0.5 text-[#A3A8B4]">
                       {businessSettings.business_name && (
-                        <p className="font-bold text-slate-900">{businessSettings.business_name}</p>
+                        <p className="font-bold text-[#F6F4EF]">{businessSettings.business_name}</p>
                       )}
                       {businessSettings.address && (
-                        <p className="text-[11px] text-slate-600 leading-snug">{businessSettings.address}</p>
+                        <p className="text-[11px] leading-snug">{businessSettings.address}</p>
                       )}
                       {businessSettings.city_state_pin && (
-                        <p className="text-[11px] text-slate-600 leading-snug">{businessSettings.city_state_pin}</p>
+                        <p className="text-[11px] leading-snug">{businessSettings.city_state_pin}</p>
                       )}
                       {businessSettings.mobile && (
-                        <p className="text-[11px] text-slate-600">Mob: {businessSettings.mobile}</p>
+                        <p className="text-[11px]">Mob: {businessSettings.mobile}</p>
                       )}
                       {businessSettings.gstin && (
-                        <p className="text-[11px] font-semibold text-slate-800">GST: {businessSettings.gstin}</p>
+                        <p className="text-[11px] font-semibold text-[#F6F4EF]">GST: {businessSettings.gstin}</p>
                       )}
                     </div>
                   ) : (
-                    <p className="text-[11px] text-slate-400 italic">
+                    <p className="text-[11px] text-[#A3A8B4]/75 italic">
                       No business profile saved yet. Configure in Invoice Settings.
                     </p>
                   )}
@@ -888,10 +888,10 @@ const POS = () => {
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label htmlFor="pos-to-details" className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
-                    To: <span className="normal-case font-normal text-slate-400">(Optional)</span>
+                  <label htmlFor="pos-to-details" className="text-[11px] font-semibold uppercase tracking-wider text-[#E5C158]">
+                    To: <span className="normal-case font-normal text-[#A3A8B4]">(Optional)</span>
                   </label>
-                  <span className="text-[10px] text-slate-400">{toWordCount} / {MAX_TO_WORDS} words</span>
+                  <span className="text-[10px] text-[#A3A8B4]">{toWordCount} / {MAX_TO_WORDS} words</span>
                 </div>
                 <textarea
                   id="pos-to-details"
@@ -906,9 +906,9 @@ const POS = () => {
           </div>
 
           {/* Quick Ad-hoc Item Form */}
-          <form onSubmit={addQuickItem} className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-end gap-2">
+          <form onSubmit={addQuickItem} className="bg-[#15181E] p-2.5 rounded-xl border border-[#E5C158]/20 flex items-end gap-2">
             <div className="flex-1">
-              <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Quick Item</label>
+              <label className="block text-[10px] font-semibold uppercase text-[#A3A8B4] mb-1">Quick Item</label>
               <input
                 type="text"
                 placeholder="Custom item name"
@@ -918,7 +918,7 @@ const POS = () => {
               />
             </div>
             <div className="w-20">
-              <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Rate (₹)</label>
+              <label className="block text-[10px] font-semibold uppercase text-[#A3A8B4] mb-1">Rate (₹)</label>
               <input
                 type="number"
                 step="0.01"
@@ -929,7 +929,7 @@ const POS = () => {
               />
             </div>
             <div className="w-16">
-              <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Qty</label>
+              <label className="block text-[10px] font-semibold uppercase text-[#A3A8B4] mb-1">Qty</label>
               <input
                 type="number"
                 min="1"
@@ -944,9 +944,9 @@ const POS = () => {
           </form>
 
           {/* Cart Items */}
-          <div className="overflow-y-auto max-h-56 min-h-[140px] border border-slate-200 rounded-xl">
+          <div className="overflow-y-auto max-h-56 min-h-[140px] border border-[#E5C158]/20 rounded-xl bg-[#15181E]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 uppercase sticky top-0 border-b border-slate-200">
+              <thead className="bg-[#111318] text-[#A3A8B4] uppercase sticky top-0 border-b border-[#E5C158]/20">
                 <tr>
                   <th className="py-2 px-2.5">Item</th>
                   <th className="py-2 px-1.5 text-right">Rate</th>
@@ -955,22 +955,22 @@ const POS = () => {
                   <th className="py-2 px-1.5 w-7"></th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5C158]/10">
                 {cart.map((item, idx) => (
-                  <tr key={`${item.product_id || 'custom'}-${idx}`} className="hover:bg-slate-50">
+                  <tr key={`${item.product_id || 'custom'}-${idx}`} className="hover:bg-[#1C1F26]/60">
                     <td className="py-2 px-2.5">
-                      <div className="font-semibold text-slate-800 truncate max-w-[130px]" title={item.item_title}>
+                      <div className="font-semibold text-[#F6F4EF] truncate max-w-[130px]" title={item.item_title}>
                         {item.item_title}
                       </div>
-                      {item.code && <div className="text-[10px] text-slate-400">{item.code}</div>}
+                      {item.code && <div className="text-[10px] text-[#A3A8B4]">{item.code}</div>}
                     </td>
-                    <td className="py-2 px-1.5 text-right text-slate-700">₹{parseFloat(item.applied_rate).toFixed(2)}</td>
+                    <td className="py-2 px-1.5 text-right text-[#A3A8B4]">₹{parseFloat(item.applied_rate).toFixed(2)}</td>
                     <td className="py-2 px-1.5">
                       <div className="flex items-center justify-center gap-1">
                         <button
                           type="button"
                           onClick={() => updateCartQty(idx, item.qty - 1)}
-                          className="bg-slate-200 hover:bg-slate-300 text-slate-700 rounded w-5 h-5 flex items-center justify-center font-bold"
+                          className="bg-[#1C1F26] hover:bg-[#E5C158] hover:text-[#0D0E11] text-[#F6F4EF] border border-[#E5C158]/25 rounded w-5 h-5 flex items-center justify-center font-bold"
                         >
                           -
                         </button>
@@ -980,25 +980,25 @@ const POS = () => {
                           max={item.max_stock || undefined}
                           value={item.qty}
                           onChange={(e) => updateCartQty(idx, e.target.value)}
-                          className="w-10 text-center border border-slate-200 rounded py-0.5 text-xs font-semibold"
+                          className="w-10 text-center bg-[#111318] border border-[#E5C158]/25 text-[#F6F4EF] rounded py-0.5 text-xs font-semibold"
                         />
                         <button
                           type="button"
                           onClick={() => updateCartQty(idx, item.qty + 1)}
-                          className="bg-slate-200 hover:bg-slate-300 text-slate-700 rounded w-5 h-5 flex items-center justify-center font-bold"
+                          className="bg-[#1C1F26] hover:bg-[#E5C158] hover:text-[#0D0E11] text-[#F6F4EF] border border-[#E5C158]/25 rounded w-5 h-5 flex items-center justify-center font-bold"
                         >
                           +
                         </button>
                       </div>
                     </td>
-                    <td className="py-2 px-2 text-right font-semibold text-slate-900">
+                    <td className="py-2 px-2 text-right font-semibold text-[#E5C158]">
                       ₹{parseFloat(item.line_total).toFixed(2)}
                     </td>
                     <td className="py-2 px-1.5 text-right">
                       <button
                         type="button"
                         onClick={() => removeCartItem(idx)}
-                        className="text-red-400 hover:text-red-600 p-0.5"
+                        className="text-red-400 hover:text-red-300 p-0.5"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -1007,7 +1007,7 @@ const POS = () => {
                 ))}
                 {cart.length === 0 && (
                   <tr>
-                    <td colSpan="5" className="text-center py-8 text-slate-400">
+                    <td colSpan="5" className="text-center py-8 text-[#A3A8B4]">
                       Cart is empty. Search or click a product to start billing.
                     </td>
                   </tr>
@@ -1017,10 +1017,10 @@ const POS = () => {
           </div>
 
           {/* Discount, Tax, Payment Method & Grand Total */}
-          <div className="pt-3 border-t border-slate-200 space-y-3">
+          <div className="pt-3 border-t border-[#E5C158]/20 space-y-3">
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Discount (₹)</label>
+                <label className="block text-[10px] font-semibold uppercase text-[#A3A8B4] mb-1">Discount (₹)</label>
                 <input
                   type="number"
                   min="0"
@@ -1032,7 +1032,7 @@ const POS = () => {
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Tax / GST (%)</label>
+                <label className="block text-[10px] font-semibold uppercase text-[#A3A8B4] mb-1">Tax / GST (%)</label>
                 <input
                   type="number"
                   min="0"
@@ -1044,7 +1044,7 @@ const POS = () => {
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Payment</label>
+                <label className="block text-[10px] font-semibold uppercase text-[#A3A8B4] mb-1">Payment</label>
                 <select
                   className="input-field py-1.5 text-xs"
                   value={paymentMethod}
@@ -1058,26 +1058,26 @@ const POS = () => {
               </div>
             </div>
 
-            <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/80 space-y-1 text-xs">
-              <div className="flex justify-between text-slate-600">
+            <div className="bg-[#15181E] rounded-xl p-3 border border-[#E5C158]/20 space-y-1 text-xs">
+              <div className="flex justify-between text-[#A3A8B4]">
                 <span>Subtotal</span>
                 <span>₹{totals.subtotal.toFixed(2)}</span>
               </div>
               {totals.discount > 0 && (
-                <div className="flex justify-between text-emerald-700">
+                <div className="flex justify-between text-emerald-400">
                   <span>Discount</span>
                   <span>- ₹{totals.discount.toFixed(2)}</span>
                 </div>
               )}
               {totals.taxAmount > 0 && (
-                <div className="flex justify-between text-slate-600">
+                <div className="flex justify-between text-[#A3A8B4]">
                   <span>Tax ({totals.tRate}%)</span>
                   <span>₹{totals.taxAmount.toFixed(2)}</span>
                 </div>
               )}
-              <div className="flex items-center justify-between pt-2 border-t border-slate-200">
-                <span className="text-base font-bold text-slate-900">Grand Total</span>
-                <span className="text-xl font-bold text-brand-accent">₹{totals.grandTotal.toFixed(2)}</span>
+              <div className="flex items-center justify-between pt-2 border-t border-[#E5C158]/20">
+                <span className="text-base font-bold text-[#F6F4EF]">Grand Total</span>
+                <span className="text-xl font-bold text-[#E5C158]">₹{totals.grandTotal.toFixed(2)}</span>
               </div>
             </div>
 
@@ -1085,13 +1085,7 @@ const POS = () => {
               type="button"
               onClick={submitBill}
               disabled={submitting || cart.length === 0}
-              className={`w-full py-2.5 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition disabled:opacity-50 ${
-                editingRejectedBill
-                  ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
-                  : isStaff
-                  ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm'
-                  : 'btn-primary'
-              }`}
+              className="btn-primary w-full py-2.5 text-sm"
             >
               {editingRejectedBill ? (
                 <>
@@ -1116,45 +1110,45 @@ const POS = () => {
 
       {/* Recent Bills & Approval Status */}
       <div className="card-container p-0 overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-          <h3 className="font-bold text-slate-900 text-sm">
+        <div className="px-5 py-4 border-b border-[#E5C158]/20 bg-[#15181E] flex items-center justify-between">
+          <h3 className="font-bold text-[#F6F4EF] text-sm">
             {isStaff ? 'My Recent Submitted Bills' : 'Recent Bills & Receipts'}
           </h3>
-          <span className="text-xs text-slate-500">{invoices.length} recent bills</span>
+          <span className="text-xs text-[#A3A8B4]">{invoices.length} recent bills</span>
         </div>
-        <div className="divide-y divide-slate-100 max-h-96 overflow-y-auto">
+        <div className="divide-y divide-[#E5C158]/10 max-h-96 overflow-y-auto">
           {invoices.map((inv) => {
             const st = inv.approval_status || 'APPROVED';
             const canPrintOrDownload = !isStaff || st === 'APPROVED' || st === 'SENT_TO_CUSTOMER';
 
             return (
-              <div key={inv.id} className="px-5 py-3.5 hover:bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div key={inv.id} className="px-5 py-3.5 hover:bg-[#15181E]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-brand-accent text-sm">{inv.invoice_number}</span>
+                    <span className="font-semibold text-[#E5C158] text-sm">{inv.invoice_number}</span>
                     <ApprovalStatusBadge status={st} compact />
                     <span
                       className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                         inv.rate_type === 'FAVOURITE'
-                          ? 'bg-amber-100 text-amber-800'
-                          : 'bg-slate-100 text-slate-600'
+                          ? 'bg-[#E5C158]/20 text-[#E5C158] border border-[#E5C158]/35'
+                          : 'bg-[#15181E] text-[#A3A8B4] border border-[#E5C158]/15'
                       }`}
                     >
                       {inv.rate_type}
                     </span>
                     {inv.payment_method && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-50 text-brand-accent font-semibold">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 font-semibold">
                         {inv.payment_method}
                       </span>
                     )}
                   </div>
-                  <p className="text-sm font-medium text-slate-800 truncate">
+                  <p className="text-sm font-medium text-[#F6F4EF] truncate">
                     {inv.customer_name || 'Walk-in Guest'} {inv.customer_phone ? `• ${inv.customer_phone}` : ''}
                     {!isStaff && inv.created_by_name ? ` • By ${inv.created_by_name}` : ''}
                   </p>
-                  <p className="text-xs text-slate-500">{new Date(inv.created_at).toLocaleString('en-IN')}</p>
+                  <p className="text-xs text-[#A3A8B4]">{new Date(inv.created_at).toLocaleString('en-IN')}</p>
                   {st === 'REJECTED' && inv.rejection_reason && (
-                    <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded px-2 py-1 mt-1">
+                    <p className="text-xs text-red-300 bg-red-500/15 border border-red-400/30 rounded px-2 py-1 mt-1">
                       Rejection Reason: {inv.rejection_reason}
                     </p>
                   )}
@@ -1162,11 +1156,11 @@ const POS = () => {
 
                 <div className="sm:text-right shrink-0 space-y-1.5">
                   <div>
-                    <p className="text-base font-bold text-slate-900">
+                    <p className="text-base font-bold text-[#E5C158]">
                       ₹{parseFloat(inv.net_amount ?? inv.grand_total).toFixed(2)}
                     </p>
                     {!isStaff && (
-                      <p className="text-xs text-emerald-700 font-semibold">
+                      <p className="text-xs text-emerald-400 font-semibold">
                         +₹{parseFloat(inv.total_profit || 0).toFixed(2)} profit
                       </p>
                     )}
@@ -1176,7 +1170,7 @@ const POS = () => {
                     <button
                       type="button"
                       onClick={() => setDetailBill(inv)}
-                      className="text-xs font-semibold text-slate-700 hover:text-brand-accent inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-[#A3A8B4] hover:text-[#E5C158] inline-flex items-center gap-1"
                     >
                       <Eye size={12} /> Details
                     </button>
@@ -1185,7 +1179,7 @@ const POS = () => {
                       <button
                         type="button"
                         onClick={() => navigate(`/pos?editBillId=${inv.id}`)}
-                        className="text-xs font-semibold text-amber-700 hover:underline inline-flex items-center gap-1"
+                        className="text-xs font-semibold text-[#E5C158] hover:underline inline-flex items-center gap-1"
                       >
                         <Edit3 size={12} /> Edit & Resubmit
                       </button>
@@ -1195,7 +1189,7 @@ const POS = () => {
                       <button
                         type="button"
                         onClick={() => setDetailBill(inv)}
-                        className="text-xs font-semibold text-blue-700 hover:underline inline-flex items-center gap-1"
+                        className="text-xs font-semibold text-sky-300 hover:underline inline-flex items-center gap-1"
                       >
                         <Send size={12} /> Send to Customer
                       </button>
@@ -1203,31 +1197,31 @@ const POS = () => {
 
                     {canPrintOrDownload ? (
                       <>
-                        <span className="text-slate-300">|</span>
+                        <span className="text-[#E5C158]/30">|</span>
                         <button
                           type="button"
                           onClick={() => {
                             setModalAction('print');
                             setViewInvoice(inv);
                           }}
-                          className="text-brand-accent text-xs font-semibold hover:underline inline-flex items-center gap-1"
+                          className="text-[#E5C158] text-xs font-semibold hover:underline inline-flex items-center gap-1"
                         >
                           <Receipt size={12} /> PRINT
                         </button>
-                        <span className="text-slate-300">|</span>
+                        <span className="text-[#E5C158]/30">|</span>
                         <button
                           type="button"
                           onClick={() => {
                             setModalAction('pdf');
                             setViewInvoice(inv);
                           }}
-                          className="text-slate-700 text-xs font-semibold hover:underline"
+                          className="text-[#A3A8B4] text-xs font-semibold hover:text-[#F6F4EF] hover:underline"
                         >
                           PDF
                         </button>
                       </>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-[#A3A8B4]/75">
                         <Lock size={11} /> Print/Send locked
                       </span>
                     )}
@@ -1237,7 +1231,7 @@ const POS = () => {
             );
           })}
           {invoices.length === 0 && (
-            <div className="p-8 text-center text-sm text-slate-400">No bills generated yet.</div>
+            <div className="p-8 text-center text-sm text-[#A3A8B4]">No bills generated yet.</div>
           )}
         </div>
       </div>

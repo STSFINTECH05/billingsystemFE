@@ -2,21 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  .royal-shell {
+    color-scheme: dark;
+    color: #F6F4EF;
+    background-color: #0D0E11;
+  }
+
+  .royal-shell select option {
+    background-color: #15181E;
+    color: #F6F4EF;
+  }
+
+  .royal-shell ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .royal-shell ::-webkit-scrollbar-track {
+    background: #0F1115;
+  }
+
+  .royal-shell ::-webkit-scrollbar-thumb {
+    background: rgba(229, 193, 88, 0.28);
+    border-radius: 9999px;
+  }
+
+  .royal-shell ::-webkit-scrollbar-thumb:hover {
+    background: rgba(229, 193, 88, 0.50);
+  }
+}
+
 @layer components {
   .btn-primary {
-    @apply bg-[#D97706] text-white px-4 py-2 rounded-lg hover:bg-[#C26405] transition font-medium shadow-sm flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed;
+    @apply bg-[#E5C158] text-[#0D0E11] px-4 py-2 rounded-lg hover:bg-[#F0D175] transition font-semibold shadow-[0_6px_18px_rgba(229,193,88,0.22)] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-secondary {
-    @apply bg-[#FFF9E6] text-[#D97706] border border-[#D97706] px-4 py-2 rounded-lg hover:bg-[#FFFDF0] transition font-medium flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed;
+    @apply bg-[#15181E] text-[#E5C158] border border-[#E5C158]/40 px-4 py-2 rounded-lg hover:bg-[#E5C158]/15 hover:border-[#E5C158]/75 transition font-medium flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-outline {
-    @apply border border-[#D97706] bg-[#FFF9E6] text-[#1E103E] px-4 py-2 rounded-lg hover:bg-[#FFFDF0] hover:text-[#D97706] transition font-medium flex items-center justify-center gap-2;
+    @apply border border-[#E5C158]/30 bg-[#15181E] text-[#F6F4EF] px-4 py-2 rounded-lg hover:bg-[#232731] hover:border-[#E5C158]/60 hover:text-[#E5C158] transition font-medium flex items-center justify-center gap-2;
   }
   .input-field {
-    @apply border border-[#D97706]/40 bg-[#FFFDF0] rounded-lg px-3 py-2 text-sm text-[#1E103E] focus:outline-none focus:ring-2 focus:ring-[#D97706]/30 focus:border-[#D97706] w-full;
+    @apply border border-[#E5C158]/25 bg-[#111318] rounded-lg px-3 py-2 text-sm text-[#F6F4EF] placeholder-[#A3A8B4]/70 focus:outline-none focus:ring-2 focus:ring-[#E5C158]/35 focus:border-[#E5C158] w-full;
   }
   .card-container {
-    @apply bg-[#FFF9E6] rounded-xl border border-[#D97706] shadow-[0_4px_14px_0_rgba(217,119,6,0.12)] p-5;
+    @apply bg-[#1C1F26] rounded-xl border border-[#E5C158]/20 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] p-5 text-[#F6F4EF];
   }
 }
 
@@ -220,4 +251,13 @@
 
 .animate-ribbon-sweep {
   animation: ribbon-sweep 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Obsidian Charcoal & Burnished Warm Gold workspace background */
+.app-premium-canvas {
+  background-color: #0D0E11;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 86% 6%, rgba(229, 193, 88, 0.08) 0%, rgba(229, 193, 88, 0) 65%),
+    radial-gradient(ellipse 60% 52% at 14% 94%, rgba(163, 168, 180, 0.07) 0%, rgba(13, 14, 17, 0) 70%),
+    linear-gradient(160deg, #16181F 0%, #111318 52%, #0D0E11 100%);
 }

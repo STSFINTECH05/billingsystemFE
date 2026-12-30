@@ -76,14 +76,14 @@ const InvoiceSettings = () => {
   };
 
   if (loading) {
-    return <div className="card-container text-center py-12 text-slate-500">Loading invoice settings...</div>;
+    return <div className="card-container text-center py-12 text-[#A3A8B4]">Loading invoice settings...</div>;
   }
 
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h2 className="text-xl font-bold text-slate-900">Business & Invoice Settings</h2>
-        <p className="text-sm text-slate-500">
+        <h2 className="text-xl font-bold text-[#F6F4EF]">Business & Invoice Settings</h2>
+        <p className="text-sm text-[#A3A8B4]">
           Configure shop profile, GSTIN, bank details, signature, footer, and A4 paper layout for Tax Invoices.
         </p>
       </div>
@@ -92,8 +92,8 @@ const InvoiceSettings = () => {
         <div
           className={`px-4 py-3 rounded-xl border text-sm flex items-center gap-2 ${
             status.type === 'error'
-              ? 'bg-red-50 border-red-200 text-red-700'
-              : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              ? 'bg-red-500/15 border-red-400/35 text-red-300'
+              : 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
           }`}
         >
           {status.type === 'error' ? <AlertCircle size={16} /> : <CheckCircle2 size={16} />}
@@ -104,14 +104,14 @@ const InvoiceSettings = () => {
       <form onSubmit={handleSave} className="space-y-6">
         {/* Business Profile */}
         <div className="card-container space-y-4">
-          <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
-            <Building2 size={18} className="text-brand-accent" />
-            <h3 className="font-bold text-slate-900 text-sm">Business Profile (FROM Header)</h3>
+          <div className="flex items-center gap-2 border-b border-[#E5C158]/20 pb-3">
+            <Building2 size={18} className="text-[#E5C158]" />
+            <h3 className="font-bold text-[#F6F4EF] text-sm">Business Profile (FROM Header)</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Business Name</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Business Name</label>
               <input
                 type="text"
                 className="input-field"
@@ -122,7 +122,7 @@ const InvoiceSettings = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">GST Number (15 chars, optional)</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">GST Number (15 chars, optional)</label>
               <input
                 type="text"
                 maxLength={15}
@@ -134,7 +134,7 @@ const InvoiceSettings = () => {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Address</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Address</label>
               <input
                 type="text"
                 className="input-field"
@@ -145,7 +145,7 @@ const InvoiceSettings = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">City / State / PIN</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">City / State / PIN</label>
               <input
                 type="text"
                 className="input-field"
@@ -157,7 +157,7 @@ const InvoiceSettings = () => {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Mobile</label>
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Mobile</label>
                 <input
                   type="text"
                   className="input-field"
@@ -167,7 +167,7 @@ const InvoiceSettings = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Email (Optional)</label>
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Email (Optional)</label>
                 <input
                   type="email"
                   className="input-field"
@@ -179,13 +179,13 @@ const InvoiceSettings = () => {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Business Logo (Optional)</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Business Logo (Optional)</label>
               <div className="flex items-center gap-4">
                 {form.logo_url && (
                   <img
                     src={form.logo_url}
                     alt="Business Logo"
-                    className="w-14 h-14 object-contain border border-slate-200 rounded-lg bg-white p-1"
+                    className="w-14 h-14 object-contain border border-[#E5C158]/30 rounded-lg bg-white p-1"
                   />
                 )}
                 <label className="btn-outline text-xs cursor-pointer">
@@ -207,7 +207,7 @@ const InvoiceSettings = () => {
                   <button
                     type="button"
                     onClick={() => setForm({ ...form, logo_url: '' })}
-                    className="text-xs text-red-600 hover:underline inline-flex items-center gap-1"
+                    className="text-xs text-red-400 hover:underline inline-flex items-center gap-1"
                   >
                     <Trash2 size={13} /> Remove Logo
                   </button>
@@ -219,19 +219,19 @@ const InvoiceSettings = () => {
 
         {/* Bank Details */}
         <div className="card-container space-y-4">
-          <div className="border-b border-slate-200 pb-3">
+          <div className="border-b border-[#E5C158]/20 pb-3">
             <div className="flex items-center gap-2">
-              <Landmark size={18} className="text-brand-accent" />
-              <h3 className="font-bold text-slate-900 text-sm">Bank Details (Optional)</h3>
+              <Landmark size={18} className="text-[#E5C158]" />
+              <h3 className="font-bold text-[#F6F4EF] text-sm">Bank Details (Optional)</h3>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#A3A8B4] mt-0.5">
               Only configured fields appear on the invoice. If all bank fields are empty, the Bank Details box is hidden.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Account Holder Name</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Account Holder Name</label>
               <input
                 type="text"
                 className="input-field"
@@ -240,7 +240,7 @@ const InvoiceSettings = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Account No.</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Account No.</label>
               <input
                 type="text"
                 className="input-field"
@@ -249,7 +249,7 @@ const InvoiceSettings = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">IFSC Code (11 chars)</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">IFSC Code (11 chars)</label>
               <input
                 type="text"
                 maxLength={11}
@@ -260,7 +260,7 @@ const InvoiceSettings = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">MICR Code</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">MICR Code</label>
               <input
                 type="text"
                 className="input-field"
@@ -269,7 +269,7 @@ const InvoiceSettings = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Bank Name</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Bank Name</label>
               <input
                 type="text"
                 className="input-field"
@@ -278,7 +278,7 @@ const InvoiceSettings = () => {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Branch</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Branch</label>
               <input
                 type="text"
                 className="input-field"
@@ -291,14 +291,14 @@ const InvoiceSettings = () => {
 
         {/* Invoice Layout, Signature & Footer */}
         <div className="card-container space-y-4">
-          <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
-            <FileText size={18} className="text-brand-accent" />
-            <h3 className="font-bold text-slate-900 text-sm">Invoice Format, Signature & Paper Size</h3>
+          <div className="flex items-center gap-2 border-b border-[#E5C158]/20 pb-3">
+            <FileText size={18} className="text-[#E5C158]" />
+            <h3 className="font-bold text-[#F6F4EF] text-sm">Invoice Format, Signature & Paper Size</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Authorised Signatory Name</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Authorised Signatory Name</label>
               <input
                 type="text"
                 className="input-field"
@@ -309,7 +309,7 @@ const InvoiceSettings = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Default Paper Size / Orientation</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Default Paper Size / Orientation</label>
               <select
                 className="input-field"
                 value={form.paper_orientation}
@@ -321,7 +321,7 @@ const InvoiceSettings = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Invoice Footer Line (Optional)</label>
+              <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Invoice Footer Line (Optional)</label>
               <input
                 type="text"
                 className="input-field"
@@ -332,12 +332,12 @@ const InvoiceSettings = () => {
             </div>
 
             <div className="flex items-center pt-5">
-              <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-sm text-[#A3A8B4] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(form.gst_enabled)}
                   onChange={(e) => setForm({ ...form, gst_enabled: e.target.checked })}
-                  className="rounded border-slate-300 text-brand-accent focus:ring-brand-accent"
+                  className="rounded border-[#E5C158]/40 bg-[#111318] text-[#E5C158] focus:ring-[#E5C158]"
                 />
                 <span>Enable GST Columns & GST Summary on Invoices (13-column layout)</span>
               </label>

@@ -229,7 +229,7 @@ const Warehouses = () => {
   return (
     <div className="space-y-6">
       {pageError && (
-        <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm flex justify-between items-center">
+        <div className="p-3 rounded-lg bg-red-500/15 border border-red-400/35 text-red-300 text-sm flex justify-between items-center">
           <span>{pageError}</span>
           <button type="button" onClick={() => setPageError('')} className="text-xs font-semibold underline">
             Dismiss
@@ -242,8 +242,8 @@ const Warehouses = () => {
         <div
           className={`p-4 rounded-lg font-medium text-sm flex justify-center transition-all ${
             uploadStatus.includes('Success')
-              ? 'bg-green-100 text-green-800 border border-green-200'
-              : 'bg-blue-100 text-blue-800 border border-blue-200'
+              ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35'
+              : 'bg-sky-500/15 text-sky-300 border border-sky-400/35'
           }`}
         >
           {uploadStatus}
@@ -253,8 +253,8 @@ const Warehouses = () => {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-bold text-gray-800">Warehouses</h2>
-          <p className="text-gray-500">Manage store branches and inventory imports.</p>
+          <h2 className="text-2xl font-bold text-[#F6F4EF]">Warehouses</h2>
+          <p className="text-[#A3A8B4]">Manage store branches and inventory imports.</p>
         </div>
         <div className="flex gap-3">
           <button type="button" onClick={downloadTemplate} className="btn-outline flex items-center gap-2">
@@ -285,7 +285,7 @@ const Warehouses = () => {
       {/* Main Table */}
       <div className="card-container overflow-hidden p-0">
         <table className="w-full text-left border-collapse">
-          <thead className="bg-brand-bg text-gray-600 text-sm border-b border-brand-border">
+          <thead className="bg-[#15181E] text-[#A3A8B4] text-sm border-b border-[#E5C158]/20">
             <tr>
               <th className="py-3 px-4">Code</th>
               <th className="py-3 px-4">Name</th>
@@ -298,18 +298,18 @@ const Warehouses = () => {
             {safeWhList.map((wh) => (
               <tr
                 key={wh.id}
-                className={`border-b border-brand-border hover:bg-gray-50 ${
-                  managingWh?.id === wh.id ? 'bg-brand-gold/10' : ''
+                className={`border-b border-[#E5C158]/10 hover:bg-[#15181E]/70 ${
+                  managingWh?.id === wh.id ? 'bg-[#E5C158]/10' : ''
                 }`}
               >
-                <td className="py-3 px-4 font-semibold text-brand-accent">{wh.code}</td>
+                <td className="py-3 px-4 font-semibold text-[#E5C158]">{wh.code}</td>
                 <td className="py-3 px-4">
-                  <p className="font-medium text-gray-800">{wh.name}</p>
-                  <p className="text-xs text-gray-500">{wh.location || '—'}</p>
+                  <p className="font-medium text-[#F6F4EF]">{wh.name}</p>
+                  <p className="text-xs text-[#A3A8B4]">{wh.location || '—'}</p>
                 </td>
-                <td className="py-3 px-4 text-sm">
+                <td className="py-3 px-4 text-sm text-[#F6F4EF]">
                   {wh.manager_name || '—'} <br />
-                  <span className="text-xs text-gray-400">{wh.phone || ''}</span>
+                  <span className="text-xs text-[#A3A8B4]">{wh.phone || ''}</span>
                 </td>
 
                 <td className="py-3 px-4 text-center">
@@ -325,7 +325,7 @@ const Warehouses = () => {
                       type="button"
                       onClick={() => handleExcelClick(wh.id)}
                       disabled={uploadingWhId !== null}
-                      className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 mt-1"
+                      className="text-xs font-semibold text-[#E5C158] hover:underline flex items-center gap-1 mt-1"
                     >
                       <Upload size={12} /> {uploadingWhId === wh.id ? 'Uploading...' : 'Import Excel'}
                     </button>
@@ -336,14 +336,14 @@ const Warehouses = () => {
                   <button
                     type="button"
                     onClick={() => handleEdit(wh)}
-                    className="text-blue-600 hover:text-blue-800 p-1"
+                    className="text-[#A3A8B4] hover:text-[#E5C158] p-1"
                   >
                     <Edit2 size={16} />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(wh.id)}
-                    className="text-red-600 hover:text-red-800 p-1 ml-2"
+                    className="text-[#A3A8B4] hover:text-red-400 p-1 ml-2"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -352,7 +352,7 @@ const Warehouses = () => {
             ))}
             {safeWhList.length === 0 && (
               <tr>
-                <td colSpan="5" className="text-center py-6 text-gray-500">
+                <td colSpan="5" className="text-center py-6 text-[#A3A8B4]">
                   No warehouses found
                 </td>
               </tr>
@@ -363,20 +363,20 @@ const Warehouses = () => {
 
       {/* INVENTORY MANAGEMENT DRAWER/SECTION */}
       {managingWh && (
-        <div className="card-container mt-6 border-t-4 border-t-brand-accent shadow-lg">
-          <div className="flex flex-wrap justify-between items-center gap-3 mb-4 border-b border-brand-border pb-4">
+        <div className="card-container mt-6 border-t-4 border-t-[#E5C158] shadow-xl">
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-4 border-b border-[#E5C158]/20 pb-4">
             <div>
-              <h3 className="font-bold text-lg text-gray-800 flex items-center gap-2">
-                <Package className="text-brand-accent" /> Inventory: {managingWh.name} ({managingWh.code})
+              <h3 className="font-bold text-lg text-[#F6F4EF] flex items-center gap-2">
+                <Package className="text-[#E5C158]" /> Inventory: {managingWh.name} ({managingWh.code})
               </h3>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-[#A3A8B4] mt-1">
                 Directly edit products and stock. Changes reflect immediately in POS Billing.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative">
-                <Search size={16} className="absolute left-3 top-2.5 text-gray-400" />
+                <Search size={16} className="absolute left-3 top-2.5 text-[#A3A8B4]" />
                 <input
                   type="text"
                   placeholder="Search by name/code..."
@@ -394,7 +394,7 @@ const Warehouses = () => {
               <button
                 type="button"
                 onClick={() => setManagingWh(null)}
-                className="p-2 hover:bg-gray-100 rounded-full text-gray-500"
+                className="p-2 hover:bg-[#15181E] rounded-full text-[#A3A8B4] hover:text-[#F6F4EF]"
               >
                 <X size={20} />
               </button>
@@ -403,7 +403,7 @@ const Warehouses = () => {
 
           <div className="max-h-[500px] overflow-y-auto">
             <table className="w-full text-left text-sm border-collapse">
-              <thead className="bg-gray-50 text-gray-500 sticky top-0 shadow-sm">
+              <thead className="bg-[#15181E] text-[#A3A8B4] sticky top-0 border-b border-[#E5C158]/20">
                 <tr>
                   <th className="py-2 px-3">Code / Name</th>
                   <th className="py-2 px-2 w-28">Category</th>
@@ -414,29 +414,29 @@ const Warehouses = () => {
                   <th className="py-2 px-3 w-16 text-center">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-[#E5C158]/10">
                 {filteredWhProducts.map((p) => {
                   const isEditing = editingProdId === p.id;
                   return (
-                    <tr key={p.id} className={isEditing ? 'bg-amber-50/50' : 'hover:bg-gray-50'}>
+                    <tr key={p.id} className={isEditing ? 'bg-[#E5C158]/10' : 'hover:bg-[#15181E]/70'}>
                       <td className="py-2 px-3">
-                        <span className="text-[10px] text-gray-400 font-mono block">{p.code || 'NO-CODE'}</span>
+                        <span className="text-[10px] text-[#A3A8B4] font-mono block">{p.code || 'NO-CODE'}</span>
                         {isEditing ? (
                           <input
                             type="text"
-                            className="border border-gray-300 rounded px-1.5 py-0.5 w-full text-sm"
+                            className="input-field px-1.5 py-0.5 text-sm"
                             value={prodEditData.title}
                             onChange={(e) => setProdEditData({ ...prodEditData, title: e.target.value })}
                           />
                         ) : (
-                          <span className="font-medium text-gray-800">{p.title}</span>
+                          <span className="font-medium text-[#F6F4EF]">{p.title}</span>
                         )}
                       </td>
-                      <td className="py-2 px-2">
+                      <td className="py-2 px-2 text-[#A3A8B4]">
                         {isEditing ? (
                           <input
                             type="text"
-                            className="border border-gray-300 rounded px-1.5 py-0.5 w-full text-sm"
+                            className="input-field px-1.5 py-0.5 text-sm"
                             value={prodEditData.category}
                             onChange={(e) => setProdEditData({ ...prodEditData, category: e.target.value })}
                           />
@@ -444,12 +444,12 @@ const Warehouses = () => {
                           p.category
                         )}
                       </td>
-                      <td className="py-2 px-2">
+                      <td className="py-2 px-2 text-[#A3A8B4]">
                         {isEditing ? (
                           <input
                             type="number"
                             step="0.01"
-                            className="border border-gray-300 rounded px-1.5 py-0.5 w-full text-sm"
+                            className="input-field px-1.5 py-0.5 text-sm"
                             value={prodEditData.buy_rate}
                             onChange={(e) => setProdEditData({ ...prodEditData, buy_rate: e.target.value })}
                           />
@@ -457,12 +457,12 @@ const Warehouses = () => {
                           `₹${p.buy_rate}`
                         )}
                       </td>
-                      <td className="py-2 px-2">
+                      <td className="py-2 px-2 text-[#F6F4EF]">
                         {isEditing ? (
                           <input
                             type="number"
                             step="0.01"
-                            className="border border-gray-300 rounded px-1.5 py-0.5 w-full text-sm"
+                            className="input-field px-1.5 py-0.5 text-sm"
                             value={prodEditData.sell_rate}
                             onChange={(e) => setProdEditData({ ...prodEditData, sell_rate: e.target.value })}
                           />
@@ -470,12 +470,12 @@ const Warehouses = () => {
                           `₹${p.sell_rate}`
                         )}
                       </td>
-                      <td className="py-2 px-2">
+                      <td className="py-2 px-2 text-[#E5C158]">
                         {isEditing ? (
                           <input
                             type="number"
                             step="0.01"
-                            className="border border-gray-300 rounded px-1.5 py-0.5 w-full text-sm"
+                            className="input-field px-1.5 py-0.5 text-sm"
                             value={prodEditData.fav_rate}
                             onChange={(e) => setProdEditData({ ...prodEditData, fav_rate: e.target.value })}
                           />
@@ -487,12 +487,12 @@ const Warehouses = () => {
                         {isEditing ? (
                           <input
                             type="number"
-                            className="border border-brand-accent rounded px-1.5 py-0.5 w-full text-sm font-bold text-center"
+                            className="input-field px-1.5 py-0.5 text-sm font-bold text-center"
                             value={prodEditData.quantity}
                             onChange={(e) => setProdEditData({ ...prodEditData, quantity: e.target.value })}
                           />
                         ) : (
-                          <span className={`font-bold ${p.quantity > 0 ? 'text-green-600' : 'text-red-500'}`}>
+                          <span className={`font-bold ${p.quantity > 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                             {p.quantity}
                           </span>
                         )}
@@ -503,14 +503,14 @@ const Warehouses = () => {
                             <button
                               type="button"
                               onClick={() => saveProdEdit(p.id)}
-                              className="text-green-600 bg-green-100 p-1 rounded hover:bg-green-200"
+                              className="text-emerald-300 bg-emerald-500/20 p-1 rounded hover:bg-emerald-500/30"
                             >
                               <Check size={14} />
                             </button>
                             <button
                               type="button"
                               onClick={() => setEditingProdId(null)}
-                              className="text-gray-500 bg-gray-200 p-1 rounded hover:bg-gray-300"
+                              className="text-[#A3A8B4] bg-[#15181E] p-1 rounded hover:bg-[#242832]"
                             >
                               <X size={14} />
                             </button>
@@ -519,7 +519,7 @@ const Warehouses = () => {
                           <button
                             type="button"
                             onClick={() => startProdEdit(p)}
-                            className="text-blue-600 hover:text-blue-800 p-1"
+                            className="text-[#A3A8B4] hover:text-[#E5C158] p-1"
                           >
                             <Edit2 size={14} />
                           </button>
@@ -530,7 +530,7 @@ const Warehouses = () => {
                 })}
                 {filteredWhProducts.length === 0 && (
                   <tr>
-                    <td colSpan="7" className="text-center py-6 text-gray-400">
+                    <td colSpan="7" className="text-center py-6 text-[#A3A8B4]">
                       No products found in this warehouse.
                     </td>
                   </tr>
@@ -543,12 +543,12 @@ const Warehouses = () => {
 
       {/* Warehouse Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl">
-            <h3 className="text-xl font-bold mb-4">{editingId ? 'Edit Warehouse' : 'New Warehouse'}</h3>
+        <div className="fixed inset-0 bg-[#07080B]/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-[#191C23] border border-[#E5C158]/30 rounded-2xl w-full max-w-md p-6 shadow-2xl text-[#F6F4EF]">
+            <h3 className="text-xl font-bold mb-4 text-[#F6F4EF]">{editingId ? 'Edit Warehouse' : 'New Warehouse'}</h3>
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Code</label>
+                <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Code</label>
                 <input
                   required
                   type="text"
@@ -559,7 +559,7 @@ const Warehouses = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Name</label>
                 <input
                   required
                   type="text"
@@ -570,7 +570,7 @@ const Warehouses = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Location</label>
                 <input
                   type="text"
                   className="input-field"
@@ -580,7 +580,7 @@ const Warehouses = () => {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Manager</label>
+                  <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Manager</label>
                   <input
                     type="text"
                     className="input-field"
@@ -589,7 +589,7 @@ const Warehouses = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                  <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Phone</label>
                   <input
                     type="text"
                     className="input-field"
@@ -613,14 +613,14 @@ const Warehouses = () => {
 
       {/* Add Product Modal */}
       {showAddProdModal && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl w-full max-w-lg p-6 shadow-xl">
-            <h3 className="text-xl font-bold mb-4">Add Product to {managingWh?.name}</h3>
+        <div className="fixed inset-0 bg-[#07080B]/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-[#191C23] border border-[#E5C158]/30 rounded-2xl w-full max-w-lg p-6 shadow-2xl text-[#F6F4EF]">
+            <h3 className="text-xl font-bold mb-4 text-[#F6F4EF]">Add Product to {managingWh?.name}</h3>
             <form onSubmit={handleAddProduct} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="col-span-2 flex gap-4">
                   <div className="w-1/3">
-                    <label className="block text-sm font-medium mb-1">Code</label>
+                    <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Code</label>
                     <input
                       type="text"
                       className="input-field"
@@ -630,7 +630,7 @@ const Warehouses = () => {
                     />
                   </div>
                   <div className="w-2/3">
-                    <label className="block text-sm font-medium mb-1">Title</label>
+                    <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Title</label>
                     <input
                       required
                       type="text"
@@ -641,7 +641,7 @@ const Warehouses = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Category</label>
+                  <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Category</label>
                   <select
                     className="input-field"
                     value={newProdData.category}
@@ -655,7 +655,7 @@ const Warehouses = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Initial Stock</label>
+                  <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Initial Stock</label>
                   <input
                     required
                     type="number"
@@ -666,7 +666,7 @@ const Warehouses = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Buy Rate (₹)</label>
+                  <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Buy Rate (₹)</label>
                   <input
                     required
                     type="number"
@@ -678,7 +678,7 @@ const Warehouses = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Sell Rate (₹)</label>
+                  <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Sell Rate (₹)</label>
                   <input
                     required
                     type="number"
@@ -690,7 +690,7 @@ const Warehouses = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1">Fav Rate (₹)</label>
+                  <label className="block text-sm font-medium text-[#A3A8B4] mb-1">Fav Rate (₹)</label>
                   <input
                     required
                     type="number"

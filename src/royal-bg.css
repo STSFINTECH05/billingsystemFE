@@ -1,0 +1,53 @@
+/* Obsidian Charcoal + Burnished Warm Gold: animated product & retail background.
+   Visual only. Imported LAST after Tailwind & index.css.
+   Scoped to .royal-shell so LandingPage, Login, and A4 Tax Invoice print stay untouched. */
+
+.royal-shell main {
+  background-color: #0D0E11 !important;
+  background-image:
+    /* Floating product, retail, billing & sparkle icons (600x600 seamless tile) */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22600%22%20fill%3D%22none%22%20stroke%3D%22%23E5C158%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cg%20transform%3D%22translate(55%2045)%20rotate(-12%2020%2020)%20scale(1.65)%22%20stroke-opacity%3D%220.30%22%3E%3Cpath%20d%3D%22M2%203h4l3%2013h11l3-9H7%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2221%22%20r%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2221%22%20r%3D%221.6%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(320%2090)%20rotate(8%2016%2016)%20scale(1.3)%22%20stroke-opacity%3D%220.28%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211%22%2F%3E%3Cpath%20d%3D%22M8%207h8M8%2010h8M9%207c6%200%206%207%200%207h-1l6%205%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(485%2038)%20scale(0.7)%22%20stroke-opacity%3D%220.52%22%3E%3Cpath%20d%3D%22M12%202c1%206%204%209%2010%2010-6%201-9%204-10%2010-1-6-4-9-10-10%206-1%209-4%2010-10z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(185%20185)%20rotate(-7%2018%2018)%20scale(1.45)%22%20stroke-opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M8%205h8l2%204v11a2%202%200%200%201-2%202H8a2%202%200%200%201-2-2V9l2-4z%22%2F%3E%3Cpath%20d%3D%22M9%202h6v3H9z%22%2F%3E%3Cpath%20d%3D%22M6%2012h12%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(505%20215)%20rotate(11%2019%2019)%20scale(1.55)%22%20stroke-opacity%3D%220.25%22%3E%3Cpath%20d%3D%22M4%208h16l-1%2014H5z%22%2F%3E%3Cpath%20d%3D%22M8%2010V6a4%204%200%200%201%208%200v4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(350%20285)%20rotate(-9%2016%2016)%20scale(1.35)%22%20stroke-opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M12%2021c-4.5%200-7-3.4-7-7.5C5%2010%207.6%208%2010%208c1%200%201.6.4%202%20.8.4-.4%201-.8%202-.8%202.4%200%205%202%205%205.5%200%204.1-2.5%207.5-7%207.5z%22%2F%3E%3Cpath%20d%3D%22M12%208c0-2.5%201.5-4.5%204-5%22%2F%3E%3Cpath%20d%3D%22M12%206c-1.2-1.8-3-2.5-4.5-2%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(70%20355)%20rotate(-10%2016%2016)%20scale(1.4)%22%20stroke-opacity%3D%220.24%22%3E%3Cpath%20d%3D%22M12%202l9%204.5v11L12%2022l-9-4.5v-11L12%202z%22%2F%3E%3Cpath%20d%3D%22M3%206.5L12%2011l9-4.5%22%2F%3E%3Cpath%20d%3D%22M12%2011v11%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(275%20385)%20scale(0.55)%22%20stroke-opacity%3D%220.48%22%3E%3Cpath%20d%3D%22M12%202c1%206%204%209%2010%2010-6%201-9%204-10%2010-1-6-4-9-10-10%206-1%209-4%2010-10z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(450%20420)%20rotate(9%2015%2015)%20scale(1.3)%22%20stroke-opacity%3D%220.24%22%3E%3Cpath%20d%3D%22M3%203h9l10%2010-9%209L3%2012z%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%228%22%20r%3D%221.6%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(185%20485)%20rotate(-6%2015%2015)%20scale(1.3)%22%20stroke-opacity%3D%220.26%22%3E%3Cpath%20d%3D%22M5%203h14v18l-3-2-2.5%202-2.5-2-2.5%202-2.5-2-1%201V3z%22%2F%3E%3Cpath%20d%3D%22M8.5%208h7M8.5%2012h7M8.5%2016h4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(520%20515)%20rotate(6%2014%2014)%20scale(1.2)%22%20stroke-opacity%3D%220.22%22%3E%3Cpath%20d%3D%22M3%205v14M7%205v14M10%205v14M14%205v14M17%205v14M21%205v14%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(38%20220)%20scale(0.6)%22%20stroke-opacity%3D%220.44%22%3E%3Cpath%20d%3D%22M12%202c1%206%204%209%2010%2010-6%201-9%204-10%2010-1-6-4-9-10-10%206-1%209-4%2010-10z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+    /* Two sets of undulating warm gold silk lines */
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221200%22%20height%3D%22400%22%20viewBox%3D%220%200%201200%20400%22%20fill%3D%22none%22%20stroke%3D%22%23E5C158%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%20150%20C200%2060%20400%2060%20600%20150%20S1000%20240%201200%20150%22%20stroke-opacity%3D%220.360%22/%3E%3Cpath%20d%3D%22M0%20157%20C200%2063%20400%2063%20600%20157%20S1000%20251%201200%20157%22%20stroke-opacity%3D%220.336%22/%3E%3Cpath%20d%3D%22M0%20164%20C200%2066%20400%2066%20600%20164%20S1000%20262%201200%20164%22%20stroke-opacity%3D%220.313%22/%3E%3Cpath%20d%3D%22M0%20171%20C200%2069%20400%2069%20600%20171%20S1000%20273%201200%20171%22%20stroke-opacity%3D%220.289%22/%3E%3Cpath%20d%3D%22M0%20178%20C200%2072%20400%2072%20600%20178%20S1000%20284%201200%20178%22%20stroke-opacity%3D%220.265%22/%3E%3Cpath%20d%3D%22M0%20185%20C200%2075%20400%2075%20600%20185%20S1000%20295%201200%20185%22%20stroke-opacity%3D%220.241%22/%3E%3Cpath%20d%3D%22M0%20192%20C200%2078%20400%2078%20600%20192%20S1000%20306%201200%20192%22%20stroke-opacity%3D%220.217%22/%3E%3Cpath%20d%3D%22M0%20199%20C200%2081%20400%2081%20600%20199%20S1000%20317%201200%20199%22%20stroke-opacity%3D%220.194%22/%3E%3Cpath%20d%3D%22M0%20206%20C200%2084%20400%2084%20600%20206%20S1000%20328%201200%20206%22%20stroke-opacity%3D%220.170%22/%3E%3Cpath%20d%3D%22M0%20213%20C200%2087%20400%2087%20600%20213%20S1000%20339%201200%20213%22%20stroke-opacity%3D%220.146%22/%3E%3Cpath%20d%3D%22M0%20220%20C200%2090%20400%2090%20600%20220%20S1000%20350%201200%20220%22%20stroke-opacity%3D%220.123%22/%3E%3Cpath%20d%3D%22M0%20227%20C200%2093%20400%2093%20600%20227%20S1000%20361%201200%20227%22%20stroke-opacity%3D%220.099%22/%3E%3Cpath%20d%3D%22M0%20234%20C200%2096%20400%2096%20600%20234%20S1000%20372%201200%20234%22%20stroke-opacity%3D%220.075%22/%3E%3Cpath%20d%3D%22M0%20241%20C200%2099%20400%2099%20600%20241%20S1000%20383%201200%20241%22%20stroke-opacity%3D%220.055%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221200%22%20height%3D%22400%22%20viewBox%3D%220%200%201200%20400%22%20fill%3D%22none%22%20stroke%3D%22%23C49D3B%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%20230%20C200%20170%20400%20170%20600%20230%20S1000%20290%201200%20230%22%20stroke-opacity%3D%220.220%22/%3E%3Cpath%20d%3D%22M0%20241%20C200%20177%20400%20177%20600%20241%20S1000%20305%201200%20241%22%20stroke-opacity%3D%220.202%22/%3E%3Cpath%20d%3D%22M0%20252%20C200%20184%20400%20184%20600%20252%20S1000%20320%201200%20252%22%20stroke-opacity%3D%220.183%22/%3E%3Cpath%20d%3D%22M0%20263%20C200%20191%20400%20191%20600%20263%20S1000%20335%201200%20263%22%20stroke-opacity%3D%220.165%22/%3E%3Cpath%20d%3D%22M0%20274%20C200%20198%20400%20198%20600%20274%20S1000%20350%201200%20274%22%20stroke-opacity%3D%220.147%22/%3E%3Cpath%20d%3D%22M0%20285%20C200%20205%20400%20205%20600%20285%20S1000%20365%201200%20285%22%20stroke-opacity%3D%220.128%22/%3E%3Cpath%20d%3D%22M0%20296%20C200%20212%20400%20212%20600%20296%20S1000%20380%201200%20296%22%20stroke-opacity%3D%220.110%22/%3E%3Cpath%20d%3D%22M0%20307%20C200%20219%20400%20219%20600%20307%20S1000%20395%201200%20307%22%20stroke-opacity%3D%220.092%22/%3E%3Cpath%20d%3D%22M0%20318%20C200%20226%20400%20226%20600%20318%20S1000%20410%201200%20318%22%20stroke-opacity%3D%220.073%22/%3E%3Cpath%20d%3D%22M0%20329%20C200%20233%20400%20233%20600%20329%20S1000%20425%201200%20329%22%20stroke-opacity%3D%220.055%22/%3E%3C/svg%3E"),
+    /* Soft drifting warm gold & platinum carbon ambient light */
+    radial-gradient(closest-side, rgba(229, 193, 88, 0.16), transparent),
+    radial-gradient(closest-side, rgba(148, 163, 184, 0.14), transparent),
+    linear-gradient(145deg, #16181F, #0D0E11 75%) !important;
+  background-size: 600px 600px, 1200px 400px, 1200px 400px, 90% 90%, 100% 100%, 100% 100% !important;
+  background-repeat: repeat, repeat-x, repeat-x, no-repeat, no-repeat, no-repeat !important;
+  animation: royal-drift 30s linear infinite;
+}
+
+@keyframes royal-drift {
+  0%   { background-position: 0 0, 0 100%, 0 80%, 100% -40%, -60% 100%, 0 0; }
+  50%  { background-position: 40px -300px, 600px 85%, -600px 95%, 20% 30%, 60% 40%, 0 0; }
+  100% { background-position: 0 -600px, 1200px 100%, -1200px 80%, 100% -40%, -60% 100%, 0 0; }
+}
+
+.royal-shell aside {
+  background: linear-gradient(180deg, #171920, #121419 48%, #0D0E11) !important;
+  border-right: 1px solid rgba(229, 193, 88, 0.25) !important;
+}
+
+.royal-shell header {
+  background: linear-gradient(90deg, #0E1014, #161820 50%, #0E1014) !important;
+  border-bottom: 1px solid rgba(229, 193, 88, 0.30) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .royal-shell main {
+    animation: none;
+  }
+}
+
+@media print {
+  .royal-shell main,
+  .royal-shell aside,
+  .royal-shell header {
+    background: #ffffff !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+}

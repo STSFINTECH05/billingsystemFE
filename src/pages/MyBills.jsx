@@ -132,8 +132,8 @@ const MyBills = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">My Submitted Bills</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-xl font-bold text-[#F6F4EF]">My Submitted Bills</h2>
+          <p className="text-sm text-[#A3A8B4]">
             Track Admin approval status, fix rejected bills, and send approved bills to customers.
           </p>
         </div>
@@ -156,8 +156,8 @@ const MyBills = () => {
             onClick={() => setStatusFilter(tab.key)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
               statusFilter === tab.key
-                ? 'bg-brand-accent text-white border-brand-accent shadow-sm'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                ? 'bg-[#E5C158] text-[#0D0E11] border-[#E5C158] shadow-sm'
+                : 'bg-[#1C1F26] text-[#A3A8B4] border-[#E5C158]/20 hover:border-[#E5C158]/50 hover:text-[#F6F4EF]'
             }`}
           >
             {tab.label} ({counts[tab.key] || 0})
@@ -168,7 +168,7 @@ const MyBills = () => {
       {/* Search */}
       <div className="card-container p-4">
         <div className="relative max-w-md">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A8B4]" />
           <input
             type="text"
             placeholder="Search by bill number, customer name, or phone..."
@@ -181,14 +181,14 @@ const MyBills = () => {
 
       {/* Bills List */}
       {loading ? (
-        <div className="card-container py-16 text-center text-sm text-slate-400">
+        <div className="card-container py-16 text-center text-sm text-[#A3A8B4]">
           Loading your bills...
         </div>
       ) : filteredBills.length === 0 ? (
         <div className="card-container py-16 text-center">
-          <FileCheck2 size={36} className="mx-auto text-slate-300 mb-3" />
-          <p className="text-sm font-semibold text-slate-700">No submitted bills match this view</p>
-          <p className="text-xs text-slate-400 mt-1">Create a bill from Live POS Billing to submit it to Admin.</p>
+          <FileCheck2 size={36} className="mx-auto text-[#E5C158]/50 mb-3" />
+          <p className="text-sm font-semibold text-[#F6F4EF]">No submitted bills match this view</p>
+          <p className="text-xs text-[#A3A8B4] mt-1">Create a bill from Live POS Billing to submit it to Admin.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4">
@@ -201,36 +201,36 @@ const MyBills = () => {
               >
                 <div className="space-y-1.5 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-bold text-base text-brand-accent">{bill.invoice_number}</span>
+                    <span className="font-bold text-base text-[#E5C158]">{bill.invoice_number}</span>
                     <ApprovalStatusBadge status={st} />
                     {bill.submission_count > 1 && (
-                      <span className="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+                      <span className="text-[11px] font-semibold bg-[#15181E] border border-[#E5C158]/20 text-[#A3A8B4] px-2 py-0.5 rounded-full">
                         Resubmitted ({bill.submission_count}x)
                       </span>
                     )}
                   </div>
 
-                  <p className="text-sm font-semibold text-slate-900">
+                  <p className="text-sm font-semibold text-[#F6F4EF]">
                     Customer: {bill.customer_name || 'Walk-in Guest'}
                     {bill.customer_phone ? ` • ${bill.customer_phone}` : ''}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#A3A8B4]">
                     Submitted: {new Date(bill.submitted_at || bill.created_at).toLocaleString('en-IN')} •{' '}
                     {(bill.items || []).length} item(s) • Total:{' '}
-                    <strong className="text-slate-800">{formatMoney(bill.net_amount ?? bill.grand_total)}</strong>
+                    <strong className="text-[#E5C158]">{formatMoney(bill.net_amount ?? bill.grand_total)}</strong>
                   </p>
 
                   {st === 'REJECTED' && bill.rejection_reason && (
-                    <div className="mt-2 bg-red-50 border border-red-200 rounded-lg px-3 py-2 text-xs text-red-800 flex items-start gap-2">
-                      <AlertTriangle size={14} className="shrink-0 mt-0.5 text-red-600" />
+                    <div className="mt-2 bg-red-500/15 border border-red-400/35 rounded-lg px-3 py-2 text-xs text-red-200 flex items-start gap-2">
+                      <AlertTriangle size={14} className="shrink-0 mt-0.5 text-red-300" />
                       <div>
-                        <strong className="font-bold">Admin Rejection Reason:</strong> {bill.rejection_reason}
+                        <strong className="font-bold text-red-300">Admin Rejection Reason:</strong> {bill.rejection_reason}
                       </div>
                     </div>
                   )}
 
                   {st === 'SENT_TO_CUSTOMER' && bill.sent_to_customer_at && (
-                    <p className="text-xs text-blue-700 font-medium">
+                    <p className="text-xs text-sky-300 font-medium">
                       Sent to customer on {new Date(bill.sent_to_customer_at).toLocaleString('en-IN')}
                       {bill.sent_channel ? ` via ${bill.sent_channel.replace(/_/g, ' ')}` : ''}
                     </p>
@@ -250,7 +250,7 @@ const MyBills = () => {
                     <button
                       type="button"
                       onClick={() => handleEditRejected(bill)}
-                      className="bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs py-1.5 px-3.5 rounded-lg inline-flex items-center gap-1.5 transition"
+                      className="bg-[#E5C158] hover:bg-[#F0D175] text-[#0D0E11] font-bold text-xs py-1.5 px-3.5 rounded-lg inline-flex items-center gap-1.5 transition"
                     >
                       <Edit3 size={14} /> Edit & Resubmit
                     </button>
@@ -260,7 +260,7 @@ const MyBills = () => {
                     <button
                       type="button"
                       onClick={() => openBillDetails(bill)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs py-1.5 px-3.5 rounded-lg inline-flex items-center gap-1.5 transition"
+                      className="bg-sky-500 hover:bg-sky-400 text-[#0D0E11] font-bold text-xs py-1.5 px-3.5 rounded-lg inline-flex items-center gap-1.5 transition"
                     >
                       <Send size={14} /> Send to Customer
                     </button>
@@ -268,7 +268,7 @@ const MyBills = () => {
 
                   {st === 'PENDING_APPROVAL' && (
                     <span
-                      className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg cursor-not-allowed"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#A3A8B4] bg-[#15181E] border border-[#E5C158]/20 px-3 py-1.5 rounded-lg cursor-not-allowed"
                       title="Cannot send bill before Admin approval"
                     >
                       <Lock size={13} /> Awaiting Approval

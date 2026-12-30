@@ -234,22 +234,22 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
         <div className="flex items-center justify-between">
           <button
             onClick={() => setCurrentDate(new Date(year, month - 1, 1))}
-            className="px-2 py-1 bg-[#FFFDF0] border border-[#D97706]/40 text-[#1E103E] rounded hover:bg-[#FFF9E6] text-xs font-bold"
+            className="px-2 py-1 bg-[#111318] border border-[#E5C158]/30 text-[#F6F4EF] rounded hover:border-[#E5C158] hover:text-[#E5C158] text-xs font-bold"
           >
             &lt; Prev
           </button>
-          <span className="font-bold text-sm text-[#1E103E]">
+          <span className="font-bold text-sm text-[#F6F4EF]">
             {monthName} {year}
           </span>
           <button
             onClick={() => setCurrentDate(new Date(year, month + 1, 1))}
-            className="px-2 py-1 bg-[#FFFDF0] border border-[#D97706]/40 text-[#1E103E] rounded hover:bg-[#FFF9E6] text-xs font-bold"
+            className="px-2 py-1 bg-[#111318] border border-[#E5C158]/30 text-[#F6F4EF] rounded hover:border-[#E5C158] hover:text-[#E5C158] text-xs font-bold"
           >
             Next &gt;
           </button>
         </div>
 
-        <div className="grid grid-cols-7 gap-1 text-center text-xs font-bold text-[#5B4E7A]">
+        <div className="grid grid-cols-7 gap-1 text-center text-xs font-bold text-[#A3A8B4]">
           <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
         </div>
 
@@ -268,8 +268,8 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
                 key={day}
                 className={`py-2 rounded-lg font-semibold transition ${
                   isToday
-                    ? 'bg-[#D97706] text-white shadow-xs'
-                    : 'bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-[#FFF9E6]'
+                    ? 'bg-[#E5C158] text-[#0D0E11] shadow-xs'
+                    : 'bg-[#15181E] border border-[#E5C158]/15 text-[#F6F4EF] hover:border-[#E5C158]/40'
                 }`}
               >
                 {day}
@@ -285,25 +285,25 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
     <div className="flex shrink-0 h-full select-none z-40">
       {/* Slide-out Panel (when open) */}
       {activeTab && (
-        <div className="w-80 sm:w-96 bg-[#FFF9E6] border-l border-[#D97706] shadow-xl flex flex-col h-full animate-in slide-in-from-right duration-200">
+        <div className="w-80 sm:w-96 bg-[#15181E] border-l border-[#E5C158]/25 shadow-2xl flex flex-col h-full animate-in slide-in-from-right duration-200">
           {/* Panel Header */}
-          <div className="h-14 px-4 bg-[#FFFDF0] border-b border-[#D97706]/30 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-2 text-[#1E103E] font-bold text-sm uppercase tracking-wider">
+          <div className="h-14 px-4 bg-[#0F1115] border-b border-[#E5C158]/25 flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2 text-[#F6F4EF] font-bold text-sm uppercase tracking-wider">
               {activeTab === 'calculator' && (
                 <>
-                  <Calculator size={18} className="text-[#D97706]" />
+                  <Calculator size={18} className="text-[#E5C158]" />
                   <span>CALCULATOR</span>
                 </>
               )}
               {activeTab === 'calendar' && (
                 <>
-                  <Calendar size={18} className="text-[#D97706]" />
+                  <Calendar size={18} className="text-[#E5C158]" />
                   <span>CALENDAR</span>
                 </>
               )}
               {activeTab === 'notes' && (
                 <>
-                  <FileText size={18} className="text-[#D97706]" />
+                  <FileText size={18} className="text-[#E5C158]" />
                   <span>QUICK NOTES</span>
                 </>
               )}
@@ -314,14 +314,14 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
                 <>
                   <button
                     onClick={copyRunningTotal}
-                    className="p-1.5 text-[#5B4E7A] hover:text-[#D97706] hover:bg-[#FFF9E6] rounded-lg transition"
+                    className="p-1.5 text-[#A3A8B4] hover:text-[#E5C158] hover:bg-[#1C1F26] rounded-lg transition"
                     title="Copy Running Total"
                   >
-                    {copied ? <Check size={16} className="text-[#059669]" /> : <Copy size={16} />}
+                    {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
                   </button>
                   <button
                     onClick={clearTape}
-                    className="p-1.5 text-[#5B4E7A] hover:text-[#DC2626] hover:bg-[#DC2626]/10 rounded-lg transition"
+                    className="p-1.5 text-[#A3A8B4] hover:text-red-400 hover:bg-red-500/15 rounded-lg transition"
                     title="Clear Tape & History"
                   >
                     <Trash2 size={16} />
@@ -330,7 +330,7 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
               )}
               <button
                 onClick={() => setActiveTab(null)}
-                className="p-1.5 text-[#5B4E7A] hover:text-[#1E103E] hover:bg-[#DCD3EE]/50 rounded-lg transition"
+                className="p-1.5 text-[#A3A8B4] hover:text-[#F6F4EF] hover:bg-[#1C1F26] rounded-lg transition"
                 title="Close Panel"
               >
                 <X size={18} />
@@ -342,18 +342,18 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
           {activeTab === 'calculator' && (
             <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
               {/* Tape / Display Area */}
-              <div className="p-3 bg-[#FFFDF0] border-b border-[#D97706]/30 flex flex-col justify-between shrink-0 max-h-56 overflow-y-auto font-mono">
+              <div className="p-3 bg-[#0F1115] border-b border-[#E5C158]/20 flex flex-col justify-between shrink-0 max-h-56 overflow-y-auto font-mono">
                 {tape.length === 0 ? (
                   <div className="py-3 text-center">
-                    <p className="text-xs font-bold text-[#1E103E]">Start typing to record Tape</p>
-                    <p className="text-[11px] text-[#5B4E7A]">Live mathematical ledger calculations</p>
+                    <p className="text-xs font-bold text-[#F6F4EF]">Start typing to record Tape</p>
+                    <p className="text-[11px] text-[#A3A8B4]">Live mathematical ledger calculations</p>
                   </div>
                 ) : (
                   <div className="space-y-1.5 mb-2 max-h-36 overflow-y-auto pr-1">
                     {tape.map((t) => (
-                      <div key={t.id} className="flex justify-between items-center text-xs text-[#5B4E7A] border-b border-[#D97706]/15 pb-1">
+                      <div key={t.id} className="flex justify-between items-center text-xs text-[#A3A8B4] border-b border-[#E5C158]/15 pb-1">
                         <span className="truncate max-w-[180px]">{t.expr}</span>
-                        <span className="font-bold text-[#1E103E]">
+                        <span className="font-bold text-[#E5C158]">
                           {typeof t.result === 'number'
                             ? `₹${t.result.toLocaleString('en-IN')}`
                             : t.result}
@@ -363,109 +363,103 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
                   </div>
                 )}
 
-                <div className="text-right pt-2 border-t border-[#D97706]/20">
-                  <div className="text-[10px] uppercase font-bold text-[#5B4E7A] tracking-widest">SET BASE</div>
-                  <div className="text-xs text-[#5B4E7A] h-4 truncate">{expression}</div>
-                  <div className="text-3xl font-black text-[#1E103E] tracking-tight">{display}</div>
+                <div className="text-right pt-2 border-t border-[#E5C158]/20">
+                  <div className="text-[10px] uppercase font-bold text-[#A3A8B4] tracking-widest">SET BASE</div>
+                  <div className="text-xs text-[#A3A8B4] h-4 truncate">{expression}</div>
+                  <div className="text-3xl font-black text-[#F6F4EF] tracking-tight">{display}</div>
                 </div>
               </div>
 
               {/* Quick Action Pill Buttons */}
-              <div className="p-2.5 bg-[#FFF9E6] border-b border-[#D97706]/20 grid grid-cols-4 gap-1.5 shrink-0">
+              <div className="p-2.5 bg-[#121419] border-b border-[#E5C158]/20 grid grid-cols-4 gap-1.5 shrink-0">
                 <button
                   onClick={handleQuickGst}
-                  className="py-1.5 px-2 bg-[#FFFDF0] border border-[#D97706]/40 text-[#D97706] hover:bg-[#D97706] hover:text-white rounded-lg text-xs font-bold transition shadow-2xs"
+                  className="py-1.5 px-2 bg-[#1C1F26] border border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158] hover:text-[#0D0E11] rounded-lg text-xs font-bold transition shadow-2xs"
                 >
                   % GST
                 </button>
                 <button
                   onClick={handleQuickDiscount}
-                  className="py-1.5 px-2 bg-[#FFFDF0] border border-[#D97706]/40 text-[#D97706] hover:bg-[#D97706] hover:text-white rounded-lg text-xs font-bold transition shadow-2xs"
+                  className="py-1.5 px-2 bg-[#1C1F26] border border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158] hover:text-[#0D0E11] rounded-lg text-xs font-bold transition shadow-2xs"
                 >
                   Discount
                 </button>
                 <button
                   onClick={handleQuickInr}
-                  className="py-1.5 px-2 bg-[#FFFDF0] border border-[#D97706]/40 text-[#D97706] hover:bg-[#D97706] hover:text-white rounded-lg text-xs font-bold transition shadow-2xs"
+                  className="py-1.5 px-2 bg-[#1C1F26] border border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158] hover:text-[#0D0E11] rounded-lg text-xs font-bold transition shadow-2xs"
                 >
                   INR
                 </button>
                 <button
                   onClick={handleQuickCompare}
-                  className="py-1.5 px-2 bg-[#FFFDF0] border border-[#D97706]/40 text-[#D97706] hover:bg-[#D97706] hover:text-white rounded-lg text-xs font-bold transition shadow-2xs"
+                  className="py-1.5 px-2 bg-[#1C1F26] border border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158] hover:text-[#0D0E11] rounded-lg text-xs font-bold transition shadow-2xs"
                 >
                   Compare
                 </button>
               </div>
 
               {/* Keypad Grid */}
-              <div className="p-3 bg-[#FFF9E6] flex-1 grid grid-cols-4 gap-2 text-sm font-bold">
-                {/* Row 1 */}
+              <div className="p-3 bg-[#121419] flex-1 grid grid-cols-4 gap-2 text-sm font-bold">
                 <button
                   onClick={handleAC}
-                  className="bg-[#DC2626]/10 text-[#DC2626] border border-[#DC2626]/30 hover:bg-[#DC2626]/20 rounded-xl py-2.5 transition active:scale-95"
+                  className="bg-red-500/15 text-red-300 border border-red-400/30 hover:bg-red-500/25 rounded-xl py-2.5 transition active:scale-95"
                 >
                   AC
                 </button>
                 <button
                   onClick={handleBackspace}
-                  className="bg-[#FFFDF0] border border-[#D97706]/30 text-[#1E103E] hover:bg-[#FFF9E6] rounded-xl py-2.5 flex items-center justify-center transition active:scale-95"
+                  className="bg-[#1C1F26] border border-[#E5C158]/25 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 flex items-center justify-center transition active:scale-95"
                 >
                   <Delete size={18} />
                 </button>
                 <button
                   onClick={() => handleOp('÷')}
-                  className="bg-[#FFFDF0] border border-[#D97706]/40 text-[#D97706] hover:bg-[#D97706] hover:text-white rounded-xl py-2.5 transition active:scale-95 text-base"
+                  className="bg-[#1C1F26] border border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158] hover:text-[#0D0E11] rounded-xl py-2.5 transition active:scale-95 text-base"
                 >
                   ÷
                 </button>
                 <button
                   onClick={() => handleOp('×')}
-                  className="bg-[#FFFDF0] border border-[#D97706]/40 text-[#D97706] hover:bg-[#D97706] hover:text-white rounded-xl py-2.5 transition active:scale-95 text-base"
+                  className="bg-[#1C1F26] border border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158] hover:text-[#0D0E11] rounded-xl py-2.5 transition active:scale-95 text-base"
                 >
                   ×
                 </button>
 
-                {/* Row 2 */}
-                <button onClick={() => handleDigit('7')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">7</button>
-                <button onClick={() => handleDigit('8')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">8</button>
-                <button onClick={() => handleDigit('9')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">9</button>
-                <button onClick={() => handleOp('-')} className="bg-[#FFFDF0] border border-[#D97706]/40 text-[#D97706] hover:bg-[#D97706] hover:text-white rounded-xl py-2.5 transition active:scale-95 text-base">-</button>
+                <button onClick={() => handleDigit('7')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">7</button>
+                <button onClick={() => handleDigit('8')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">8</button>
+                <button onClick={() => handleDigit('9')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">9</button>
+                <button onClick={() => handleOp('-')} className="bg-[#1C1F26] border border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158] hover:text-[#0D0E11] rounded-xl py-2.5 transition active:scale-95 text-base">-</button>
 
-                {/* Row 3 */}
-                <button onClick={() => handleDigit('4')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">4</button>
-                <button onClick={() => handleDigit('5')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">5</button>
-                <button onClick={() => handleDigit('6')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">6</button>
-                <button onClick={() => handleOp('+')} className="bg-[#FFFDF0] border border-[#D97706]/40 text-[#D97706] hover:bg-[#D97706] hover:text-white rounded-xl py-2.5 transition active:scale-95 text-base">+</button>
+                <button onClick={() => handleDigit('4')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">4</button>
+                <button onClick={() => handleDigit('5')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">5</button>
+                <button onClick={() => handleDigit('6')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">6</button>
+                <button onClick={() => handleOp('+')} className="bg-[#1C1F26] border border-[#E5C158]/35 text-[#E5C158] hover:bg-[#E5C158] hover:text-[#0D0E11] rounded-xl py-2.5 transition active:scale-95 text-base">+</button>
 
-                {/* Row 4 & 5 Grid Span */}
-                <button onClick={() => handleDigit('1')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">1</button>
-                <button onClick={() => handleDigit('2')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">2</button>
-                <button onClick={() => handleDigit('3')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">3</button>
+                <button onClick={() => handleDigit('1')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">1</button>
+                <button onClick={() => handleDigit('2')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">2</button>
+                <button onClick={() => handleDigit('3')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">3</button>
 
-                {/* Equals button spans 2 rows */}
                 <button
                   onClick={handleEqual}
-                  className="row-span-2 bg-[#D97706] text-white hover:bg-[#C26405] rounded-xl flex items-center justify-center text-2xl font-bold transition shadow-md active:scale-95"
+                  className="row-span-2 bg-[#E5C158] text-[#0D0E11] hover:bg-[#F0D175] rounded-xl flex items-center justify-center text-2xl font-bold transition shadow-md active:scale-95"
                 >
                   =
                 </button>
 
-                {/* Row 5 */}
-                <button onClick={() => handleDigit('00')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95 text-xs">SCI</button>
-                <button onClick={() => handleDigit('0')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">0</button>
-                <button onClick={() => handleDigit('.')} className="bg-[#FFFDF0] border border-[#D97706]/20 text-[#1E103E] hover:bg-white rounded-xl py-2.5 transition active:scale-95">.</button>
+                <button onClick={() => handleDigit('00')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95 text-xs">SCI</button>
+                <button onClick={() => handleDigit('0')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">0</button>
+                <button onClick={() => handleDigit('.')} className="bg-[#1C1F26] border border-[#E5C158]/15 text-[#F6F4EF] hover:bg-[#242832] rounded-xl py-2.5 transition active:scale-95">.</button>
               </div>
 
               {/* Bottom Footer inside Calculator Panel */}
-              <div className="p-3 bg-[#FFFDF0] border-t border-[#D97706]/30 flex items-center justify-between text-xs shrink-0">
+              <div className="p-3 bg-[#0F1115] border-t border-[#E5C158]/20 flex items-center justify-between text-xs shrink-0">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#5B4E7A] block">TAPE RUNNING TOTAL</span>
-                  <span className="font-extrabold text-sm text-[#059669]">
+                  <span className="text-[10px] uppercase font-bold text-[#A3A8B4] block">TAPE RUNNING TOTAL</span>
+                  <span className="font-extrabold text-sm text-emerald-400">
                     ₹{runningTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#D97706]/15 text-[#D97706] font-bold text-[11px] border border-[#D97706]/30">
+                <span className="px-2.5 py-1 rounded-full bg-[#E5C158]/15 text-[#E5C158] font-bold text-[11px] border border-[#E5C158]/30">
                   {tape.length} {tape.length === 1 ? 'entry' : 'entries'}
                 </span>
               </div>
@@ -474,37 +468,37 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
 
           {/* CALENDAR TAB CONTENT */}
           {activeTab === 'calendar' && (
-            <div className="flex-1 overflow-y-auto bg-[#FFFDF0]">
+            <div className="flex-1 overflow-y-auto bg-[#121419]">
               {renderCalendar()}
             </div>
           )}
 
           {/* NOTES TAB CONTENT */}
           {activeTab === 'notes' && (
-            <div className="flex-1 flex flex-col p-4 bg-[#FFFDF0]">
-              <label className="text-xs font-bold text-[#1E103E] uppercase tracking-wider mb-2">
+            <div className="flex-1 flex flex-col p-4 bg-[#121419]">
+              <label className="text-xs font-bold text-[#E5C158] uppercase tracking-wider mb-2">
                 Scratchpad &amp; Billing Reminders
               </label>
               <textarea
                 value={quickNote}
                 onChange={(e) => setQuickNote(e.target.value)}
                 placeholder="Write quick notes, customer requests, or pending stock reminders here..."
-                className="flex-1 p-3 bg-[#FFF9E6] border border-[#D97706]/30 rounded-xl text-xs text-[#1E103E] focus:outline-none focus:ring-2 focus:ring-[#D97706]/40 resize-none font-sans leading-relaxed"
+                className="flex-1 p-3 bg-[#0F1115] border border-[#E5C158]/25 rounded-xl text-xs text-[#F6F4EF] placeholder-[#A3A8B4]/70 focus:outline-none focus:ring-2 focus:ring-[#E5C158]/40 resize-none font-sans leading-relaxed"
               />
-              <p className="text-[10px] text-[#5B4E7A] mt-2 text-right">Auto-saved locally</p>
+              <p className="text-[10px] text-[#A3A8B4] mt-2 text-right">Auto-saved locally</p>
             </div>
           )}
         </div>
       )}
 
       {/* Slim Vertical Icon Rail on Far Right */}
-      <div className="w-12 shrink-0 bg-[#EDE7FA] border-l border-[#DCD3EE] flex flex-col items-center py-4 gap-3 z-30">
+      <div className="w-12 shrink-0 bg-[#121419] border-l border-[#E5C158]/20 flex flex-col items-center py-4 gap-3 z-30">
         <button
           onClick={() => setActiveTab(activeTab === 'calendar' ? null : 'calendar')}
           className={`p-2 rounded-xl transition ${
             activeTab === 'calendar'
-              ? 'bg-[#FFF9E6] text-[#D97706] border border-[#D97706] shadow-xs'
-              : 'text-[#2E1B5B] hover:bg-[#DCD3EE]/60 hover:text-[#1E103E]'
+              ? 'bg-[#E5C158]/20 text-[#E5C158] border border-[#E5C158]/50 shadow-xs'
+              : 'text-[#A3A8B4] hover:bg-[#1C1F26] hover:text-[#F6F4EF]'
           }`}
           title="Toggle Calendar"
         >
@@ -515,8 +509,8 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
           onClick={() => setActiveTab(activeTab === 'calculator' ? null : 'calculator')}
           className={`p-2 rounded-xl transition ${
             activeTab === 'calculator'
-              ? 'bg-[#FFF9E6] text-[#D97706] border border-[#D97706] shadow-xs'
-              : 'text-[#2E1B5B] hover:bg-[#DCD3EE]/60 hover:text-[#1E103E]'
+              ? 'bg-[#E5C158]/20 text-[#E5C158] border border-[#E5C158]/50 shadow-xs'
+              : 'text-[#A3A8B4] hover:bg-[#1C1F26] hover:text-[#F6F4EF]'
           }`}
           title="Toggle Tape Calculator"
         >
@@ -527,8 +521,8 @@ export const RightUtilityRail = ({ isOpen, onClose }) => {
           onClick={() => setActiveTab(activeTab === 'notes' ? null : 'notes')}
           className={`p-2 rounded-xl transition ${
             activeTab === 'notes'
-              ? 'bg-[#FFF9E6] text-[#D97706] border border-[#D97706] shadow-xs'
-              : 'text-[#2E1B5B] hover:bg-[#DCD3EE]/60 hover:text-[#1E103E]'
+              ? 'bg-[#E5C158]/20 text-[#E5C158] border border-[#E5C158]/50 shadow-xs'
+              : 'text-[#A3A8B4] hover:bg-[#1C1F26] hover:text-[#F6F4EF]'
           }`}
           title="Toggle Quick Notes"
         >

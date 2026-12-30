@@ -190,12 +190,12 @@ export const NotificationProvider = ({ children }) => {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all ${
+            className={`pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-xl shadow-2xl border text-sm font-medium transition-all backdrop-blur-md ${
               t.type === 'error'
-                ? 'bg-red-50 border-red-200 text-red-800'
+                ? 'bg-[#241418] border-red-400/40 text-red-200'
                 : t.type === 'info'
-                ? 'bg-blue-50 border-blue-200 text-blue-800'
-                : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                ? 'bg-[#191C23] border-[#E5C158]/40 text-[#F6F4EF]'
+                : 'bg-[#13231D] border-emerald-400/40 text-emerald-200'
             }`}
           >
             <span className="shrink-0 mt-0.5">

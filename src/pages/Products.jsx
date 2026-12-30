@@ -181,17 +181,17 @@ const Products = () => {
   }, [products, search, stockFilter]);
 
   if (!activeWarehouse) {
-    return <div className="card-container text-center py-12 text-slate-500">Loading warehouse...</div>;
+    return <div className="card-container text-center py-12 text-[#A3A8B4]">Loading warehouse...</div>;
   }
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Products & Inventory Management</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-xl font-bold text-[#F6F4EF]">Products & Inventory Management</h2>
+          <p className="text-sm text-[#A3A8B4]">
             Create custom product names, assign unique product numbers/codes, and monitor stock for{' '}
-            <span className="font-semibold text-slate-700">{activeWarehouse.name}</span>
+            <span className="font-semibold text-[#E5C158]">{activeWarehouse.name}</span>
           </p>
         </div>
         <button type="button" className="btn-primary text-sm" onClick={openNewModal}>
@@ -203,8 +203,8 @@ const Products = () => {
         <div
           className={`px-4 py-3 rounded-xl border text-sm flex items-center justify-between ${
             feedback.type === 'error'
-              ? 'bg-red-50 border-red-200 text-red-700'
-              : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              ? 'bg-red-500/15 border-red-400/35 text-red-300'
+              : 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
           }`}
         >
           <span className="flex items-center gap-2 font-medium">
@@ -224,41 +224,41 @@ const Products = () => {
       {/* Inventory Valuation & Alert Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="card-container flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-teal-50 text-brand-accent">
+          <div className="p-2.5 rounded-xl bg-[#E5C158]/15 text-[#E5C158] border border-[#E5C158]/25">
             <Package size={20} />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">Total Products</p>
-            <p className="text-xl font-bold text-slate-900">{metrics.total}</p>
+            <p className="text-xs font-semibold uppercase text-[#A3A8B4]">Total Products</p>
+            <p className="text-xl font-bold text-[#F6F4EF]">{metrics.total}</p>
           </div>
         </div>
         <div className="card-container flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-blue-50 text-blue-700">
+          <div className="p-2.5 rounded-xl bg-[#E5C158]/15 text-[#E5C158] border border-[#E5C158]/25">
             <IndianRupee size={20} />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">Inventory Cost Value</p>
-            <p className="text-xl font-bold text-slate-900">₹{metrics.buyValue.toFixed(2)}</p>
+            <p className="text-xs font-semibold uppercase text-[#A3A8B4]">Inventory Cost Value</p>
+            <p className="text-xl font-bold text-[#E5C158]">₹{metrics.buyValue.toFixed(2)}</p>
           </div>
         </div>
         <div className="card-container flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700">
+          <div className="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-400/25">
             <IndianRupee size={20} />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">Retail Stock Value</p>
-            <p className="text-xl font-bold text-slate-900">₹{metrics.sellValue.toFixed(2)}</p>
+            <p className="text-xs font-semibold uppercase text-[#A3A8B4]">Retail Stock Value</p>
+            <p className="text-xl font-bold text-emerald-400">₹{metrics.sellValue.toFixed(2)}</p>
           </div>
         </div>
         <div className="card-container flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-amber-50 text-amber-700">
+          <div className="p-2.5 rounded-xl bg-[#E5C158]/15 text-[#E5C158] border border-[#E5C158]/25">
             <AlertTriangle size={20} />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">Stock Alerts</p>
-            <p className="text-sm font-bold text-slate-900 mt-0.5">
-              <span className="text-amber-700">{metrics.lowCount} low</span> •{' '}
-              <span className="text-red-600">{metrics.outCount} out</span>
+            <p className="text-xs font-semibold uppercase text-[#A3A8B4]">Stock Alerts</p>
+            <p className="text-sm font-bold text-[#F6F4EF] mt-0.5">
+              <span className="text-[#E5C158]">{metrics.lowCount} low</span> •{' '}
+              <span className="text-red-400">{metrics.outCount} out</span>
             </p>
           </div>
         </div>
@@ -267,7 +267,7 @@ const Products = () => {
       {/* Search & Stock Filters */}
       <div className="card-container p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A8B4]" />
           <input
             type="text"
             placeholder="Search by product code/number, name, or category..."
@@ -288,10 +288,10 @@ const Products = () => {
               key={tab.id}
               type="button"
               onClick={() => setStockFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition border ${
                 stockFilter === tab.id
-                  ? 'bg-brand-accent text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-[#E5C158] text-[#0D0E11] border-[#E5C158]'
+                  : 'bg-[#15181E] text-[#A3A8B4] border-[#E5C158]/20 hover:text-[#F6F4EF] hover:border-[#E5C158]/45'
               }`}
             >
               {tab.label}
@@ -303,15 +303,15 @@ const Products = () => {
       {/* Product Table */}
       <div className="card-container overflow-hidden p-0">
         {loading ? (
-          <div className="py-12 text-center text-sm text-slate-400">Loading products...</div>
+          <div className="py-12 text-center text-sm text-[#A3A8B4]">Loading products...</div>
         ) : filteredProducts.length === 0 ? (
-          <div className="py-12 text-center text-sm text-slate-400">
+          <div className="py-12 text-center text-sm text-[#A3A8B4]">
             No products found matching your search or filter.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-[#15181E] text-[#A3A8B4] text-xs uppercase border-b border-[#E5C158]/20">
                 <tr>
                   <th className="py-3 px-4">Code / No.</th>
                   <th className="py-3 px-4">Product Name</th>
@@ -323,33 +323,33 @@ const Products = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5C158]/10">
                 {filteredProducts.map((p) => {
                   const qty = parseInt(p.stock_quantity || 0, 10);
                   return (
-                    <tr key={p.id} className="hover:bg-slate-50">
+                    <tr key={p.id} className="hover:bg-[#15181E]/70">
                       <td className="py-3 px-4">
-                        <span className="inline-block bg-slate-100 text-slate-800 text-xs font-bold px-2 py-0.5 rounded">
+                        <span className="inline-block bg-[#111318] border border-[#E5C158]/25 text-[#E5C158] text-xs font-bold px-2 py-0.5 rounded">
                           {p.code || `#${p.id}`}
                         </span>
                       </td>
-                      <td className="py-3 px-4 font-semibold text-slate-900">{p.title}</td>
+                      <td className="py-3 px-4 font-semibold text-[#F6F4EF]">{p.title}</td>
                       <td className="py-3 px-4">
-                        <span className="bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-full">
+                        <span className="bg-[#15181E] border border-[#E5C158]/20 text-[#A3A8B4] text-xs px-2 py-0.5 rounded-full">
                           {p.category || 'General'}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right text-slate-600">₹{p.buy_rate}</td>
-                      <td className="py-3 px-4 text-right font-semibold text-slate-900">₹{p.sell_rate}</td>
-                      <td className="py-3 px-4 text-right text-amber-700">₹{p.fav_rate}</td>
+                      <td className="py-3 px-4 text-right text-[#A3A8B4]">₹{p.buy_rate}</td>
+                      <td className="py-3 px-4 text-right font-semibold text-[#F6F4EF]">₹{p.sell_rate}</td>
+                      <td className="py-3 px-4 text-right text-[#E5C158] font-semibold">₹{p.fav_rate}</td>
                       <td className="py-3 px-4 text-center">
                         <span
                           className={`inline-block text-xs font-bold px-2.5 py-0.5 rounded-full ${
                             qty <= 0
-                              ? 'bg-red-100 text-red-700'
+                              ? 'bg-red-500/15 text-red-300 border border-red-400/30'
                               : qty <= 10
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-[#E5C158]/15 text-[#E5C158] border border-[#E5C158]/30'
+                              : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
                           }`}
                         >
                           {qty <= 0 ? 'Out (0)' : qty <= 10 ? `Low (${qty})` : qty}
@@ -359,7 +359,7 @@ const Products = () => {
                         <button
                           type="button"
                           onClick={() => handleEdit(p)}
-                          className="text-slate-600 hover:text-brand-accent p-1.5 rounded hover:bg-teal-50 transition"
+                          className="text-[#A3A8B4] hover:text-[#E5C158] p-1.5 rounded hover:bg-[#E5C158]/15 transition"
                           title="Edit product"
                         >
                           <Edit2 size={15} />
@@ -367,7 +367,7 @@ const Products = () => {
                         <button
                           type="button"
                           onClick={() => handleDelete(p)}
-                          className="text-slate-500 hover:text-red-600 p-1.5 rounded hover:bg-red-50 ml-1 transition"
+                          className="text-[#A3A8B4] hover:text-red-400 p-1.5 rounded hover:bg-red-500/15 ml-1 transition"
                           title="Delete product"
                         >
                           <Trash2 size={15} />
@@ -384,17 +384,17 @@ const Products = () => {
 
       {/* Add / Edit Product Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-lg p-6 shadow-xl border border-slate-200">
-            <h3 className="text-lg font-bold text-slate-900 mb-1">
+        <div className="fixed inset-0 bg-[#07080B]/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-[#191C23] rounded-2xl w-full max-w-lg p-6 shadow-2xl border border-[#E5C158]/30 text-[#F6F4EF]">
+            <h3 className="text-lg font-bold text-[#F6F4EF] mb-1">
               {editingId ? 'Edit Product' : 'Add New Product'}
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-[#A3A8B4] mb-4">
               Assign a unique code/number (e.g. 1, 2, BV101) for instant POS search.
             </p>
 
             {modalError && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-xs mb-4">
+              <div className="bg-red-500/15 border border-red-400/35 text-red-300 px-3 py-2 rounded-lg text-xs mb-4">
                 {modalError}
               </div>
             )}
@@ -402,7 +402,7 @@ const Products = () => {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Code / Number</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Code / Number</label>
                   <input
                     type="text"
                     placeholder="e.g. 1"
@@ -412,7 +412,7 @@ const Products = () => {
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Product Name *</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Product Name *</label>
                   <input
                     required
                     type="text"
@@ -426,7 +426,7 @@ const Products = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Category</label>
                   <select
                     className="input-field"
                     value={formData.category}
@@ -440,7 +440,7 @@ const Products = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">
                     Stock ({activeWarehouse.code}) *
                   </label>
                   <input
@@ -456,7 +456,7 @@ const Products = () => {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Purchase Price (₹) *</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Purchase Price (₹) *</label>
                   <input
                     required
                     type="number"
@@ -468,7 +468,7 @@ const Products = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Selling Price (₹) *</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Selling Price (₹) *</label>
                   <input
                     required
                     type="number"
@@ -480,7 +480,7 @@ const Products = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Fav Price (₹) *</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Fav Price (₹) *</label>
                   <input
                     required
                     type="number"
@@ -495,7 +495,7 @@ const Products = () => {
 
               <div className="grid grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">HSN Code</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">HSN Code</label>
                   <input
                     type="text"
                     placeholder="e.g. 1006"
@@ -505,7 +505,7 @@ const Products = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">MRP (₹)</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">MRP (₹)</label>
                   <input
                     type="number"
                     min="0"
@@ -517,7 +517,7 @@ const Products = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Pcs / Case</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Pcs / Case</label>
                   <input
                     type="number"
                     min="0"
@@ -528,7 +528,7 @@ const Products = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">GST %</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">GST %</label>
                   <select
                     className="input-field"
                     value={formData.gst_percent}
@@ -544,13 +544,13 @@ const Products = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Product Image (Optional)</label>
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Product Image (Optional)</label>
                 <div className="flex items-center gap-3">
                   {formData.image_url && (
                     <img
                       src={formData.image_url}
                       alt="Preview"
-                      className="w-11 h-11 object-cover rounded-lg border border-slate-200 shrink-0"
+                      className="w-11 h-11 object-cover rounded-lg border border-[#E5C158]/30 shrink-0"
                     />
                   )}
                   <input
@@ -569,7 +569,7 @@ const Products = () => {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#E5C158]/20">
                 <button type="button" onClick={() => setShowModal(false)} className="btn-outline text-sm">
                   Cancel
                 </button>

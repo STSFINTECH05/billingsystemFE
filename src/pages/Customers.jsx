@@ -85,8 +85,8 @@ const Customers = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Customers Directory</h2>
-          <p className="text-sm text-slate-500">Manage regular and favourite VIP customers for quick POS billing.</p>
+          <h2 className="text-xl font-bold text-[#F6F4EF]">Customers Directory</h2>
+          <p className="text-sm text-[#A3A8B4]">Manage regular and favourite VIP customers for quick POS billing.</p>
         </div>
         <button
           type="button"
@@ -102,14 +102,14 @@ const Customers = () => {
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm">
+        <div className="bg-red-500/15 border border-red-400/35 text-red-300 px-4 py-3 rounded-xl text-sm">
           {error}
         </div>
       )}
 
       <div className="card-container p-4">
         <div className="relative max-w-md">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A8B4]" />
           <input
             type="text"
             placeholder="Search customers by name, phone, or address..."
@@ -122,16 +122,16 @@ const Customers = () => {
 
       <div className="card-container overflow-hidden p-0">
         {loading ? (
-          <div className="py-12 text-center text-sm text-slate-400">Loading customers...</div>
+          <div className="py-12 text-center text-sm text-[#A3A8B4]">Loading customers...</div>
         ) : filtered.length === 0 ? (
-          <div className="py-12 text-center text-sm text-slate-400 flex flex-col items-center">
-            <Users size={28} className="mb-2 text-slate-300" />
+          <div className="py-12 text-center text-sm text-[#A3A8B4] flex flex-col items-center">
+            <Users size={28} className="mb-2 text-[#E5C158]/50" />
             No customers found.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-[#15181E] text-[#A3A8B4] text-xs uppercase border-b border-[#E5C158]/20">
                 <tr>
                   <th className="py-3 px-4">Name</th>
                   <th className="py-3 px-4">Phone</th>
@@ -140,35 +140,35 @@ const Customers = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5C158]/10">
                 {filtered.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-semibold text-slate-900">{c.name}</td>
-                    <td className="py-3 px-4 text-slate-600">{c.phone || '—'}</td>
+                  <tr key={c.id} className="hover:bg-[#15181E]/70">
+                    <td className="py-3 px-4 font-semibold text-[#F6F4EF]">{c.name}</td>
+                    <td className="py-3 px-4 text-[#A3A8B4]">{c.phone || '—'}</td>
                     <td className="py-3 px-4">
                       {c.customer_type === 'FAVOURITE' ? (
-                        <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-xs px-2.5 py-0.5 rounded-full font-semibold">
-                          <Star size={11} className="fill-amber-500 text-amber-500" /> FAVOURITE
+                        <span className="inline-flex items-center gap-1 bg-[#E5C158]/20 text-[#E5C158] border border-[#E5C158]/35 text-xs px-2.5 py-0.5 rounded-full font-semibold">
+                          <Star size={11} className="fill-[#E5C158] text-[#E5C158]" /> FAVOURITE
                         </span>
                       ) : (
-                        <span className="bg-slate-100 text-slate-600 text-xs px-2.5 py-0.5 rounded-full font-semibold">
+                        <span className="bg-[#15181E] border border-[#E5C158]/20 text-[#A3A8B4] text-xs px-2.5 py-0.5 rounded-full font-semibold">
                           REGULAR
                         </span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-slate-600 truncate max-w-xs">{c.address || '—'}</td>
+                    <td className="py-3 px-4 text-[#A3A8B4] truncate max-w-xs">{c.address || '—'}</td>
                     <td className="py-3 px-4 text-right whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => handleEdit(c)}
-                        className="text-slate-600 hover:text-brand-accent p-1.5 rounded hover:bg-teal-50 transition"
+                        className="text-[#A3A8B4] hover:text-[#E5C158] p-1.5 rounded hover:bg-[#E5C158]/15 transition"
                       >
                         <Edit2 size={15} />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(c.id)}
-                        className="text-slate-500 hover:text-red-600 p-1.5 rounded hover:bg-red-50 ml-1 transition"
+                        className="text-[#A3A8B4] hover:text-red-400 p-1.5 rounded hover:bg-red-500/15 ml-1 transition"
                       >
                         <Trash2 size={15} />
                       </button>
@@ -182,12 +182,12 @@ const Customers = () => {
       </div>
 
       {showModal && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl border border-slate-200">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">{editingId ? 'Edit Customer' : 'New Customer'}</h3>
+        <div className="fixed inset-0 bg-[#07080B]/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-[#191C23] rounded-2xl w-full max-w-md p-6 shadow-2xl border border-[#E5C158]/30 text-[#F6F4EF]">
+            <h3 className="text-lg font-bold text-[#F6F4EF] mb-4">{editingId ? 'Edit Customer' : 'New Customer'}</h3>
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Name *</label>
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Name *</label>
                 <input
                   required
                   type="text"
@@ -198,7 +198,7 @@ const Customers = () => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Phone</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Phone</label>
                   <input
                     type="text"
                     className="input-field"
@@ -207,7 +207,7 @@ const Customers = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Tier</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Tier</label>
                   <select
                     className="input-field"
                     value={formData.customer_type}
@@ -219,7 +219,7 @@ const Customers = () => {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Email (Optional)</label>
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Email (Optional)</label>
                 <input
                   type="email"
                   placeholder="customer@example.com"
@@ -230,7 +230,7 @@ const Customers = () => {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Area (Optional)</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Area (Optional)</label>
                   <input
                     type="text"
                     className="input-field"
@@ -240,7 +240,7 @@ const Customers = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Customer GSTIN (Optional)</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Customer GSTIN (Optional)</label>
                   <input
                     type="text"
                     maxLength={15}
@@ -252,7 +252,7 @@ const Customers = () => {
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Address / To Details</label>
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Address / To Details</label>
                 <textarea
                   className="input-field"
                   rows="3"
@@ -260,7 +260,7 @@ const Customers = () => {
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#E5C158]/20">
                 <button type="button" onClick={() => setShowModal(false)} className="btn-outline text-sm">
                   Cancel
                 </button>

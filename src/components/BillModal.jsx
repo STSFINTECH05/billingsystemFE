@@ -75,15 +75,15 @@ const BillModal = ({ invoice, warehouse, onClose, initialAction = null }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-3">
-      <div className="bg-slate-100 rounded-xl shadow-2xl w-full max-w-[96vw] max-h-[95vh] flex flex-col overflow-hidden border border-slate-300">
+    <div className="fixed inset-0 bg-[#07080B]/80 backdrop-blur-sm flex items-center justify-center z-50 p-3">
+      <div className="bg-[#15181E] rounded-xl shadow-2xl w-full max-w-[96vw] max-h-[95vh] flex flex-col overflow-hidden border border-[#E5C158]/30">
         {/* Modal Toolbar (Hidden when printing) */}
-        <div className="no-print px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="no-print px-5 py-3 bg-[#0F1115] border-b border-[#E5C158]/25 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div>
-            <h3 className="font-semibold text-slate-900 text-sm">
+            <h3 className="font-semibold text-[#F6F4EF] text-sm">
               Invoice Preview — {invoice.invoice_number}
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#A3A8B4]">
               A4 {effectiveOrientation === 'portrait' ? 'Portrait' : 'Landscape'} • Tax Invoice Format
             </p>
           </div>

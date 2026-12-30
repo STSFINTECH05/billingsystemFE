@@ -149,8 +149,8 @@ const Staff = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Staff Management</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-xl font-bold text-[#F6F4EF]">Staff Management</h2>
+          <p className="text-sm text-[#A3A8B4]">
             Add staff accounts with hashed passwords, edit details, enable/disable access, or remove staff.
           </p>
         </div>
@@ -172,8 +172,8 @@ const Staff = () => {
         <div
           className={`px-4 py-3 rounded-xl border text-sm flex items-center justify-between ${
             feedback.type === 'error'
-              ? 'bg-red-50 border-red-200 text-red-700'
-              : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              ? 'bg-red-500/15 border-red-400/35 text-red-300'
+              : 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
           }`}
         >
           <span className="flex items-center gap-2 font-medium">
@@ -188,13 +188,13 @@ const Staff = () => {
 
       <div className="card-container overflow-hidden p-0">
         {loading ? (
-          <div className="py-12 text-center text-sm text-slate-400">Loading staff...</div>
+          <div className="py-12 text-center text-sm text-[#A3A8B4]">Loading staff...</div>
         ) : staff.length === 0 ? (
-          <div className="py-12 text-center text-sm text-slate-400">No staff accounts found.</div>
+          <div className="py-12 text-center text-sm text-[#A3A8B4]">No staff accounts found.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-[#15181E] text-[#A3A8B4] text-xs uppercase border-b border-[#E5C158]/20">
                 <tr>
                   <th className="py-3 px-4">Name</th>
                   <th className="py-3 px-4">Mobile</th>
@@ -205,22 +205,24 @@ const Staff = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5C158]/10">
                 {staff.map((s) => (
-                  <tr key={s.id} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 font-semibold text-slate-900">{s.name}</td>
-                    <td className="py-3 px-4 text-slate-600">{s.phone}</td>
-                    <td className="py-3 px-4 text-slate-600">{s.username || '—'}</td>
+                  <tr key={s.id} className="hover:bg-[#15181E]/70">
+                    <td className="py-3 px-4 font-semibold text-[#F6F4EF]">{s.name}</td>
+                    <td className="py-3 px-4 text-[#A3A8B4]">{s.phone}</td>
+                    <td className="py-3 px-4 text-[#A3A8B4]">{s.username || '—'}</td>
                     <td className="py-3 px-4">
-                      <span className="bg-blue-50 text-blue-800 border border-blue-200 text-xs px-2 py-0.5 rounded-full font-semibold">
+                      <span className="bg-[#E5C158]/15 text-[#E5C158] border border-[#E5C158]/30 text-xs px-2 py-0.5 rounded-full font-semibold">
                         {s.role}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-slate-600">{s.warehouse_name || 'All Warehouses'}</td>
+                    <td className="py-3 px-4 text-[#A3A8B4]">{s.warehouse_name || 'All Warehouses'}</td>
                     <td className="py-3 px-4">
                       <span
                         className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                          s.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'
+                          s.is_active
+                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
+                            : 'bg-red-500/15 text-red-300 border border-red-400/30'
                         }`}
                       >
                         {s.is_active ? 'Active' : 'Disabled'}
@@ -232,8 +234,8 @@ const Staff = () => {
                         onClick={() => handleToggleStatus(s)}
                         className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-1 rounded mr-1 ${
                           s.is_active
-                            ? 'text-amber-700 hover:bg-amber-50'
-                            : 'text-emerald-700 hover:bg-emerald-50'
+                            ? 'text-[#E5C158] hover:bg-[#E5C158]/15'
+                            : 'text-emerald-400 hover:bg-emerald-500/15'
                         }`}
                         title={s.is_active ? 'Disable staff' : 'Enable staff'}
                       >
@@ -243,7 +245,7 @@ const Staff = () => {
                       <button
                         type="button"
                         onClick={() => handleViewOrders(s)}
-                        className="text-brand-accent hover:bg-brand-accent/10 px-2 py-1 rounded text-xs font-bold mr-1"
+                        className="text-[#E5C158] hover:bg-[#E5C158]/15 px-2 py-1 rounded text-xs font-bold mr-1"
                         title="View Orders"
                       >
                         Orders
@@ -251,7 +253,7 @@ const Staff = () => {
                       <button
                         type="button"
                         onClick={() => handleEdit(s)}
-                        className="text-slate-600 hover:text-brand-accent p-1.5 rounded hover:bg-teal-50 transition"
+                        className="text-[#A3A8B4] hover:text-[#E5C158] p-1.5 rounded hover:bg-[#E5C158]/15 transition"
                         title="Edit staff"
                       >
                         <Edit2 size={15} />
@@ -259,7 +261,7 @@ const Staff = () => {
                       <button
                         type="button"
                         onClick={() => handleDelete(s)}
-                        className="text-slate-500 hover:text-red-600 p-1.5 rounded hover:bg-red-50 ml-1 transition"
+                        className="text-[#A3A8B4] hover:text-red-400 p-1.5 rounded hover:bg-red-500/15 ml-1 transition"
                         title="Delete staff"
                       >
                         <Trash2 size={15} />
@@ -274,19 +276,19 @@ const Staff = () => {
       </div>
 
       {showModal && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md p-6 shadow-xl border border-slate-200">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">{editingId ? 'Edit Staff' : 'Add New Staff'}</h3>
+        <div className="fixed inset-0 bg-[#07080B]/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-[#191C23] rounded-2xl w-full max-w-md p-6 shadow-2xl border border-[#E5C158]/30 text-[#F6F4EF]">
+            <h3 className="text-lg font-bold text-[#F6F4EF] mb-4">{editingId ? 'Edit Staff' : 'Add New Staff'}</h3>
 
             {modalError && (
-              <div className="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-xs mb-4">
+              <div className="bg-red-500/15 border border-red-400/35 text-red-300 px-3 py-2 rounded-lg text-xs mb-4">
                 {modalError}
               </div>
             )}
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Full Name *</label>
                 <input
                   required
                   type="text"
@@ -298,7 +300,7 @@ const Staff = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Mobile *</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Mobile *</label>
                   <input
                     required
                     type="text"
@@ -308,7 +310,7 @@ const Staff = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Username</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Username</label>
                   <input
                     type="text"
                     placeholder="e.g., cashier1"
@@ -320,7 +322,7 @@ const Staff = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Email (Optional, for notifications)</label>
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Email (Optional, for notifications)</label>
                 <input
                   type="email"
                   placeholder="staff@example.com"
@@ -332,7 +334,7 @@ const Staff = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Role</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Role</label>
                   <select
                     className="input-field"
                     value={formData.role}
@@ -344,7 +346,7 @@ const Staff = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Warehouse</label>
+                  <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">Warehouse</label>
                   <select
                     className="input-field"
                     value={formData.warehouse_id}
@@ -361,7 +363,7 @@ const Staff = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[#A3A8B4] mb-1">
                   Password {editingId ? '(Leave empty to keep current)' : '*'}
                 </label>
                 <input
@@ -373,17 +375,17 @@ const Staff = () => {
                 />
               </div>
 
-              <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-sm text-[#A3A8B4] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={Boolean(formData.is_active)}
                   onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
-                  className="rounded border-slate-300 text-brand-accent"
+                  className="rounded border-[#E5C158]/40 bg-[#111318] text-[#E5C158]"
                 />
                 <span>Active account (can sign in)</span>
               </label>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#E5C158]/20">
                 <button type="button" onClick={() => setShowModal(false)} className="btn-outline text-sm">
                   Cancel
                 </button>
@@ -398,53 +400,53 @@ const Staff = () => {
 
       {/* Orders Admin Modal */}
       {showOrdersModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl flex flex-col max-h-[90vh]">
-            <div className="px-5 py-4 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-xl">
-              <h3 className="font-bold text-lg text-slate-800">Orders by {selectedStaffName}</h3>
-              <button onClick={() => setShowOrdersModal(false)} className="text-slate-400 hover:text-slate-600">
+        <div className="fixed inset-0 z-50 bg-[#07080B]/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#191C23] border border-[#E5C158]/30 rounded-xl shadow-2xl w-full max-w-2xl flex flex-col max-h-[90vh] text-[#F6F4EF]">
+            <div className="px-5 py-4 border-b border-[#E5C158]/20 flex justify-between items-center bg-[#0F1115] rounded-t-xl">
+              <h3 className="font-bold text-lg text-[#F6F4EF]">Orders by {selectedStaffName}</h3>
+              <button onClick={() => setShowOrdersModal(false)} className="text-[#A3A8B4] hover:text-[#F6F4EF]">
                 <UserX size={20} />
               </button>
             </div>
 
             <div className="p-5 overflow-y-auto space-y-4">
               {activeStaffOrders.map(order => (
-                <div key={order.id} className="border border-slate-200 rounded-lg p-4 shadow-sm bg-white">
+                <div key={order.id} className="border border-[#E5C158]/20 rounded-lg p-4 shadow-sm bg-[#1C1F26]">
                   <div className="flex justify-between items-start mb-2">
-                    <p className="text-xs text-slate-400 font-medium">{new Date(order.created_at).toLocaleString()}</p>
+                    <p className="text-xs text-[#A3A8B4] font-medium">{new Date(order.created_at).toLocaleString()}</p>
                     <span className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
-                      order.status === 'CONFIRMED' ? 'bg-green-100 text-green-700' :
-                      order.status === 'REJECTED' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
+                      order.status === 'CONFIRMED' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30' :
+                      order.status === 'REJECTED' ? 'bg-red-500/15 text-red-300 border border-red-400/30' : 'bg-[#E5C158]/15 text-[#E5C158] border border-[#E5C158]/30'
                     }`}>
                       {order.status}
                     </span>
                   </div>
 
-                  <p className="text-sm font-semibold text-slate-800">{order.shop_name} ({order.native})</p>
-                  <p className="text-xs text-slate-500 mb-2">Owner: {order.shop_owner_info}</p>
+                  <p className="text-sm font-semibold text-[#F6F4EF]">{order.shop_name} ({order.native})</p>
+                  <p className="text-xs text-[#A3A8B4] mb-2">Owner: {order.shop_owner_info}</p>
 
-                  <div className="bg-slate-50 p-2 rounded text-xs mb-3 border border-slate-100">
+                  <div className="bg-[#15181E] p-2 rounded text-xs mb-3 border border-[#E5C158]/15">
                     {order.items.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-slate-600 mb-1">
+                      <div key={idx} className="flex justify-between text-[#A3A8B4] mb-1">
                         <span className="truncate pr-2">{item.item_title}</span>
-                        <span className="font-semibold text-slate-800">x{item.qty}</span>
+                        <span className="font-semibold text-[#F6F4EF]">x{item.qty}</span>
                       </div>
                     ))}
                   </div>
 
                   {order.status === 'PENDING' && (
                     <div className="flex gap-2">
-                      <button onClick={() => handleUpdateOrderStatus(order.id, 'CONFIRMED')} className="bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded flex-1">
+                      <button onClick={() => handleUpdateOrderStatus(order.id, 'CONFIRMED')} className="bg-emerald-500 hover:bg-emerald-400 text-[#0D0E11] text-xs font-bold px-3 py-1.5 rounded flex-1">
                         Confirm Order
                       </button>
-                      <button onClick={() => handleUpdateOrderStatus(order.id, 'REJECTED')} className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded flex-1">
+                      <button onClick={() => handleUpdateOrderStatus(order.id, 'REJECTED')} className="bg-red-500 hover:bg-red-400 text-white text-xs font-bold px-3 py-1.5 rounded flex-1">
                         Reject Order
                       </button>
                     </div>
                   )}
                 </div>
               ))}
-              {activeStaffOrders.length === 0 && <p className="text-center text-sm text-slate-400 py-6">No orders found for this staff member.</p>}
+              {activeStaffOrders.length === 0 && <p className="text-center text-sm text-[#A3A8B4] py-6">No orders found for this staff member.</p>}
             </div>
           </div>
         </div>

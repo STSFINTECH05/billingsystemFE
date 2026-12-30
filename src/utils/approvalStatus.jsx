@@ -5,40 +5,40 @@ export const APPROVAL_STATUS_META = {
   PENDING_APPROVAL: {
     label: 'Pending Admin Approval',
     shortLabel: 'Pending',
-    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200',
-    dotClass: 'bg-amber-500',
+    badgeClass: 'bg-[#E5C158]/15 text-[#E5C158] border-[#E5C158]/35',
+    dotClass: 'bg-[#E5C158]',
     icon: Clock,
   },
   APPROVED: {
     label: 'Approved',
     shortLabel: 'Approved',
-    badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    dotClass: 'bg-emerald-500',
+    badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35',
+    dotClass: 'bg-emerald-400',
     icon: CheckCircle2,
   },
   REJECTED: {
     label: 'Rejected',
     shortLabel: 'Rejected',
-    badgeClass: 'bg-red-100 text-red-700 border-red-200',
-    dotClass: 'bg-red-500',
+    badgeClass: 'bg-red-500/15 text-red-300 border-red-400/35',
+    dotClass: 'bg-red-400',
     icon: XCircle,
   },
   SENT_TO_CUSTOMER: {
     label: 'Sent to Customer',
     shortLabel: 'Sent to Customer',
-    badgeClass: 'bg-blue-100 text-blue-800 border-blue-200',
-    dotClass: 'bg-blue-500',
+    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-400/35',
+    dotClass: 'bg-sky-400',
     icon: Send,
   },
 };
 
 export const AUDIT_ACTION_META = {
-  CREATED: { label: 'Bill Created', badgeClass: 'bg-slate-100 text-slate-700 border-slate-200' },
-  SUBMITTED: { label: 'Submitted for Approval', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200' },
-  RESUBMITTED: { label: 'Edited & Resubmitted', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200' },
-  APPROVED: { label: 'Approved by Admin', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-  REJECTED: { label: 'Rejected by Admin', badgeClass: 'bg-red-100 text-red-700 border-red-200' },
-  SENT_TO_CUSTOMER: { label: 'Sent to Customer', badgeClass: 'bg-blue-100 text-blue-800 border-blue-200' },
+  CREATED: { label: 'Bill Created', badgeClass: 'bg-[#15181E] text-[#A3A8B4] border-[#E5C158]/25' },
+  SUBMITTED: { label: 'Submitted for Approval', badgeClass: 'bg-[#E5C158]/15 text-[#E5C158] border-[#E5C158]/35' },
+  RESUBMITTED: { label: 'Edited & Resubmitted', badgeClass: 'bg-[#E5C158]/15 text-[#E5C158] border-[#E5C158]/35' },
+  APPROVED: { label: 'Approved by Admin', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35' },
+  REJECTED: { label: 'Rejected by Admin', badgeClass: 'bg-red-500/15 text-red-300 border-red-400/35' },
+  SENT_TO_CUSTOMER: { label: 'Sent to Customer', badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-400/35' },
 };
 
 export const getStatusMeta = (status) =>

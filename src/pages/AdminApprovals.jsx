@@ -166,8 +166,8 @@ const AdminApprovals = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">Admin Bill Approval Queue</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-xl font-bold text-[#F6F4EF]">Admin Bill Approval Queue</h2>
+          <p className="text-sm text-[#A3A8B4]">
             Review staff-submitted bills, inspect itemized GST details, approve stock deductions, or reject with reasons.
           </p>
         </div>
@@ -188,8 +188,8 @@ const AdminApprovals = () => {
               onClick={() => setStatusFilter(tab.key)}
               className={`text-left rounded-xl p-3.5 border transition ${
                 active
-                  ? 'bg-white border-brand-accent ring-2 ring-teal-500/20 shadow-sm'
-                  : 'bg-white border-slate-200 hover:border-slate-300'
+                  ? 'bg-[#1C1F26] border-[#E5C158] ring-2 ring-[#E5C158]/25 shadow-lg'
+                  : 'bg-[#1C1F26]/80 border-[#E5C158]/20 hover:border-[#E5C158]/45'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -197,19 +197,19 @@ const AdminApprovals = () => {
                   size={16}
                   className={
                     tab.accent === 'amber'
-                      ? 'text-amber-600'
+                      ? 'text-[#E5C158]'
                       : tab.accent === 'emerald'
-                      ? 'text-emerald-600'
+                      ? 'text-emerald-400'
                       : tab.accent === 'red'
-                      ? 'text-red-600'
+                      ? 'text-red-400'
                       : tab.accent === 'blue'
-                      ? 'text-blue-600'
-                      : 'text-slate-600'
+                      ? 'text-sky-400'
+                      : 'text-[#A3A8B4]'
                   }
                 />
-                <span className="text-lg font-bold text-slate-900">{counts[tab.key] || 0}</span>
+                <span className="text-lg font-bold text-[#F6F4EF]">{counts[tab.key] || 0}</span>
               </div>
-              <p className="text-xs font-semibold text-slate-700 mt-1.5 truncate">{tab.label}</p>
+              <p className="text-xs font-semibold text-[#A3A8B4] mt-1.5 truncate">{tab.label}</p>
             </button>
           );
         })}
@@ -219,7 +219,7 @@ const AdminApprovals = () => {
       <div className="card-container p-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
           <div className="lg:col-span-4 relative">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A8B4]" />
             <input
               type="text"
               placeholder="Search bill #, customer, phone, or staff..."
@@ -230,7 +230,7 @@ const AdminApprovals = () => {
           </div>
 
           <div className="lg:col-span-3 flex items-center gap-2">
-            <Filter size={15} className="text-slate-400 shrink-0" />
+            <Filter size={15} className="text-[#E5C158] shrink-0" />
             <select
               className="input-field py-2 text-sm"
               value={staffFilter}
@@ -246,7 +246,7 @@ const AdminApprovals = () => {
           </div>
 
           <div className="lg:col-span-2 flex items-center gap-1.5">
-            <Calendar size={15} className="text-slate-400 shrink-0" />
+            <Calendar size={15} className="text-[#E5C158] shrink-0" />
             <input
               type="date"
               className="input-field py-2 text-xs"
@@ -277,19 +277,19 @@ const AdminApprovals = () => {
       {/* Bills List */}
       <div className="card-container overflow-hidden p-0">
         {loading ? (
-          <div className="py-16 text-center text-sm text-slate-400">Loading bill approval queue...</div>
+          <div className="py-16 text-center text-sm text-[#A3A8B4]">Loading bill approval queue...</div>
         ) : displayedBills.length === 0 ? (
           <div className="py-16 text-center px-4">
-            <ClipboardList size={36} className="mx-auto text-slate-300 mb-3" />
-            <p className="text-sm font-semibold text-slate-700">No bills found for this filter</p>
-            <p className="text-xs text-slate-400 mt-1">
+            <ClipboardList size={36} className="mx-auto text-[#E5C158]/50 mb-3" />
+            <p className="text-sm font-semibold text-[#F6F4EF]">No bills found for this filter</p>
+            <p className="text-xs text-[#A3A8B4] mt-1">
               Try switching status tabs or clearing search/date filters.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+              <thead className="bg-[#15181E] text-[#A3A8B4] text-xs uppercase border-b border-[#E5C158]/20">
                 <tr>
                   <th className="py-3 px-4">Bill #</th>
                   <th className="py-3 px-4">Staff Member</th>
@@ -300,35 +300,35 @@ const AdminApprovals = () => {
                   <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5C158]/10">
                 {displayedBills.map((bill) => (
-                  <tr key={bill.id} className="hover:bg-slate-50/80">
+                  <tr key={bill.id} className="hover:bg-[#15181E]/70">
                     <td className="py-3.5 px-4">
-                      <span className="font-bold text-brand-accent">{bill.invoice_number}</span>
-                      <div className="text-[11px] text-slate-400">
+                      <span className="font-bold text-[#E5C158]">{bill.invoice_number}</span>
+                      <div className="text-[11px] text-[#A3A8B4]">
                         {(bill.items || []).length} item(s) • {bill.payment_method || 'CASH'}
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="font-semibold text-slate-800">{bill.created_by_name || 'Admin'}</span>
-                      <div className="text-[11px] text-slate-400">{bill.created_by_role || 'ADMIN'}</div>
+                      <span className="font-semibold text-[#F6F4EF]">{bill.created_by_name || 'Admin'}</span>
+                      <div className="text-[11px] text-[#A3A8B4]">{bill.created_by_role || 'ADMIN'}</div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="font-medium text-slate-900">{bill.customer_name || 'Walk-in Guest'}</span>
+                      <span className="font-medium text-[#F6F4EF]">{bill.customer_name || 'Walk-in Guest'}</span>
                       {bill.customer_phone && (
-                        <div className="text-[11px] text-slate-500">{bill.customer_phone}</div>
+                        <div className="text-[11px] text-[#A3A8B4]">{bill.customer_phone}</div>
                       )}
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-600 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-xs text-[#A3A8B4] whitespace-nowrap">
                       {new Date(bill.submitted_at || bill.created_at).toLocaleString('en-IN')}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-bold text-slate-900 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right font-bold text-[#E5C158] whitespace-nowrap">
                       {formatMoney(bill.net_amount ?? bill.grand_total)}
                     </td>
                     <td className="py-3.5 px-4">
                       <ApprovalStatusBadge status={bill.approval_status || 'APPROVED'} />
                       {bill.approval_status === 'REJECTED' && bill.rejection_reason && (
-                        <p className="text-[11px] text-red-600 mt-1 max-w-[200px] truncate" title={bill.rejection_reason}>
+                        <p className="text-[11px] text-red-300 mt-1 max-w-[200px] truncate" title={bill.rejection_reason}>
                           {bill.rejection_reason}
                         </p>
                       )}
