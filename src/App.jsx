@@ -61,13 +61,13 @@ const Layout = ({ children }) => {
   const [utilityOpen, setUtilityOpen] = useState(false);
 
   return (
-    <div className="royal-shell flex flex-col h-screen overflow-hidden bg-[#F8F9FA] text-[#111827]">
+    <div className="royal-shell flex flex-col h-screen overflow-hidden bg-[#ECFDF5] text-[#111827]">
       <TopNav
         utilityOpen={utilityOpen}
         onToggleUtility={() => setUtilityOpen((prev) => !prev)}
       />
-      <div className="flex flex-1 min-w-0 overflow-hidden relative">
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 relative z-10 bg-[#F8F9FA]">
+      <div className="flex flex-1 min-w-0 overflow-hidden relative bg-[#ECFDF5]">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 relative z-10 bg-[#ECFDF5]">
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
         <RightUtilityRail isOpen={utilityOpen} onClose={() => setUtilityOpen(false)} />
