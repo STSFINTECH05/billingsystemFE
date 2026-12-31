@@ -69,18 +69,18 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
   );
 
   return (
-    <header className="h-16 shrink-0 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6 z-30 shadow-sm text-gray-900">
+    <header className="h-16 shrink-0 bg-[#14532D] border-b border-emerald-800/60 flex items-center justify-between px-4 sm:px-6 z-30 shadow-md text-white">
       {/* BRAND / STORE NAME (LEFT) */}
       <div className="flex items-center gap-3">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-[#D97706] shadow-sm group-hover:bg-amber-500/25 transition">
+          <div className="w-9 h-9 rounded-xl bg-white text-[#14532D] shadow-sm flex items-center justify-center font-extrabold group-hover:bg-emerald-50 transition">
             <Store size={20} strokeWidth={2.2} />
           </div>
           <div className="hidden sm:block leading-tight">
-            <h1 className="font-bold text-base text-gray-900 tracking-tight leading-none mb-0.5">
+            <h1 className="font-bold text-base text-white tracking-tight leading-none mb-0.5">
               Balamurugan
             </h1>
-            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-widest">
+            <p className="text-[10px] font-semibold text-emerald-200 uppercase tracking-widest">
               Supermarket POS
             </p>
           </div>
@@ -88,14 +88,14 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
       </div>
 
       {/* CENTER NAVIGATION PILL */}
-      <div className="hidden md:flex items-center bg-[#F3F4F6] border border-gray-200/90 p-1 rounded-full text-xs font-semibold shadow-sm gap-1">
+      <div className="hidden md:flex items-center bg-white/10 backdrop-blur-md border border-white/20 p-1 rounded-full text-xs font-semibold shadow-inner gap-1">
         {/* Dashboard */}
         <Link
           to="/"
           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
             location.pathname === '/' || location.pathname === ''
-              ? 'bg-[#F59E0B] text-white shadow-sm font-bold'
-              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/70'
+              ? 'bg-[#ECFDF5] text-[#14532D] shadow-sm font-bold'
+              : 'text-emerald-100 hover:text-white hover:bg-white/15'
           }`}
         >
           <Home size={14} />
@@ -108,8 +108,8 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
             to="/admin/approvals"
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
               location.pathname.startsWith('/admin')
-                ? 'bg-[#F59E0B] text-white shadow-sm font-bold'
-                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/70'
+                ? 'bg-[#ECFDF5] text-[#14532D] shadow-sm font-bold'
+                : 'text-emerald-100 hover:text-white hover:bg-white/15'
             }`}
           >
             <CheckCircle2 size={14} />
@@ -122,8 +122,8 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
           to="/pos"
           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
             location.pathname === '/pos'
-              ? 'bg-[#F59E0B] text-white shadow-sm font-bold'
-              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/70'
+              ? 'bg-[#ECFDF5] text-[#14532D] shadow-sm font-bold'
+              : 'text-emerald-100 hover:text-white hover:bg-white/15'
           }`}
         >
           <ShoppingCart size={14} />
@@ -142,8 +142,8 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
             onClick={() => setProductsDropdownOpen((prev) => !prev)}
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
               isProductsActive
-                ? 'bg-[#F59E0B] text-white shadow-sm font-bold'
-                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200/70'
+                ? 'bg-[#ECFDF5] text-[#14532D] shadow-sm font-bold'
+                : 'text-emerald-100 hover:text-white hover:bg-white/15'
             }`}
           >
             <Package size={14} />
@@ -157,19 +157,19 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
           </button>
 
           {productsDropdownOpen && (
-            <div className="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-gray-200 py-1.5 z-50 text-xs font-medium text-gray-700 animate-in fade-in duration-150">
+            <div className="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl shadow-xl border border-emerald-100/80 py-1.5 z-50 text-xs font-medium text-gray-800 animate-in fade-in duration-150">
               <Link
                 to="/products"
                 onClick={() => setProductsDropdownOpen(false)}
-                className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-amber-50 hover:text-amber-700 transition"
+                className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-emerald-50 hover:text-[#14532D] transition"
               >
-                <Package size={15} className="text-amber-600" />
+                <Package size={15} className="text-emerald-700" />
                 <span>Products</span>
               </Link>
               <Link
                 to="/customers"
                 onClick={() => setProductsDropdownOpen(false)}
-                className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-amber-50 hover:text-amber-700 transition"
+                className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-emerald-50 hover:text-[#14532D] transition"
               >
                 <Users size={15} className="text-blue-600" />
                 <span>Customers</span>
@@ -177,7 +177,7 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
               <Link
                 to="/warehouses"
                 onClick={() => setProductsDropdownOpen(false)}
-                className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-amber-50 hover:text-amber-700 transition"
+                className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-emerald-50 hover:text-[#14532D] transition"
               >
                 <Warehouse size={15} className="text-purple-600" />
                 <span>Warehouses</span>
@@ -186,7 +186,7 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
                 <Link
                   to="/staff"
                   onClick={() => setProductsDropdownOpen(false)}
-                  className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-amber-50 hover:text-amber-700 transition"
+                  className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-emerald-50 hover:text-[#14532D] transition"
                 >
                   <UserCog size={15} className="text-emerald-600" />
                   <span>Staff</span>
@@ -196,7 +196,7 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
                 <Link
                   to="/settings"
                   onClick={() => setProductsDropdownOpen(false)}
-                  className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-amber-50 hover:text-amber-700 transition"
+                  className="flex items-center gap-2.5 px-3.5 py-2 hover:bg-emerald-50 hover:text-[#14532D] transition"
                 >
                   <Settings size={15} className="text-slate-600" />
                   <span>Invoice Settings</span>
@@ -212,17 +212,17 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
         {/* + New Bill Button */}
         <Link
           to="/pos"
-          className="inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-1.5 rounded-lg transition shadow-sm"
+          className="inline-flex items-center gap-1.5 bg-[#15803D] hover:bg-[#16A34A] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-1.5 rounded-lg transition shadow-sm"
         >
           <Plus size={16} />
           <span>New Bill</span>
         </Link>
 
         {/* Warehouse Selector */}
-        <div className="hidden sm:flex items-center bg-gray-50 rounded-lg px-2.5 py-1.5 border border-gray-200">
-          <Store size={15} className="text-amber-600 shrink-0" />
+        <div className="hidden sm:flex items-center bg-white/15 border border-white/25 rounded-lg px-2.5 py-1.5">
+          <Store size={15} className="text-emerald-200 shrink-0" />
           <select
-            className="bg-transparent border-none focus:outline-none focus:ring-0 pl-1.5 pr-1 text-xs font-semibold text-gray-700 cursor-pointer max-w-[140px] sm:max-w-[170px] truncate"
+            className="bg-transparent border-none focus:outline-none focus:ring-0 pl-1.5 pr-1 text-xs font-semibold text-white cursor-pointer max-w-[140px] sm:max-w-[170px] truncate"
             value={activeWarehouse?.id || ''}
             onChange={(e) => changeWarehouse(e.target.value)}
           >
@@ -239,21 +239,21 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
           <button
             type="button"
             onClick={() => setNotifOpen((prev) => !prev)}
-            className="relative p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition"
+            className="relative p-2 rounded-lg text-emerald-100 hover:text-white hover:bg-white/15 transition"
             title="Notifications"
             aria-label="Notifications"
           >
             <Bell size={19} />
             {unreadCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F59E0B] text-white text-[10px] font-bold flex items-center justify-center shadow-sm">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#15803D] text-white text-[10px] font-bold flex items-center justify-center shadow-sm">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden z-50">
-              <div className="px-4 py-3 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-emerald-100 overflow-hidden z-50 text-gray-800">
+              <div className="px-4 py-3 border-b border-gray-200 bg-emerald-50/60 flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-gray-900">Notifications</h3>
                   <p className="text-[11px] text-gray-500">
@@ -264,7 +264,7 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
                   <button
                     type="button"
                     onClick={markAllRead}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#15803D] hover:underline"
                   >
                     <CheckCheck size={14} /> Mark all read
                   </button>
@@ -282,13 +282,13 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
                       key={n.id}
                       type="button"
                       onClick={() => handleNotificationClick(n)}
-                      className={`w-full text-left px-4 py-3 hover:bg-gray-50 transition flex items-start gap-3 ${
-                        !n.is_read ? 'bg-amber-50/60' : 'bg-white'
+                      className={`w-full text-left px-4 py-3 hover:bg-emerald-50/40 transition flex items-start gap-3 ${
+                        !n.is_read ? 'bg-emerald-50/70' : 'bg-white'
                       }`}
                     >
                       <span
                         className={`w-2.5 h-2.5 rounded-full shrink-0 mt-1.5 ${
-                          !n.is_read ? 'bg-[#F59E0B]' : 'bg-gray-300'
+                          !n.is_read ? 'bg-[#15803D]' : 'bg-gray-300'
                         }`}
                       />
                       <div className="flex-1 min-w-0 space-y-1">
@@ -296,7 +296,7 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
                           <span className="text-xs font-bold text-gray-900 truncate">
                             {n.title}
                           </span>
-                          <span className="text-[10px] font-bold text-amber-600 shrink-0">
+                          <span className="text-[10px] font-bold text-[#15803D] shrink-0">
                             ₹{parseFloat(n.bill_amount || 0).toFixed(2)}
                           </span>
                         </div>
@@ -304,7 +304,7 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-gray-500">
                           {n.invoice_number && (
                             <span className="inline-flex items-center gap-1 font-medium text-gray-700">
-                              <FileText size={11} className="text-amber-600" /> {n.invoice_number}
+                              <FileText size={11} className="text-[#15803D]" /> {n.invoice_number}
                             </span>
                           )}
                           {n.staff_name && <span>Staff: {n.staff_name}</span>}
@@ -328,19 +328,19 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
         </div>
 
         {/* Profile Avatar, User Label & Three-Dots Utility Toggle */}
-        <div className="flex items-center gap-2 sm:gap-2.5 pl-2 border-l border-gray-200">
-          <div className="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 pl-2 border-l border-white/20">
+          <div className="w-8 h-8 rounded-full bg-emerald-800 border border-emerald-500 text-white flex items-center justify-center font-bold text-xs shadow-sm shrink-0">
             {user?.role === 'ADMIN' ? 'AD' : 'ST'}
           </div>
           <div className="hidden lg:block text-left leading-tight">
-            <p className="text-xs font-bold text-gray-900 truncate">{user?.name || 'System Admin'}</p>
-            <p className="text-[11px] font-medium text-gray-500">
+            <p className="text-xs font-bold text-white truncate">{user?.name || 'System Admin'}</p>
+            <p className="text-[11px] font-medium text-emerald-200">
               {user?.role === 'ADMIN' ? 'Administrator' : `Staff (${user?.role || 'CASHIER'})`}
             </p>
           </div>
           <button
             onClick={handleLogout}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition ml-1"
+            className="p-1.5 rounded-lg text-emerald-200 hover:text-white hover:bg-white/15 transition ml-1"
             title="Logout"
           >
             <LogOut size={16} />
@@ -350,8 +350,8 @@ const TopNav = ({ utilityOpen = false, onToggleUtility = () => {} }) => {
             onClick={onToggleUtility}
             className={`p-1.5 rounded-lg border transition flex items-center justify-center ${
               utilityOpen
-                ? 'bg-amber-50 text-amber-600 border-amber-300'
-                : 'bg-white text-gray-500 border-gray-200 hover:bg-gray-50 hover:text-gray-800'
+                ? 'bg-white text-[#14532D] border-white'
+                : 'bg-white/10 text-emerald-100 border-white/20 hover:bg-white/20 hover:text-white'
             }`}
             title="Toggle Utility Sidebar"
             aria-label="Toggle Utility Sidebar"
