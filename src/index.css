@@ -4,14 +4,14 @@
 
 @layer base {
   body {
-    background-color: #F4FBF7 !important;
+    background-color: #ECFDF5 !important;
     color: #0F172A;
   }
 
   .royal-shell {
     color-scheme: light;
     color: #0F172A;
-    background-color: #F4FBF7 !important;
+    background-color: #ECFDF5 !important;
   }
 
   .royal-shell select option {
@@ -25,7 +25,7 @@
   }
 
   .royal-shell ::-webkit-scrollbar-track {
-    background: #F4FBF7;
+    background: #ECFDF5;
   }
 
   .royal-shell ::-webkit-scrollbar-thumb {
@@ -260,6 +260,6 @@
 
 /* Obsidian Charcoal & Burnished Warm Gold workspace background */
 .app-premium-canvas {
-  background-color: #F4FBF7 !important;
+  background-color: #ECFDF5 !important;
   background-image: none !important;
 }
