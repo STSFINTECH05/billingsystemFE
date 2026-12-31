@@ -58,23 +58,20 @@ const RootEntry = () => {
 };
 
 const Layout = ({ children }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [utilityOpen, setUtilityOpen] = useState(false);
 
   return (
-    <div className="royal-shell flex h-screen overflow-hidden bg-[#0D0E11]">
-      <Sidebar mobileOpen={mobileMenuOpen} onCloseMobile={() => setMobileMenuOpen(false)} />
-      <div className="flex flex-col flex-1 min-w-0 h-screen overflow-hidden relative">
-        <TopNav
-          onOpenMobileMenu={() => setMobileMenuOpen(true)}
-          utilityOpen={utilityOpen}
-          onToggleUtility={() => setUtilityOpen((prev) => !prev)}
-        />
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 relative z-10">
+    <div className="royal-shell flex flex-col h-screen overflow-hidden bg-[#F8F9FA] text-[#111827]">
+      <TopNav
+        utilityOpen={utilityOpen}
+        onToggleUtility={() => setUtilityOpen((prev) => !prev)}
+      />
+      <div className="flex flex-1 min-w-0 overflow-hidden relative">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 relative z-10 bg-[#F8F9FA]">
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
+        <RightUtilityRail isOpen={utilityOpen} onClose={() => setUtilityOpen(false)} />
       </div>
-      <RightUtilityRail isOpen={utilityOpen} onClose={() => setUtilityOpen(false)} />
     </div>
   );
 };

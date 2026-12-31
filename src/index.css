@@ -4,14 +4,14 @@
 
 @layer base {
   .royal-shell {
-    color-scheme: dark;
-    color: #F6F4EF;
-    background-color: #0D0E11;
+    color-scheme: light;
+    color: #111827;
+    background-color: #F8F9FA;
   }
 
   .royal-shell select option {
-    background-color: #15181E;
-    color: #F6F4EF;
+    background-color: #FFFFFF;
+    color: #111827;
   }
 
   .royal-shell ::-webkit-scrollbar {
@@ -20,34 +20,34 @@
   }
 
   .royal-shell ::-webkit-scrollbar-track {
-    background: #0F1115;
+    background: #F8F9FA;
   }
 
   .royal-shell ::-webkit-scrollbar-thumb {
-    background: rgba(229, 193, 88, 0.28);
+    background: rgba(245, 158, 11, 0.35);
     border-radius: 9999px;
   }
 
   .royal-shell ::-webkit-scrollbar-thumb:hover {
-    background: rgba(229, 193, 88, 0.50);
+    background: rgba(245, 158, 11, 0.60);
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-[#E5C158] text-[#0D0E11] px-4 py-2 rounded-lg hover:bg-[#F0D175] transition font-semibold shadow-[0_6px_18px_rgba(229,193,88,0.22)] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply bg-[#F59E0B] text-white px-4 py-2 rounded-lg hover:bg-[#D97706] transition font-semibold shadow-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-secondary {
-    @apply bg-[#15181E] text-[#E5C158] border border-[#E5C158]/40 px-4 py-2 rounded-lg hover:bg-[#E5C158]/15 hover:border-[#E5C158]/75 transition font-medium flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply bg-amber-50 text-[#D97706] border border-amber-200/80 px-4 py-2 rounded-lg hover:bg-amber-100/80 transition font-medium flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-outline {
-    @apply border border-[#E5C158]/30 bg-[#15181E] text-[#F6F4EF] px-4 py-2 rounded-lg hover:bg-[#232731] hover:border-[#E5C158]/60 hover:text-[#E5C158] transition font-medium flex items-center justify-center gap-2;
+    @apply border border-gray-200 bg-white text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 hover:border-gray-300 hover:text-gray-900 transition font-medium flex items-center justify-center gap-2 shadow-sm;
   }
   .input-field {
-    @apply border border-[#E5C158]/25 bg-[#111318] rounded-lg px-3 py-2 text-sm text-[#F6F4EF] placeholder-[#A3A8B4]/70 focus:outline-none focus:ring-2 focus:ring-[#E5C158]/35 focus:border-[#E5C158] w-full;
+    @apply border border-gray-200 bg-white rounded-lg px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500/35 focus:border-amber-500 w-full;
   }
   .card-container {
-    @apply bg-[#1C1F26] rounded-xl border border-[#E5C158]/20 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.65)] p-5 text-[#F6F4EF];
+    @apply bg-white rounded-xl border border-gray-200/90 shadow-sm p-5 text-gray-900;
   }
 }
 
